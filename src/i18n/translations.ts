@@ -3,7 +3,7 @@ export const LANGS: Lang[] = ['nl', 'en', 'ru'];
 
 const en = {
   appTitle: 'Stappenmethode Exam Trainer',
-  appSubtitle: 'Test and practise the step exams of the KNSB Stappenmethode — Steps 1 to 4',
+  appSubtitle: 'Trainer for the Stappenmethode syllabus — Steps 1 to 4',
   language: 'Language',
   nav_home: 'Home',
   nav_history: 'History',
@@ -171,7 +171,7 @@ export type TKey = keyof typeof en;
 
 const nl: Record<TKey, string> = {
   appTitle: 'Stappenmethode Examentrainer',
-  appSubtitle: 'Toets en oefen de stappentoetsen van de KNSB-Stappenmethode — Stap 1 t/m 4',
+  appSubtitle: 'Trainer voor het lesprogramma van de Stappenmethode — Stap 1 t/m 4',
   language: 'Taal',
   nav_home: 'Start',
   nav_history: 'Geschiedenis',
@@ -337,7 +337,7 @@ const nl: Record<TKey, string> = {
 
 const ru: Record<TKey, string> = {
   appTitle: 'Тренажёр экзаменов Stappenmethode',
-  appSubtitle: 'Проверка и тренировка ступенчатых экзаменов KNSB Stappenmethode — ступени 1–4',
+  appSubtitle: 'Тренажёр по программе Stappenmethode, ступени 1–4',
   language: 'Язык',
   nav_home: 'Главная',
   nav_history: 'История',
