@@ -305,3 +305,18 @@ h1{font-weight:600;letter-spacing:-.01em}
 .hero .hero-intro{font-size:.92rem;margin:0}
 .hero{padding-top:.25rem;padding-bottom:0}
 @media (max-width:640px){.hero h1{font-size:1.3rem}.hero .hero-sub{font-size:.92rem}}
+/* Dutch warm minimalism: header title + home lead */
+.header{flex-wrap:wrap;row-gap:8px}
+.brand-wrap{margin:0;font:inherit;min-width:0}
+.brand{gap:10px;padding:4px 0;text-align:left}
+.brand .brand-icon{display:inline!important;font-size:1.45rem;line-height:1}
+.brand .brand-text{display:inline!important;font-family:var(--serif);font-size:1.15rem!important;font-weight:650;color:var(--text);letter-spacing:-.005em;line-height:1.25}
+.home-lead{font-size:.95rem;color:var(--muted);margin:14px 2px 4px;line-height:1.5}
+@media (max-width:640px){
+  .header{padding:10px 14px}
+  .brand-wrap{flex:1 1 100%}
+  .brand .brand-text{font-size:1.05rem!important}
+  .header-right{margin-left:0!important;width:100%;justify-content:flex-start;flex-wrap:wrap;gap:8px}
+  .header-right .lang-switch{margin-left:auto}
+  .home-lead{margin:10px 2px 2px;font-size:.92rem}
+}

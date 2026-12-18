@@ -9,7 +9,7 @@ const en = {
   nav_allTests: 'All tests',
   nav_history: 'History',
 
-  home_intro: 'Choose the step you want to test. An exam has 15 puzzles; you pass with 80% or more.',
+  home_intro: 'Steps 1–5 · 15 puzzles per exam, 80% to pass. Choose a level.',
   disclaimer_notOfficial: 'Self-assessment trainer aligned with the KNSB Stappenmethode syllabus — not an official KNSB diploma exam.',
   home_stepTransition: 'Step {from} → Step {to}',
   home_bestScore: 'Best score',
@@ -187,7 +187,7 @@ const nl: Record<TKey, string> = {
   nav_allTests: 'Alle toetsen',
   nav_history: 'Geschiedenis',
 
-  home_intro: 'Kies de stap die je wilt toetsen. Een toets bestaat uit 15 opgaven; je slaagt met 80% of meer.',
+  home_intro: 'Stap 1 t/m 5 · 15 opgaven per examen, 80% om te slagen. Kies een niveau.',
   disclaimer_notOfficial: 'Zelftoets-trainer gebaseerd op het lesprogramma van de KNSB-Stappenmethode — geen officieel KNSB-diploma-examen.',
   home_stepTransition: 'Stap {from} → Stap {to}',
   home_bestScore: 'Beste score',
@@ -363,7 +363,7 @@ const ru: Record<TKey, string> = {
   nav_allTests: 'К списку тестов',
   nav_history: 'История',
 
-  home_intro: 'Выберите ступень для проверки. Экзамен состоит из 15 задач; для сдачи нужно 80% или больше.',
+  home_intro: 'Ступени 1–5 · 15 задач на экзамен, проходной балл — 80%. Выберите уровень.',
   disclaimer_notOfficial: 'Тренажёр для самопроверки по программе KNSB Stappenmethode — не является официальным дипломным экзаменом KNSB.',
   home_stepTransition: 'Ступень {from} → Ступень {to}',
   home_bestScore: 'Лучший результат',

@@ -43,9 +43,13 @@ function Header({ go, isHome }: { go: (v: View) => void; isHome: boolean }) {
   const { lang, setLang, t } = useI18n();
   return (
     <header className="header">
-      <button type="button" className="brand" aria-label={t('nav_allTests')} title={t('nav_allTests')} onClick={() => go({ name: 'home' })}>
-        <span className="brand-icon" aria-hidden="true">♞</span>
-      </button>
+      {(() => { const Tag = isHome ? 'h1' : 'div'; return (
+      <Tag className="brand-wrap">
+        <button type="button" className="brand" title={t('nav_allTests')} onClick={() => go({ name: 'home' })}>
+          <span className="brand-icon" aria-hidden="true">♞</span>
+          <span className="brand-text">{t('appTitle')}</span>
+        </button>
+      </Tag>); })()}
       <div className="header-right">
         {!isHome && (
           <button type="button" className="btn btn-secondary nav-btn nav-home" onClick={() => go({ name: 'home' })} aria-label={t('nav_allTests')}>
@@ -72,11 +76,7 @@ function Home({ progress, go }: { progress: Progress; go: (v: View) => void }) {
   const { t } = useI18n();
   return (
     <main className="container">
-      <section className="hero">
-        <h1>{t('appTitle')}</h1>
-        <p className="hero-sub muted">{t('appSubtitle')}</p>
-        <p className="hero-intro">{t('home_intro')}</p>
-      </section>
+      <p className="home-lead">{t('home_intro')}</p>
       <div className="step-grid">
         {STEPS.map((step) => {
           const best = bestExam(progress, step);
