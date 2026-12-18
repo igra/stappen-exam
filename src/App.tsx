@@ -229,12 +229,12 @@ function Exam({ step, puzzles, timed, go, onDone }: {
     <main className="container play" data-step={step}>
       <div className="play-top">
         <div className="play-title">
-          <span className="mode-tag">{t('play_examMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}
+          <span className="play-title-text"><span className="mode-tag">{t('play_examMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}</span>
+          <button type="button" className="link-btn" onClick={() => { if (window.confirm(t('play_quitConfirm'))) go({ name: 'home' }); }}>{t('play_quitExam')}</button>
         </div>
         <div className="play-meta">
           <span>{t('play_puzzleOf', { n: index + 1, total: puzzles.length })}</span>
-          {timed && <span className={`timer ${remaining < 60 ? 'timer-low' : ''}`}>⏱ {t('play_timeLeft')}: {fmtTime(remaining)}</span>}
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => { if (window.confirm(t('play_quitConfirm'))) go({ name: 'home' }); }}>{t('play_quitExam')}</button>
+          {timed && <span className={`timer ${remaining < 60 ? 'timer-low' : ''}`}>⏱ <span className="timer-label">{t('play_timeLeft')}: </span>{fmtTime(remaining)}</span>}
         </div>
       </div>
       <div className="progress" aria-hidden="true"><div className="progress-bar" style={{ width: `${(answered / puzzles.length) * 100}%` }} /></div>
@@ -420,18 +420,20 @@ function Practice({ step, topics, go, onResult }: {
   if (!puzzle) return null;
 
   return (
-    <main className="container play" data-step={step}>
+    <main className="container play play-practice" data-step={step}>
       <div className="play-top">
         <div className="play-title">
-          <span className="mode-tag mode-practice">{t('play_practiceMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}
+          <span className="play-title-text"><span className="mode-tag mode-practice">{t('play_practiceMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}</span>
+          <span className="play-links">
+            <button type="button" className="link-btn" onClick={() => go({ name: 'practiceSetup', step })}>{t('practice_topic')}</button>
+            <button type="button" className="link-btn" onClick={() => go({ name: 'home' })}>{t('play_backToMenu')}</button>
+          </span>
         </div>
         <div className="play-meta">
           <span>{t('play_practiceCount', { n: solved })}</span>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => go({ name: 'practiceSetup', step })}>{t('practice_topic')}</button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => go({ name: 'home' })}>{t('play_backToMenu')}</button>
+          <span className="topic-line">{topics.map((tp) => t(topicKey(step, tp))).join(' · ')}</span>
         </div>
       </div>
-      <div className="topic-line muted">{topics.map((tp) => t(topicKey(step, tp))).join(' · ')}</div>
       <PuzzleRunner key={`${puzzle.id}-${round}`} puzzle={puzzle} mode="practice" onFinished={onFinished} />
       <div className="play-bottom">
         <button type="button" className={`btn ${outcome ? 'btn-primary' : 'btn-secondary'} btn-lg`} onClick={next}>{t('play_skip')} →</button>
