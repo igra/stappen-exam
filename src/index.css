@@ -103,9 +103,6 @@ h3 { margin: 0 0 0.6rem; }
 
 .runner { display: flex; flex-direction: column; gap: 10px; }
 .turn-banner { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.15rem; font-weight: 700; padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--border); }
-.side-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #333; display: inline-block; }
-.dot-w { background: #fff; }
-.dot-b { background: #222; }
 .status-wait { color: var(--muted); }
 .status-good { background: #ecfdf5; color: var(--good); border-color: #86efac; }
 .status-bad { background: #fde8e8; color: var(--bad); border-color: #f1a8a8; }
