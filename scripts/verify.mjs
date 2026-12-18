@@ -6,6 +6,7 @@
 //  - defenseMate1: real mate-in-1 threat; defenseMate2: real mate threat in <= 2
 //  - blocking: check forces an opponent piece onto a flight square of its own king (smothered motif)
 //  - buildExam(): 50 exams per step, exact topic + subtopic quotas
+//  - Step 3: discoveredAttack = true discovered/double check; mateIn2 = sacrificial access mate; pawnEndgame3 = pure K+P
 //  - i18n: 100% key parity nl/en/ru
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
@@ -204,6 +205,79 @@ for (const p of puzzles) if (SUBS[p.topic]) {
   const k = p.topic + '/' + p.subtopic; subCount[k] = (subCount[k] || 0) + 1;
 }
 console.log('  subtopics: ' + Object.entries(subCount).map(([k, v]) => `${k}=${v}`).join(', '));
+
+// ---------- 1b) Step 3 coach feedback invariants ----------
+console.log('1b) Step 3 invariants: discovered/double check, sacrificial access mate in 2, pawn endgames');
+{
+  const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+  // discovered check / double check on moves[1]: king in check, and still in check after removing the piece that moved
+  const dc = puzzles.filter((p) => p.step === 3 && p.topic === 'discoveredAttack');
+  let dcOk = 0, nDisc = 0, nDouble = 0;
+  for (const p of dc) {
+    const c = new Chess(p.fen); c.move(uci(p.moves[0]));
+    const m = c.move(uci(p.moves[1]));
+    let why = '';
+    if (!c.isCheck()) why = 'moves[1] ' + m.san + ' is not a check';
+    else {
+      const king = c.findPiece({ type: 'k', color: c.turn() })[0];
+      const direct = c.attackers(king, m.color).includes(m.to);
+      c.remove(m.to);
+      const uncovered = c.isCheck();
+      if (!uncovered) why = 'moves[1] ' + m.san + ' is a direct check, not a discovered/double check';
+      else if (direct) nDouble++; else nDisc++;
+    }
+    if (why) fail(`step3 discoveredAttack ${p.id}: ${why}`); else dcOk++;
+  }
+  if (dc.length !== 12) fail(`step3 discoveredAttack has ${dc.length} puzzles`);
+  console.log(`  step3 discoveredAttack: ${dcOk}/${dc.length} are true discovered or double checks on moves[1] (${nDisc} discovered check, ${nDouble} double check)`);
+
+  // access mate in 2: sacrifice on moves[1], captured on moves[2] on the same square, net material loss, shielded king
+  const am = puzzles.filter((p) => p.step === 3 && p.topic === 'mateIn2');
+  let amOk = 0;
+  for (const p of am) {
+    const why = [];
+    if (!p.themes.includes('sacrifice')) why.push('no sacrifice theme');
+    if (p.moves.length !== 4) why.push('moves.length=' + p.moves.length);
+    const c = new Chess(p.fen); c.move(uci(p.moves[0]));
+    const opp = c.turn() === 'w' ? 'b' : 'w';
+    const ksq = c.findPiece({ type: 'k', color: opp })[0];
+    let shield = 0;
+    for (const row of c.board()) for (const q of row) if (q && q.color === opp && q.type !== 'k') {
+      const dx = Math.abs(q.square.charCodeAt(0) - ksq.charCodeAt(0)), dy = Math.abs(+q.square[1] - +ksq[1]);
+      if (dx <= 1 && dy <= 1) shield++;
+    }
+    if (shield < 2) why.push('enemy king not shielded (' + shield + ' adjacent friendly pieces/pawns)');
+    if (p.moves.length === 4) {
+      const m1 = c.move(uci(p.moves[1]));
+      if (!'qrbn'.includes(m1.piece) || m1.promotion) why.push('moves[1] is not a piece sacrifice (' + m1.san + ')');
+      const r2 = c.move(uci(p.moves[2]));
+      if (r2.to !== m1.to || r2.captured !== m1.piece) why.push('moves[2] ' + r2.san + ' does not capture the piece on ' + m1.to);
+      const net = VAL[m1.piece] - (m1.captured ? VAL[m1.captured] : 0);
+      if (net <= 0) why.push('no net material sacrifice (net ' + net + ')');
+      c.move(uci(p.moves[3]));
+      if (!c.isCheckmate()) why.push('does not end in mate');
+    }
+    if (why.length) fail(`step3 mateIn2 ${p.id}: ${why.join('; ')}`); else amOk++;
+  }
+  if (am.length !== 12) fail(`step3 mateIn2 has ${am.length} puzzles`);
+  console.log(`  step3 mateIn2 (access): ${amOk}/${am.length} are sacrificial access mates (sacrifice, capture of the sacrificed piece on moves[2], net loss, shielded king)`);
+
+  // pawn endgames: pure K+P positions, 6 ruleOfSquare + 6 keySquares, multi-move solutions
+  const pe = puzzles.filter((p) => p.step === 3 && p.topic === 'pawnEndgame3');
+  let peOk = 0;
+  for (const p of pe) {
+    const why = [];
+    if (!p.themes.includes('pawnEndgame')) why.push('no pawnEndgame theme');
+    if (/[^kpKP1-8\/]/.test(p.fen.split(' ')[0])) why.push('not a pure K+P position');
+    const c = new Chess(p.fen); c.move(uci(p.moves[0]));
+    if (/[^kpKP1-8\/]/.test(c.fen().split(' ')[0])) why.push('not a pure K+P position after setup');
+    if (p.moves.length < 6) why.push('solution shorter than 2 player moves');
+    if (why.length) fail(`step3 pawnEndgame3 ${p.id}: ${why.join('; ')}`); else peOk++;
+  }
+  const sq = pe.filter((p) => p.subtopic === 'ruleOfSquare').length, ks = pe.filter((p) => p.subtopic === 'keySquares').length;
+  if (sq !== 6 || ks !== 6) fail(`step3 pawnEndgame3 split ruleOfSquare=${sq} keySquares=${ks} (expected 6/6)`);
+  console.log(`  step3 pawnEndgame3: ${peOk}/${pe.length} pure K+P with multi-move solutions (ruleOfSquare=${sq}, keySquares=${ks}), ratings ${Math.min(...pe.map((p) => p.rating))}-${Math.max(...pe.map((p) => p.rating))}`);
+}
 
 // ---------- 2) Stockfish ----------
 const sf = new Stockfish();
