@@ -86,9 +86,9 @@ function Home({ progress, go }: { progress: Progress; go: (v: View) => void }) {
           const passed = !!best && best.correct / best.total >= PASS_RATIO;
           const taken = examsForStep(progress, step).length;
           return (
-            <article key={step} className={`step-card ${passed ? 'is-passed' : ''}`}>
+            <article key={step} data-step={step} className={`step-card ${passed ? 'is-passed' : ''}`}>
               <div className="step-card-head">
-                <h2>{t('home_stepTransition', { from: step, to: step + 1 })}</h2>
+                <h2><span className="step-num">{step}</span>{t('home_stepTransition', { from: step, to: step + 1 })}</h2>
                 {passed && <span className="badge badge-pass">✓ {t('home_passed')}</span>}
                 {best && !passed && <span className="badge badge-fail">{t('home_notPassed')}</span>}
               </div>
@@ -228,7 +228,7 @@ function Exam({ step, puzzles, timed, go, onDone }: {
   const answered = index + (outcome ? 1 : 0);
 
   return (
-    <main className="container play">
+    <main className="container play" data-step={step}>
       <div className="play-top">
         <div className="play-title">
           <span className="mode-tag">{t('play_examMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}
@@ -260,7 +260,7 @@ function Result({ result, go }: { result: ExamResult; go: (v: View) => void }) {
   const pct = Math.round((100 * record.correct) / record.total);
   const weak = Object.entries(record.byTopic).filter(([, s]) => s.correct / s.total < PASS_RATIO).map(([tp]) => tp);
   return (
-    <main className="container narrow">
+    <main className="container narrow" data-step={step}>
       <h1>{t('result_title', { from: step, to: step + 1 })}</h1>
       <div className={`result-hero ${record.passed ? 'passed' : 'failed'}`}>
         <div className="result-verdict">{record.passed ? t('result_passed') : t('result_notPassed')}</div>
@@ -291,9 +291,9 @@ function Result({ result, go }: { result: ExamResult; go: (v: View) => void }) {
       <div className="result-actions">
         <button type="button" className="btn btn-primary btn-lg btn-home" onClick={() => go({ name: 'home' })}>⌂ {t('nav_allTests')}</button>
         {weak.length > 0 ? (
-          <button type="button" className="btn btn-primary btn-lg" onClick={() => go({ name: 'practice', step, topics: weak })}>{t('result_practiceWeak')}</button>
+          <button type="button" className="btn btn-secondary btn-lg" onClick={() => go({ name: 'practice', step, topics: weak })}>{t('result_practiceWeak')}</button>
         ) : (
-          <button type="button" className="btn btn-primary btn-lg" onClick={() => go({ name: 'practice', step, topics: TOPICS[step] })}>{t('result_practiceAll')}</button>
+          <button type="button" className="btn btn-secondary btn-lg" onClick={() => go({ name: 'practice', step, topics: TOPICS[step] })}>{t('result_practiceAll')}</button>
         )}
         {missed.length > 0 ? (
           <button type="button" className="btn btn-secondary btn-lg" onClick={() => go({ name: 'review', result })}>{t('result_review')} ({missed.length})</button>
@@ -349,7 +349,7 @@ function PracticeSetup({ step: initialStep, topics: initialTopics, weak, progres
   };
 
   return (
-    <main className="container narrow">
+    <main className="container narrow" data-step={step}>
       <h1>{t('practice_title')}</h1>
       <div className="panel">
         <div className="field">
@@ -422,7 +422,7 @@ function Practice({ step, topics, go, onResult }: {
   if (!puzzle) return null;
 
   return (
-    <main className="container play">
+    <main className="container play" data-step={step}>
       <div className="play-top">
         <div className="play-title">
           <span className="mode-tag mode-practice">{t('play_practiceMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}
