@@ -4975,24 +4975,27 @@
     ]
   },
   {
-    "id": "06a9D",
+    "id": "C22W4",
     "step": 4,
     "topic": "attraction",
-    "fen": "4k3/4q3/7Q/1P1pp1pK/4p1B1/4P1P1/P4n1P/8 w - - 1 43",
+    "fen": "8/6k1/3p4/8/5N2/q5p1/2PK4/6R1 b - - 2 48",
     "moves": [
-      "h6g5",
-      "e7h7",
-      "g5h6",
-      "h7h6",
-      "h5h6",
-      "f2g4"
+      "a3f3",
+      "g1g3",
+      "f3g3",
+      "f4h5",
+      "g7g6",
+      "h5g3"
     ],
-    "rating": 1579,
+    "rating": 1600,
     "themes": [
-      "advantage",
       "attraction",
+      "crushing",
       "endgame",
-      "long"
+      "exposedKing",
+      "fork",
+      "long",
+      "sacrifice"
     ],
     "subtopic": "attraction"
   },
@@ -5068,23 +5071,23 @@
     "subtopic": "attraction"
   },
   {
-    "id": "07EoQ",
+    "id": "MQuXY",
     "step": 4,
     "topic": "attraction",
-    "fen": "rr6/2q1kp2/6pB/ppp1P2n/P2p3P/1P1P4/2P2R1Q/1K3N2 b - - 3 33",
+    "fen": "3q1bk1/pp1b1p2/4pn2/3p4/1PrP2BP/P1N1P3/5KP1/2RQ3R w - - 1 24",
     "moves": [
-      "b5a4",
-      "f2f7",
-      "e7f7",
-      "e5e6",
-      "f7e6",
-      "h2c7"
+      "g4e2",
+      "c4c3",
+      "c1c3",
+      "f6e4",
+      "f2g1",
+      "e4c3"
     ],
-    "rating": 1672,
+    "rating": 1600,
     "themes": [
       "advantage",
       "attraction",
-      "discoveredAttack",
+      "fork",
       "long",
       "middlegame",
       "sacrifice"
@@ -7035,27 +7038,24 @@
     "subtopic": "prepPin"
   },
   {
-    "id": "0Ar7S",
+    "id": "mUf58",
     "step": 5,
     "topic": "prepTactics5",
-    "fen": "r1b2bk1/p2n2pp/7q/3p4/3p4/3B2B1/PP1NQ1PP/2R3K1 b - - 1 21",
+    "fen": "2r3k1/7p/p1p3q1/4PB2/p1p2Q1P/2P5/7K/8 b - - 0 38",
     "moves": [
-      "d7f6",
-      "c1c8",
-      "a8c8",
-      "e2e6",
-      "g8h8",
-      "e6c8"
+      "c8f8",
+      "f4c4",
+      "g6f7",
+      "f5e6",
+      "f7e6",
+      "c4e6"
     ],
-    "rating": 1568,
+    "rating": 1600,
     "themes": [
-      "attraction",
       "crushing",
-      "fork",
+      "endgame",
       "long",
-      "middlegame",
-      "pin",
-      "sacrifice"
+      "pin"
     ],
     "subtopic": "prepPin"
   },
@@ -8132,245 +8132,206 @@
     ]
   },
   {
-    "id": "oJqS9",
+    "id": "cur_s5_draw1",
     "step": 5,
     "topic": "draws5",
-    "fen": "2k1r3/pp2P3/2p2bp1/q1P1p2p/4p3/2N3PP/P4P2/R1QB2K1 w - - 0 24",
+    "fen": "7k/r7/5p2/8/8/3q3p/Q6P/7K b - - 0 1",
     "moves": [
-      "c3e4",
-      "a5e1",
-      "g1h2",
-      "e1e4"
+      "a7g7",
+      "a2g8"
     ],
-    "rating": 1490,
-    "themes": [
-      "equality",
-      "fork",
-      "middlegame",
-      "short"
-    ],
-    "promptKey": "prompt_saveDraw"
-  },
-  {
-    "id": "OojVy",
-    "step": 5,
-    "topic": "draws5",
-    "fen": "3r4/1Pk2pp1/2P1p3/R6p/2KN3P/2R3P1/8/1r6 w - - 1 47",
-    "moves": [
-      "c4c5",
-      "d8d5",
-      "c5c4",
-      "d5a5"
-    ],
-    "rating": 1452,
+    "rating": 1550,
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "skewer"
+      "stalemate"
     ],
     "promptKey": "prompt_saveDraw"
   },
   {
-    "id": "Rsp22",
+    "id": "cur_s5_draw2",
     "step": 5,
     "topic": "draws5",
-    "fen": "2r5/R4pk1/6p1/1p2p2p/3n4/P2N4/2r4P/5R1K b - - 4 40",
+    "fen": "7k/r7/5p2/8/1q6/7p/Q6P/7K b - - 0 1",
     "moves": [
-      "d4f3",
-      "f1f3",
-      "c2c7",
-      "a7c7"
+      "a7g7",
+      "a2g8"
     ],
-    "rating": 1486,
+    "rating": 1550,
     "themes": [
       "endgame",
       "equality",
-      "hangingPiece",
-      "short"
+      "stalemate"
     ],
     "promptKey": "prompt_saveDraw"
   },
   {
-    "id": "saP7Y",
+    "id": "cur_s5_draw3",
     "step": 5,
     "topic": "draws5",
-    "fen": "2r5/4pk2/6P1/2Bp3p/1b2p2R/pr4P1/7P/2R3K1 b - - 0 39",
+    "fen": "k7/r7/2p5/3q4/8/p7/P6Q/K7 b - - 0 1",
     "moves": [
-      "f7g7",
-      "c5d4",
-      "g7g6",
-      "c1c8"
+      "a7b7",
+      "h2b8"
     ],
-    "rating": 1450,
-    "themes": [
-      "discoveredAttack",
-      "endgame",
-      "equality",
-      "short"
-    ],
-    "promptKey": "prompt_saveDraw"
-  },
-  {
-    "id": "R6Ae6",
-    "step": 5,
-    "topic": "draws5",
-    "fen": "8/6N1/3P2Rp/pp2kn2/8/8/5R2/3r2K1 w - - 1 46",
-    "moves": [
-      "g1g2",
-      "f5h4",
-      "g2h2",
-      "h4g6"
-    ],
-    "rating": 1479,
+    "rating": 1550,
     "themes": [
       "endgame",
       "equality",
-      "fork",
-      "short"
+      "stalemate"
     ],
     "promptKey": "prompt_saveDraw"
   },
   {
-    "id": "oznDa",
+    "id": "cur_s5_draw4",
     "step": 5,
     "topic": "draws5",
-    "fen": "1r4k1/r4p1p/6p1/p1pp3q/8/3QR3/1P3P2/5KR1 b - - 0 43",
+    "fen": "k7/r7/2p5/8/2q5/p7/P6Q/K7 b - - 0 1",
     "moves": [
-      "b8b2",
-      "e3e8",
-      "g8g7",
-      "d3c3",
-      "d5d4",
-      "c3b2"
+      "a7b7",
+      "h2b8"
     ],
-    "rating": 1489,
+    "rating": 1550,
     "themes": [
       "endgame",
       "equality",
-      "fork",
-      "long"
+      "stalemate"
     ],
     "promptKey": "prompt_saveDraw"
   },
   {
-    "id": "GL9I2",
+    "id": "cur_s5_draw5",
     "step": 5,
     "topic": "draws5",
-    "fen": "6rk/pbp2p1p/1pq2p2/8/5Q2/1P3P2/P1P3PP/5RK1 b - - 2 22",
+    "fen": "8/8/8/8/8/k7/p7/1B2K3 b - - 0 1",
     "moves": [
-      "c6c2",
-      "f4f6",
-      "g8g7",
-      "f6d8"
+      "a3b3",
+      "b1a2"
     ],
-    "rating": 1549,
+    "rating": 1500,
     "themes": [
       "endgame",
       "equality",
-      "short"
+      "insufficientMaterial"
     ],
     "promptKey": "prompt_saveDraw"
   },
   {
-    "id": "gfyP7",
+    "id": "cur_s5_draw6",
     "step": 5,
     "topic": "draws5",
-    "fen": "5rk1/b4rp1/p1p1p3/1p1pPpB1/1P3Pqp/2P1P2R/P1Q3PP/7K b - - 1 34",
+    "fen": "8/8/8/8/k7/8/p7/1B2K3 b - - 0 1",
     "moves": [
-      "g7g6",
-      "h3h4",
-      "g4h4",
-      "g5h4"
+      "a4a3",
+      "b1a2"
     ],
-    "rating": 1471,
-    "themes": [
-      "equality",
-      "middlegame",
-      "short",
-      "trappedPiece"
-    ],
-    "promptKey": "prompt_saveDraw"
-  },
-  {
-    "id": "tSnPa",
-    "step": 5,
-    "topic": "draws5",
-    "fen": "r1b1k3/p1pp4/1pnb4/3N1p1r/8/7P/PPP2PP1/R1B2RK1 b q - 3 14",
-    "moves": [
-      "c8b7",
-      "d5f6",
-      "e8f7",
-      "f6h5"
-    ],
-    "rating": 1516,
-    "themes": [
-      "equality",
-      "fork",
-      "middlegame",
-      "short"
-    ],
-    "promptKey": "prompt_saveDraw"
-  },
-  {
-    "id": "9xO5N",
-    "step": 5,
-    "topic": "draws5",
-    "fen": "4q3/6pk/R3Brp1/7p/1Q6/1KP2P1P/PP6/8 w - - 6 41",
-    "moves": [
-      "b4e4",
-      "e8b5",
-      "b3c2",
-      "b5a6"
-    ],
-    "rating": 1570,
+    "rating": 1500,
     "themes": [
       "endgame",
       "equality",
-      "fork",
-      "short"
+      "insufficientMaterial"
     ],
     "promptKey": "prompt_saveDraw"
   },
   {
-    "id": "mFMn5",
+    "id": "cur_s5_draw7",
     "step": 5,
     "topic": "draws5",
-    "fen": "5r1k/p2Q1p2/1p3qpp/n7/4R3/P7/1P3PPP/R5K1 w - - 1 24",
+    "fen": "8/8/8/8/k7/8/p7/2N1K3 b - - 0 1",
     "moves": [
-      "d7d4",
-      "f6d4",
-      "e4d4",
-      "a5b3",
-      "a1d1",
-      "b3d4"
+      "a4a3",
+      "c1a2"
     ],
-    "rating": 1486,
+    "rating": 1500,
     "themes": [
-      "attraction",
       "endgame",
       "equality",
-      "fork",
-      "long"
+      "insufficientMaterial"
     ],
     "promptKey": "prompt_saveDraw"
   },
   {
-    "id": "rfNce",
+    "id": "cur_s5_draw8",
     "step": 5,
     "topic": "draws5",
-    "fen": "r1b2rk1/q2p2bp/2n1p1p1/2p2p2/N4P2/4PN2/PP1B2PP/1R1QKB1R w K - 3 16",
+    "fen": "8/8/8/8/k7/8/p7/1B1K4 b - - 0 1",
     "moves": [
-      "f1e2",
-      "a7a4",
-      "d1a4",
-      "a8a4"
+      "a4a3",
+      "b1a2"
     ],
-    "rating": 1461,
+    "rating": 1500,
     "themes": [
+      "endgame",
       "equality",
-      "opening",
-      "short"
+      "insufficientMaterial"
+    ],
+    "promptKey": "prompt_saveDraw"
+  },
+  {
+    "id": "cur_s5_draw9",
+    "step": 5,
+    "topic": "draws5",
+    "fen": "6bk/2p1N1p1/5p1p/7B/5n2/r6P/6PK/8 b - - 6 37",
+    "moves": [
+      "f4h5",
+      "e7g6"
+    ],
+    "rating": 1500,
+    "themes": [
+      "endgame",
+      "equality",
+      "perpetualCheck"
+    ],
+    "promptKey": "prompt_saveDraw"
+  },
+  {
+    "id": "cur_s5_draw10",
+    "step": 5,
+    "topic": "draws5",
+    "fen": "5k2/4r3/7Q/2p3pP/P2pn3/1P1B4/K1P2p2/4q3 b - - 0 52",
+    "moves": [
+      "f8e8",
+      "d3b5"
+    ],
+    "rating": 2205,
+    "themes": [
+      "endgame",
+      "equality",
+      "perpetualCheck"
+    ],
+    "promptKey": "prompt_saveDraw"
+  },
+  {
+    "id": "cur_s5_draw11",
+    "step": 5,
+    "topic": "draws5",
+    "fen": "rn3r1k/p2q2pp/1p1bN3/3Nn1P1/5p1P/P7/1PQ1PP2/R1B2RK1 w - - 3 20",
+    "moves": [
+      "e6f8",
+      "d7g4"
+    ],
+    "rating": 1644,
+    "themes": [
+      "endgame",
+      "equality",
+      "perpetualCheck"
+    ],
+    "promptKey": "prompt_saveDraw"
+  },
+  {
+    "id": "cur_s5_draw12",
+    "step": 5,
+    "topic": "draws5",
+    "fen": "8/1b1k3p/5Qp1/1p1p4/1P1P2K1/5PP1/r6r/8 b - - 1 51",
+    "moves": [
+      "d7c7",
+      "f6e7"
+    ],
+    "rating": 1737,
+    "themes": [
+      "endgame",
+      "equality",
+      "perpetualCheck"
     ],
     "promptKey": "prompt_saveDraw"
   },

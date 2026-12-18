@@ -309,6 +309,95 @@ console.log('1b) Step 3 invariants: discovered/double check, sacrificial access 
   console.log(`  step5 endgames: pawnBreakthrough5=${s5peOk}/${s5pe.length}, rookEndgame5=${s5reOk}/${s5re.length}, rookVsPawn5=${s5rvpOk}/${s5rvp.length}`);
 }
 
+
+// ---------- 1c) GB-16 motif invariants ----------
+console.log('1c) Motif invariants: Step 4 attraction, Step 5 prepTactics5 (prepPin/prepDiscovered), Step 5 draws5');
+{
+  const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+  const fx = (s) => s.charCodeAt(0) - 97, fy = (s) => +s[1] - 1;
+  const sqn = (x, y) => String.fromCharCode(97 + x) + (y + 1);
+  const at = (c, s) => c.get(s) || null;
+  const attacksFrom = (c, s) => { const pc = at(c, s); if (!pc) return []; const out = []; for (let x = 0; x < 8; x++) for (let y = 0; y < 8; y++) { const t = sqn(x, y); if (t !== s && c.attackers(t, pc.color).includes(s)) out.push(t); } return out; };
+  const dir = (a, b) => { const dx = fx(b) - fx(a), dy = fy(b) - fy(a); if (!dx && !dy) return null; if (dx && dy && Math.abs(dx) !== Math.abs(dy)) return null; return [Math.sign(dx), Math.sign(dy)]; };
+  const rayBeyond = (from, through) => { const d = dir(from, through); if (!d) return []; const out = []; let i = fx(through) + d[0], j = fy(through) + d[1]; while (i >= 0 && i < 8 && j >= 0 && j < 8) { out.push(sqn(i, j)); i += d[0]; j += d[1]; } return out; };
+  const states = (p) => { const out = [new Chess(p.fen)]; const c = new Chess(p.fen); for (const m of p.moves) { c.move(uci(m)); out.push(new Chess(c.fen())); } return out; };
+  const sliderOk = (type, d) => { const diag = d[0] !== 0 && d[1] !== 0; return type === 'q' || (type === 'b' && diag) || (type === 'r' && !diag); };
+
+  const attr = puzzles.filter((p) => p.step === 4 && p.topic === 'attraction');
+  let attrOk = 0;
+  for (const p of attr) {
+    const why = [];
+    if (p.moves.length !== 6) why.push('moves.length=' + p.moves.length);
+    else {
+      const st = states(p);
+      const opp = st[1].turn() === 'w' ? 'b' : 'w';
+      const m1 = new Chess(st[1].fen()).move(uci(p.moves[1]));
+      const m2 = new Chess(st[2].fen()).move(uci(p.moves[2]));
+      const m3 = new Chess(st[3].fen()).move(uci(p.moves[3]));
+      const lured = at(st[3], m2.to);
+      if (m2.to !== m1.to) why.push(`moves[2] ${m2.san} does not recapture/move onto the square of moves[1] (${m1.to})`);
+      if (!lured || lured.color !== opp) why.push('no enemy piece lured');
+      else if (lured.type === 'p') why.push('lured piece is a pawn');
+      const targets = attacksFrom(st[4], m3.to).filter((t) => { const q = at(st[4], t); return q && q.color === opp; });
+      if (targets.length < 2) why.push(`moves[3] ${m3.san} attacks only ${targets.length} enemy piece(s)`);
+      if (!targets.includes(m2.to)) why.push(`moves[3] ${m3.san} does not attack the lured piece on ${m2.to}`);
+      if (targets.filter((t) => { const q = at(st[4], t); return q.type === 'k' || VAL[q.type] >= 3; }).length < 2) why.push('fewer than 2 valuable targets');
+    }
+    if (why.length) fail(`step4 attraction ${p.id}: ${why.join('; ')}`); else attrOk++;
+  }
+  console.log(`  step4 attraction: ${attrOk}/${attr.length} lure an enemy piece/king (moves[1]->moves[2]) and follow up on moves[3] with a double attack on >=2 targets incl. the lured piece`);
+
+  const prep = puzzles.filter((p) => p.step === 5 && p.topic === 'prepTactics5');
+  let pinOk = 0, discOk = 0;
+  for (const p of prep) {
+    const why = [];
+    if (p.moves.length !== 6) why.push('moves.length=' + p.moves.length);
+    else if (p.subtopic === 'prepPin') {
+      const st = states(p);
+      const m3 = new Chess(st[3].fen()).move(uci(p.moves[3]));
+      const opp = m3.color === 'w' ? 'b' : 'w';
+      if (!'qrb'.includes(m3.piece)) why.push(`moves[3] ${m3.san} is not a sliding piece`);
+      const pins = [];
+      for (const t of attacksFrom(st[4], m3.to)) {
+        const q = at(st[4], t); if (!q || q.color !== opp || q.type === 'k') continue;
+        const d = dir(m3.to, t); if (!d || !sliderOk(m3.piece, d)) continue;
+        for (const b of rayBeyond(m3.to, t)) { const r = at(st[4], b); if (!r) continue; if (r.color === opp && (r.type === 'k' || VAL[r.type] > VAL[q.type])) pins.push(t); break; }
+      }
+      if (!pins.length) why.push(`moves[3] ${m3.san} creates no pin (fork?)`);
+      if (st[4].isCheck() && !pins.length) why.push('direct check without pin');
+      if (why.length) fail(`step5 prepPin ${p.id}: ${why.join('; ')}`); else pinOk++;
+    } else {
+      const st = states(p);
+      const before = st[3]; const c = new Chess(before.fen());
+      const m3 = c.move(uci(p.moves[3]));
+      const me = m3.color, opp = me === 'w' ? 'b' : 'w';
+      let found = false;
+      for (const row of before.board()) for (const q of row) {
+        if (!q || q.color !== me || !'qrb'.includes(q.type) || q.square === m3.from) continue;
+        const bAtt = attacksFrom(before, q.square);
+        if (!bAtt.includes(m3.from)) continue;
+        for (const t of attacksFrom(c, q.square)) {
+          if (bAtt.includes(t)) continue;
+          const e = at(c, t); if (!e || e.color !== opp) continue;
+          const d1 = dir(q.square, m3.from), d2 = dir(m3.from, t);
+          if (!d1 || !d2 || d1[0] !== d2[0] || d1[1] !== d2[1]) continue;
+          if (e.type === 'k' || VAL[e.type] >= 3) found = true;
+        }
+      }
+      if (!found) why.push(`moves[3] ${m3.san} unveils no discovered attack`);
+      if (why.length) fail(`step5 prepDiscovered ${p.id}: ${why.join('; ')}`); else discOk++;
+    }
+  }
+  console.log(`  step5 prepTactics5: prepPin ${pinOk}/6 genuine pins on moves[3], prepDiscovered ${discOk}/6 genuine discovered attacks on moves[3]`);
+
+  const draws = puzzles.filter((p) => p.step === 5 && p.topic === 'draws5');
+  let dOk = 0;
+  for (const p of draws) {
+    if (p.moves.length !== 2) { fail(`step5 draws5 ${p.id}: moves.length=${p.moves.length} (expected 2: setup + one draw-saving move)`); } else dOk++;
+  }
+  console.log(`  step5 draws5: ${dOk}/${draws.length} are one-player-move draw puzzles (moves.length === 2)`);
+}
+
 // ---------- 2) Stockfish ----------
 const sf = new Stockfish();
 await sf.init();
