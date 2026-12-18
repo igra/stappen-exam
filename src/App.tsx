@@ -43,9 +43,8 @@ function Header({ go, isHome }: { go: (v: View) => void; isHome: boolean }) {
   const { lang, setLang, t } = useI18n();
   return (
     <header className="header">
-      <button type="button" className="brand" onClick={() => go({ name: 'home' })}>
+      <button type="button" className="brand" aria-label={t('nav_allTests')} title={t('nav_allTests')} onClick={() => go({ name: 'home' })}>
         <span className="brand-icon" aria-hidden="true">♞</span>
-        <span>Stappenmethode</span>
       </button>
       <div className="header-right">
         {!isHome && (
