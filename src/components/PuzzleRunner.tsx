@@ -200,7 +200,8 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
     <div className="runner" data-puzzle-id={puzzle.id}>
       {puzzle.promptKey && <div className="puzzle-prompt">{t(puzzle.promptKey as TKey)}</div>}
       <div className={`turn-banner ${status.cls}`} aria-live="polite">
-        <span className={`side-dot ${sideToMove === 'w' ? 'dot-w' : 'dot-b'}`} />
+        {status.cls.startsWith('status-turn') && <span className={`side-dot ${sideToMove === 'w' ? 'dot-w' : 'dot-b'}`} />}
+        {phase === 'solved' && <span className="status-icon status-icon-good" aria-hidden="true">✓</span>}
         {status.text}
       </div>
       <Board fen={fen} orientation={orientation} interactive={phase === 'player'} lastMove={lastMove}
