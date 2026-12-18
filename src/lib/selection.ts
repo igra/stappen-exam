@@ -65,6 +65,7 @@ export const SUBTOPIC_QUOTAS: Record<string, Record<string, number>> = {
   seventhRankQvsP: { queenVsPawn: 1, seventhRank: 1 },
   prepTactics5: { prepDiscovered: 1, prepPin: 1 },
   pawnBreakthrough5: { breakthrough: 1, pawnRace: 1 },
+  draws5: { wrongBishop: 1, stalemate: 0, insufficientMaterial: 0, perpetualCheck: 0 },
 };
 
 export function shuffle<T>(arr: T[], rnd: () => number = Math.random): T[] {

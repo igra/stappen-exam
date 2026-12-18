@@ -172,7 +172,7 @@ const en = {
   topic_5_rookEndgame5: 'Rook endgames',
   topic_5_rookVsPawn5: 'Rook vs pawn',
   topic_5_positional5: 'Strong squares, open files & time',
-  topic_5_draws5: 'Draws (saving the half point)',
+  topic_5_draws5: 'Draws: stalemate, wrong bishop, perpetual',
   topic_5_defense5: 'Advanced defense & counterplay',
 };
 
@@ -349,7 +349,7 @@ const nl: Record<TKey, string> = {
   topic_5_rookEndgame5: 'Toreneindspel',
   topic_5_rookVsPawn5: 'Toren tegen pion',
   topic_5_positional5: 'Sterke velden, open lijnen & tijd',
-  topic_5_draws5: 'Remise (stelling redden)',
+  topic_5_draws5: 'Remise: pat, verkeerde loper, eeuwig schaak',
   topic_5_defense5: 'Verdedigen & tegenspel (Stap 5)',
 };
 
@@ -524,7 +524,7 @@ const ru: Record<TKey, string> = {
   topic_5_rookEndgame5: 'Ладейные эндшпили',
   topic_5_rookVsPawn5: 'Ладья против пешки',
   topic_5_positional5: 'Сильные поля, открытые линии и время',
-  topic_5_draws5: 'Ничьи (спасение позиции)',
+  topic_5_draws5: 'Ничьи: пат, «не тот слон», вечный шах',
   topic_5_defense5: 'Защита и контригра (Ступень 5)',
 };
 

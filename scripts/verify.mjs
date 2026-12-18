@@ -34,6 +34,7 @@ const SUBS = {
   seventhRankQvsP: { queenVsPawn: 1, seventhRank: 1 },
   prepTactics5: { prepDiscovered: 1, prepPin: 1 },
   pawnBreakthrough5: { breakthrough: 1, pawnRace: 1 },
+  draws5: { wrongBishop: 1, stalemate: 0, insufficientMaterial: 0, perpetualCheck: 0 },
 };
 
 let failures = 0;
@@ -395,6 +396,23 @@ console.log('1c) Motif invariants: Step 4 attraction, Step 5 prepTactics5 (prepP
   for (const p of draws) {
     if (p.moves.length !== 2) { fail(`step5 draws5 ${p.id}: moves.length=${p.moves.length} (expected 2: setup + one draw-saving move)`); } else dOk++;
   }
+  let wbOk = 0;
+  for (const p of draws.filter((x) => x.subtopic === 'wrongBishop')) {
+    const c = new Chess(p.fen); for (const m of p.moves) c.move(uci(m));
+    const pcs = c.board().flat().filter((x) => x && x.type !== 'k');
+    const b = pcs.filter((x) => x.type === 'b'), pw = pcs.filter((x) => x.type === 'p'), n = pcs.filter((x) => x.type === 'n');
+    const why = [];
+    if (pcs.length !== 3 || b.length !== 1 || pw.length !== 1 || n.length !== 1 || b[0].color !== pw[0].color || n[0].color === b[0].color) why.push('material is not wrong bishop + rook pawn vs sacrificing knight');
+    else {
+      const f = pw[0].square[0]; if (f !== 'a' && f !== 'h') why.push('pawn is not a rook pawn');
+      const corner = f + (pw[0].color === 'w' ? '8' : '1');
+      const col = (s) => ('abcdefgh'.indexOf(s[0]) + Number(s[1])) % 2;
+      if (col(corner) === col(b[0].square)) why.push('bishop is not the wrong bishop');
+    }
+    if (why.length) fail('step5 wrongBishop ' + p.id + ': ' + why.join('; ')); else wbOk++;
+  }
+  if (wbOk < 4) fail('step5 draws5: only ' + wbOk + ' wrongBishop puzzles');
+  console.log('  step5 draws5 wrongBishop: ' + wbOk + '/4 genuine wrong bishop + rook pawn draws (knight sac on the extra pawn)');
   console.log(`  step5 draws5: ${dOk}/${draws.length} are one-player-move draw puzzles (moves.length === 2)`);
 }
 

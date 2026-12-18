@@ -7812,29 +7812,20 @@
     ]
   },
   {
-    "id": "Abdck",
+    "id": "cur_s5_rvp1",
     "step": 5,
     "topic": "rookVsPawn5",
-    "fen": "2K5/8/4R3/P4p2/5k2/4p1p1/8/8 w - - 0 66",
+    "fen": "8/8/1K6/4k3/R7/1p6/8/8 b - - 0 1",
     "moves": [
-      "a5a6",
-      "g3g2",
-      "e6g6",
-      "e3e2",
-      "a6a7",
-      "e2e1q",
-      "a7a8q",
-      "e1e8"
+      "b3b2",
+      "a4b4"
     ],
-    "rating": 1536,
+    "rating": 1550,
     "themes": [
-      "advancedPawn",
-      "crushing",
       "endgame",
-      "master",
-      "promotion",
       "rookEndgame",
-      "veryLong"
+      "advancedPawn",
+      "defensiveMove"
     ]
   },
   {
@@ -8146,24 +8137,26 @@
       "equality",
       "stalemate"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "stalemate"
   },
   {
-    "id": "cur_s5_draw2",
+    "id": "cur_s5_wb1",
     "step": 5,
     "topic": "draws5",
-    "fen": "7k/r7/5p2/8/1q6/7p/Q6P/7K b - - 0 1",
+    "fen": "8/3BK2k/8/4P3/7P/5n2/8/8 w - - 0 1",
     "moves": [
-      "a7g7",
-      "a2g8"
+      "e7d6",
+      "f3e5"
     ],
-    "rating": 1550,
+    "rating": 1700,
     "themes": [
       "endgame",
       "equality",
-      "stalemate"
+      "wrongBishop"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "wrongBishop"
   },
   {
     "id": "cur_s5_draw3",
@@ -8180,24 +8173,26 @@
       "equality",
       "stalemate"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "stalemate"
   },
   {
-    "id": "cur_s5_draw4",
+    "id": "cur_s5_wb2",
     "step": 5,
     "topic": "draws5",
-    "fen": "k7/r7/2p5/8/2q5/p7/P6Q/K7 b - - 0 1",
+    "fen": "1K6/1B4k1/8/8/7P/6P1/8/7n w - - 0 1",
     "moves": [
-      "a7b7",
-      "h2b8"
+      "b8c8",
+      "h1g3"
     ],
-    "rating": 1550,
+    "rating": 1650,
     "themes": [
       "endgame",
       "equality",
-      "stalemate"
+      "wrongBishop"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "wrongBishop"
   },
   {
     "id": "cur_s5_draw5",
@@ -8214,24 +8209,26 @@
       "equality",
       "insufficientMaterial"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "insufficientMaterial"
   },
   {
-    "id": "cur_s5_draw6",
+    "id": "cur_s5_wb3",
     "step": 5,
     "topic": "draws5",
-    "fen": "8/8/8/8/k7/8/p7/1B2K3 b - - 0 1",
+    "fen": "7k/5n2/3P1K2/7P/4B3/8/8/8 w - - 0 1",
     "moves": [
-      "a4a3",
-      "b1a2"
+      "f6g6",
+      "f7d6"
     ],
-    "rating": 1500,
+    "rating": 1750,
     "themes": [
       "endgame",
       "equality",
-      "insufficientMaterial"
+      "wrongBishop"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "wrongBishop"
   },
   {
     "id": "cur_s5_draw7",
@@ -8248,24 +8245,26 @@
       "equality",
       "insufficientMaterial"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "insufficientMaterial"
   },
   {
-    "id": "cur_s5_draw8",
+    "id": "cur_s5_wb4",
     "step": 5,
     "topic": "draws5",
-    "fen": "8/8/8/8/k7/8/p7/1B1K4 b - - 0 1",
+    "fen": "3n3k/8/4P3/5K1P/2B5/8/8/8 w - - 0 1",
     "moves": [
-      "a4a3",
-      "b1a2"
+      "f5f6",
+      "d8e6"
     ],
-    "rating": 1500,
+    "rating": 1600,
     "themes": [
       "endgame",
       "equality",
-      "insufficientMaterial"
+      "wrongBishop"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "wrongBishop"
   },
   {
     "id": "cur_s5_draw9",
@@ -8282,7 +8281,8 @@
       "equality",
       "perpetualCheck"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "perpetualCheck"
   },
   {
     "id": "cur_s5_draw10",
@@ -8299,7 +8299,8 @@
       "equality",
       "perpetualCheck"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "perpetualCheck"
   },
   {
     "id": "cur_s5_draw11",
@@ -8316,7 +8317,8 @@
       "equality",
       "perpetualCheck"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "perpetualCheck"
   },
   {
     "id": "cur_s5_draw12",
@@ -8333,7 +8335,8 @@
       "equality",
       "perpetualCheck"
     ],
-    "promptKey": "prompt_saveDraw"
+    "promptKey": "prompt_saveDraw",
+    "subtopic": "perpetualCheck"
   },
   {
     "id": "09TTJ",
