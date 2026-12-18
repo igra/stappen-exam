@@ -39,10 +39,21 @@ export const EXAM_BLUEPRINT: Record<Step, Record<string, number>> = {
     preparatoryMove: 3,
     interference: 2,
     clearance: 2,
-    attractionBlocking: 3,
+    attraction: 2,
+    blocking: 1,
     seventhRankQvsP: 3,
     defense4: 2,
   },
+};
+
+/**
+ * Guaranteed sub-skill coverage inside a topic quota: each listed subtopic gets at least `min`
+ * puzzles in every exam; remaining slots are filled from the whole topic pool.
+ */
+export const SUBTOPIC_QUOTAS: Record<string, Record<string, number>> = {
+  specialRules: { castling: 1, enPassant: 1, stalemate: 1 },
+  pawnEndgame3: { ruleOfSquare: 1, keySquares: 1 },
+  seventhRankQvsP: { queenVsPawn: 1, seventhRank: 1 },
 };
 
 export function shuffle<T>(arr: T[], rnd: () => number = Math.random): T[] {
@@ -69,7 +80,21 @@ export function buildExam(all: Puzzle[], step: Step, recent: string[], rnd: () =
     const pool = all.filter((p) => p.step === step && p.topic === topic);
     const fresh = shuffle(pool.filter((p) => !recentSet.has(p.id)), rnd);
     const old = shuffle(pool.filter((p) => recentSet.has(p.id)), rnd);
-    chosen.push(...[...fresh, ...old].slice(0, quota));
+    const ordered = [...fresh, ...old];
+    const sub = SUBTOPIC_QUOTAS[topic];
+    if (!sub) {
+      chosen.push(...ordered.slice(0, quota));
+      continue;
+    }
+    const picked: Puzzle[] = [];
+    for (const [name, min] of Object.entries(sub)) {
+      picked.push(...ordered.filter((p) => p.subtopic === name && !picked.includes(p)).slice(0, min));
+    }
+    for (const p of ordered) {
+      if (picked.length >= quota) break;
+      if (!picked.includes(p)) picked.push(p);
+    }
+    chosen.push(...shuffle(picked.slice(0, quota), rnd));
   }
 
   if (chosen.length < EXAM_SIZE) {

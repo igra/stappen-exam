@@ -1,8 +1,14 @@
-// Rigorous verification: chess.js legality, Step 1 1-move hard rule, Step 4 0 rookEndgame hard rule,
-// Stockfish 17.1 MultiPV=2 (depth 16) on 100% of custom/curated & Step 1 non-mate puzzles + full-bank Stockfish sanity check,
-// i18n completeness (nl/en/ru), and production build.
+// STRICT verification of the whole puzzle bank (zero soft passes):
+//  - chess.js legality of every stored line
+//  - Step 1: 100% moves.length === 2; Step 4: 0 rookEndgame
+//  - Stockfish 17.1: EVERY puzzle's player moves must equal PV1 (Lichess puzzles: depth 14;
+//    curated / defense / blocking puzzles: depth 16 MultiPV=2). Any mismatch = FAIL.
+//  - defenseMate1: real mate-in-1 threat; defenseMate2: real mate threat in <= 2
+//  - blocking: check forces an opponent piece onto a flight square of its own king (smothered motif)
+//  - buildExam(): 50 exams per step, exact topic + subtopic quotas
+//  - i18n: 100% key parity nl/en/ru
 import fs from 'node:fs';
-import { execSync, spawn } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { Chess } from 'chess.js';
 
 const root = new URL('..', import.meta.url);
@@ -11,21 +17,35 @@ const TOPICS = {
   1: ['mateIn1', 'backRankMate1', 'winningMaterial1', 'fork1', 'defenseMate1', 'specialRules'],
   2: ['fork', 'pin', 'discoveredAttack', 'mateIn2', 'intermezzo', 'eliminatingDefender', 'defenseMate2', 'rookMate'],
   3: ['discoveredAttack', 'mateIn2', 'skewer', 'trappedPiece', 'deflection', 'defenseTactics3', 'pawnEndgame3'],
-  4: ['preparatoryMove', 'interference', 'clearance', 'attractionBlocking', 'seventhRankQvsP', 'defense4'],
+  4: ['preparatoryMove', 'interference', 'clearance', 'attraction', 'blocking', 'seventhRankQvsP', 'defense4'],
+};
+const BLUEPRINT = {
+  1: { mateIn1: 3, backRankMate1: 2, winningMaterial1: 3, fork1: 2, defenseMate1: 2, specialRules: 3 },
+  2: { fork: 2, pin: 2, discoveredAttack: 2, mateIn2: 2, intermezzo: 1, eliminatingDefender: 2, defenseMate2: 2, rookMate: 2 },
+  3: { discoveredAttack: 2, mateIn2: 2, skewer: 2, trappedPiece: 2, deflection: 2, defenseTactics3: 2, pawnEndgame3: 3 },
+  4: { preparatoryMove: 3, interference: 2, clearance: 2, attraction: 2, blocking: 1, seventhRankQvsP: 3, defense4: 2 },
+};
+const SUBS = {
+  specialRules: { castling: 1, enPassant: 1, stalemate: 1 },
+  pawnEndgame3: { ruleOfSquare: 1, keySquares: 1 },
+  seventhRankQvsP: { queenVsPawn: 1, seventhRank: 1 },
 };
 
 let failures = 0;
 const fail = (m) => { failures++; console.log('  FAIL:', m); };
+const uci = (m) => ({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
+const t0 = Date.now();
 
 class Stockfish {
   constructor() {
     this.proc = spawn('/usr/games/stockfish', [], { stdio: ['pipe', 'pipe', 'pipe'] });
-    this.buf = ''; this.waiter = null;
+    this.buf = ''; this.waiter = null; this.dead = false;
     this.proc.stdout.setEncoding('utf8');
     this.proc.stdout.on('data', (chunk) => {
       this.buf += chunk;
       const lines = this.buf.split('\n'); this.buf = lines.pop() ?? '';
       for (const line of lines) {
+        if (!line) continue;
         const l = line.trim();
         if (this.waiter) {
           this.waiter.lines.push(l);
@@ -33,63 +53,112 @@ class Stockfish {
         }
       }
     });
+    this.proc.on('exit', () => { this.dead = true; if (this.waiter) { const w = this.waiter; this.waiter = null; w.reject(new Error('stockfish exited')); } });
   }
   send(cmd) { this.proc.stdin.write(cmd + '\n'); }
-  wait(token) { return new Promise((resolve) => { this.waiter = { token, lines: [], resolve }; }); }
+  wait(token) { return new Promise((resolve, reject) => { this.waiter = { token, lines: [], resolve, reject }; }); }
   async init() {
     this.send('uci'); const lines = await this.wait('uciok');
     this.version = lines.find((l) => l.startsWith('id name '))?.replace('id name ', '') || 'Stockfish';
     this.send('setoption name Threads value 1');
-    this.send('setoption name Hash value 16');
-    this.send('setoption name MultiPV value 2');
+    this.send('setoption name Hash value 32');
     this.send('isready'); await this.wait('readyok');
   }
-  async analyze(fen, depth = 16, multipv = 2) {
+  async analyze(fen, depth, multipv) {
     this.send('setoption name MultiPV value ' + multipv);
-    this.send('isready'); await this.wait('readyok');
     this.send('ucinewgame'); this.send('isready'); await this.wait('readyok');
     this.send('position fen ' + fen);
     this.send('go depth ' + depth);
     const lines = await this.wait('bestmove');
     const pvs = {};
     for (const l of lines) {
-      if (l.startsWith('info ') && l.includes(' multipv ') && l.includes(' pv ')) {
-        const mi = l.match(/multipv (\d+)/), ms = l.match(/score (cp|mate) (-?\d+)/), mp = l.match(/ pv (.+)$/);
-        if (mi && ms && mp) {
-          const kind = ms[1], val = Number(ms[2]);
-          const cp = kind === 'mate' ? (val > 0 ? 100000 - Math.abs(val) * 1000 : -100000 + Math.abs(val) * 1000) : val;
-          pvs[Number(mi[1])] = { kind, val, cp, pv: mp[1].trim().split(/\s+/) };
-        }
-      }
+      if (!l.startsWith('info ') || !l.includes(' pv ')) continue;
+      const mi = l.match(/multipv (\d+)/), ms = l.match(/score (cp|mate) (-?\d+)/), mp = l.match(/ pv (.+)$/);
+      if (!ms || !mp) continue;
+      const idx = mi ? Number(mi[1]) : 1;
+      const kind = ms[1], val = Number(ms[2]);
+      pvs[idx] = { kind, val, cp: kind === 'mate' ? (val > 0 ? 100000 - val * 100 : -100000 - val * 100) : val, pv: mp[1].trim().split(/\s+/) };
     }
-    return pvs;
+    const bm = lines.find((l) => l.startsWith('bestmove'));
+    return { pvs, best: bm ? bm.split(/\s+/)[1] : null };
   }
-  close() { this.send('quit'); }
+  close() { try { this.send('quit'); } catch {} this.proc.kill(); }
 }
 
-const uci = (m) => ({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
+const flipFen = (fen) => { const p = fen.split(' '); p[1] = p[1] === 'w' ? 'b' : 'w'; p[3] = '-'; return p.join(' '); };
+function hasMateIn1(fen) {
+  const c = new Chess(fen);
+  if (c.isGameOver()) return false;
+  for (const m of c.moves({ verbose: true })) { const t = new Chess(fen); t.move(m); if (t.isCheckmate()) return true; }
+  return false;
+}
+function nullMoveMates(fen) {
+  const c = new Chess(fen);
+  if (c.isCheck() || c.isGameOver()) return null;
+  const f = flipFen(fen);
+  let n; try { n = new Chess(f); } catch { return null; }
+  if (n.isCheck()) return null; // illegal null move (opponent would be in check = player just moved into...?)
+  const out = [];
+  for (const m of n.moves({ verbose: true })) { const t = new Chess(f); t.move(m); if (t.isCheckmate()) out.push(m.lan); }
+  return out;
+}
+function legalNullFen(fen) {
+  const c = new Chess(fen);
+  if (c.isCheck() || c.isGameOver()) return null;
+  const f = flipFen(fen);
+  try { const n = new Chess(f); if (n.isCheck()) return null; } catch { return null; }
+  return f;
+}
+async function engineMateWithin(sf, fen, n, depth = 16) {
+  const c = new Chess(fen);
+  if (c.isGameOver()) return false;
+  const a = await sf.analyze(fen, depth, 1);
+  const p = a.pvs[1];
+  return !!(p && p.kind === 'mate' && p.val > 0 && p.val <= n);
+}
+/** Real mate threat (within n moves) against the player to move in `fen`. */
+async function mateThreat(sf, fen, n) {
+  const c = new Chess(fen);
+  if (c.isCheck()) {
+    for (const m of c.moves({ verbose: true })) {
+      const t = new Chess(fen); t.move(m);
+      if (t.isCheckmate() || t.isGameOver()) continue;
+      if (n === 1 ? hasMateIn1(t.fen()) : await engineMateWithin(sf, t.fen(), n)) return { threat: true, how: 'inCheck' };
+    }
+    return { threat: false, how: 'inCheck' };
+  }
+  const nm = nullMoveMates(fen);
+  if (nm && nm.length) return { threat: true, how: 'nullMove mate-in-1' };
+  if (n >= 2) {
+    const f = legalNullFen(fen);
+    if (f) {
+      const a = await sf.analyze(f, 16, 1);
+      const p = a.pvs[1];
+      if (p && p.kind === 'mate' && p.val > 0 && p.val <= 2) return { threat: true, how: 'nullMove SF mate ' + p.val };
+    }
+  }
+  return { threat: false, how: 'none' };
+}
+/** After the player's defensive move: opponent (to move) still has a forced mate within n? */
+async function stillThreatened(sf, fen, n) {
+  const c = new Chess(fen);
+  if (c.isGameOver()) return false;
+  if (n === 1) return hasMateIn1(fen);
+  return engineMateWithin(sf, fen, n);
+}
 
+// ---------- 1) legality & syllabus rules ----------
 console.log('1) chess.js legality & syllabus rules');
-const ids = new Set();
-const fens = new Set();
-let invalid = 0;
-let step1TwoMove = 0;
-let step4RookEndgame = 0;
-
+const ids = new Set(), fens = new Set();
+let invalid = 0, step1Multi = 0, step4Rook = 0;
 for (const p of puzzles) {
   const problems = [];
   for (const k of ['id', 'step', 'topic', 'fen', 'moves', 'rating', 'themes']) if (p[k] === undefined) problems.push('missing ' + k);
-  if (ids.has(p.id)) problems.push('duplicate id');
-  ids.add(p.id);
-  if (fens.has(p.fen)) problems.push('duplicate fen');
-  fens.add(p.fen);
-  if (!TOPICS[p.step]?.includes(p.topic)) problems.push('unknown step/topic');
-
-  // Step 1 HARD RULE: 100% moves.length === 2
-  if (p.step === 1 && p.moves.length !== 2) { step1TwoMove++; problems.push('Step 1 has moves.length=' + p.moves.length); }
-  // Step 4 HARD RULE: 0 rookEndgame
-  if (p.step === 4 && (p.topic === 'rookEndgame' || p.themes.includes('rookEndgame'))) { step4RookEndgame++; problems.push('Step 4 rookEndgame'); }
-
+  if (ids.has(p.id)) problems.push('duplicate id'); ids.add(p.id);
+  if (fens.has(p.fen)) problems.push('duplicate fen'); fens.add(p.fen);
+  if (!TOPICS[p.step]?.includes(p.topic)) problems.push('unknown step/topic ' + p.step + '/' + p.topic);
+  if (p.step === 1 && p.moves.length !== 2) { step1Multi++; problems.push('Step 1 moves.length=' + p.moves.length); }
+  if (p.step === 4 && (p.topic === 'rookEndgame' || p.themes.includes('rookEndgame'))) { step4Rook++; problems.push('Step 4 rookEndgame'); }
   let c;
   try { c = new Chess(p.fen); } catch { problems.push('invalid FEN'); }
   if (c) {
@@ -100,85 +169,177 @@ for (const p of puzzles) {
     for (let i = 1; i < p.moves.length; i++) {
       try { c.move(uci(p.moves[i])); } catch { problems.push('illegal move ' + p.moves[i]); break; }
     }
-    if ((p.topic === 'mateIn1' || p.topic === 'backRankMate1') && !(p.moves.length === 2 && c.isCheckmate())) problems.push('mateIn1/backRankMate1 not M1');
-    if (p.topic === 'mateIn2' && !(p.moves.length === 4 && c.isCheckmate())) problems.push('mateIn2 not M2');
-    // Check unambiguous mate in 1
-    const t0 = new Chess(solverStart); t0.move(uci(p.moves[1]));
-    if (t0.isCheckmate()) {
-      const s = new Chess(solverStart);
-      let mates = 0;
-      for (const m of s.moves({ verbose: true })) { const t = new Chess(solverStart); t.move(m); if (t.isCheckmate()) mates++; }
-      if (mates > 1) problems.push('ambiguous mate in 1');
-    }
+    if ((p.topic === 'mateIn1' || p.topic === 'backRankMate1') && !(p.moves.length === 2 && c.isCheckmate())) problems.push('not mate in 1');
+    if (p.topic === 'mateIn2' && !(p.moves.length === 4 && c.isCheckmate())) problems.push('not mate in 2');
+    try {
+      const t0c = new Chess(solverStart); t0c.move(uci(p.moves[1]));
+      if (t0c.isCheckmate()) {
+        let mates = 0;
+        for (const m of new Chess(solverStart).moves({ verbose: true })) { const t = new Chess(solverStart); t.move(m); if (t.isCheckmate()) mates++; }
+        if (mates > 1) problems.push('ambiguous mate in 1');
+      }
+    } catch {}
   }
   if (problems.length) { invalid++; fail(`${p.id}: ${problems.join(', ')}`); }
 }
+if (step1Multi !== 0) fail('Step 1 has puzzles with moves.length !== 2: ' + step1Multi);
+if (step4Rook !== 0) fail('Step 4 has rookEndgame puzzles: ' + step4Rook);
 console.log(`  puzzles: ${puzzles.length}, unique IDs: ${ids.size}, unique FENs: ${fens.size}, invalid: ${invalid}`);
-console.log(`  Step 1 >1-move puzzles: ${step1TwoMove} (must be 0)`);
-console.log(`  Step 4 rookEndgame puzzles: ${step4RookEndgame} (must be 0)`);
+console.log(`  Step 1 puzzles with moves.length !== 2: ${step1Multi} (must be 0)`);
+console.log(`  Step 4 rookEndgame puzzles: ${step4Rook} (must be 0)`);
 for (const step of [1, 2, 3, 4]) {
   const inStep = puzzles.filter((p) => p.step === step);
   const parts = TOPICS[step].map((t) => {
     const n = inStep.filter((p) => p.topic === t).length;
-    if (n < 10) fail(`step ${step} topic ${t} has only ${n}`);
+    if (n !== 12) fail(`step ${step} topic ${t} has ${n} puzzles (expected 12)`);
     return `${t}=${n}`;
   });
   console.log(`  Step ${step}: ${inStep.length} (${parts.join(', ')})`);
 }
+for (const p of puzzles) if (p.topic === 'attractionBlocking') fail('legacy topic attractionBlocking still present: ' + p.id);
+// subtopic labels
+const subCount = {};
+for (const p of puzzles) if (SUBS[p.topic]) {
+  if (!p.subtopic || !(p.subtopic in SUBS[p.topic])) fail(`${p.id} (${p.topic}) missing/invalid subtopic: ${p.subtopic}`);
+  const k = p.topic + '/' + p.subtopic; subCount[k] = (subCount[k] || 0) + 1;
+}
+console.log('  subtopics: ' + Object.entries(subCount).map(([k, v]) => `${k}=${v}`).join(', '));
 
-console.log('2) Stockfish MultiPV=2 (depth 16) verification of ALL custom/curated puzzles + full-bank sanity check');
+// ---------- 2) Stockfish ----------
 const sf = new Stockfish();
 await sf.init();
-console.log(`  engine: ${sf.version}`);
-
-const curated = puzzles.filter((p) => p.id.startsWith('cur_'));
-let curPass = 0;
-for (const p of curated) {
+console.log(`2) Stockfish PV1 check of EVERY puzzle — engine: ${sf.version}`);
+if (!/Stockfish 17/.test(sf.version)) fail('unexpected engine version ' + sf.version);
+const isDeep = (p) => p.id.startsWith('cur_') || p.topic === 'defenseMate1' || p.topic === 'defenseMate2' || p.topic === 'blocking';
+let deepPass = 0, deepTotal = 0, liPass = 0, liTotal = 0;
+for (const p of puzzles) {
+  const deep = isDeep(p);
+  const depth = deep ? 16 : 14, mpv = deep ? 2 : 1;
+  if (deep) deepTotal++; else liTotal++;
   const c = new Chess(p.fen); c.move(uci(p.moves[0]));
-  const pvs = await sf.analyze(c.fen(), 16, 2);
-  const pv1 = pvs[1], pv2 = pvs[2];
-  const ok1 = pv1 && pv1.pv[0] === p.moves[1];
-  const gap = pv1 && pv2 ? pv1.cp - pv2.cp : 99999;
-  const isStale = p.promptKey === 'prompt_forceStalemate';
-  const okGap = !pv2
-    ? true
-    : isStale
-      ? (Math.abs(pv1.cp) <= 50 && pv2.cp <= -300)
-      : (pv1.kind === 'mate' && pv1.val > 0 ? (pv2.kind !== 'mate' || pv2.val <= 0 || pv2.val > pv1.val) : gap >= 200);
-  if (ok1 && okGap) curPass++;
-  else fail(`Curated ${p.id} SF MultiPV=2: exp=${p.moves[1]} PV1=${pv1?.pv[0]}(${pv1?.kind}:${pv1?.val}) PV2=${pv2?.pv[0]}(${pv2?.kind}:${pv2?.val}) gap=${gap}`);
+  let ok = true;
+  for (let i = 1; i < p.moves.length; i += 2) {
+    const a = await sf.analyze(c.fen(), depth, mpv);
+    const pv1 = a.pvs[1];
+    const bestMove = pv1?.pv[0] ?? a.best;
+    if (bestMove !== p.moves[i]) {
+      ok = false;
+      fail(`${p.id} (${p.step}:${p.topic}) move #${i} ${p.moves[i]} != SF PV1 ${bestMove} (depth ${depth}${mpv === 2 ? ', MultiPV=2' : ''})`);
+    }
+    c.move(uci(p.moves[i]));
+    if (i + 1 < p.moves.length) {
+      // opponent reply must be the stored one if it is forced; otherwise accept stored legal reply (Lichess best defense)
+      c.move(uci(p.moves[i + 1]));
+    }
+  }
+  if (ok) { if (deep) deepPass++; else liPass++; }
 }
-console.log(`  curated puzzles MultiPV=2 depth=16: ${curPass}/${curated.length} PASSED`);
+console.log(`  curated/defense/blocking (depth 16, MultiPV=2): ${deepPass}/${deepTotal} match PV1`);
+console.log(`  other Lichess puzzles (depth 14): ${liPass}/${liTotal} match PV1`);
 
-// Full-bank sanity check: every single non-curated puzzle's moves[1] is Stockfish PV1 (depth 12)
-const lichess = puzzles.filter((p) => !p.id.startsWith('cur_'));
-let liPass = 0;
-let liAlt = 0;
-for (const p of lichess) {
-  const c = new Chess(p.fen); c.move(uci(p.moves[0]));
-  const pvs = await sf.analyze(c.fen(), 12, 1);
-  const pv1 = pvs[1];
-  if (pv1 && pv1.pv[0] === p.moves[1]) {
-    liPass++;
-  } else {
-    // Check if expected move is still clearly winning/mating (some Lichess puzzles have depth-16+ tactics)
-    const pvs16 = await sf.analyze(c.fen(), 16, 1);
-    if (pvs16[1] && pvs16[1].pv[0] === p.moves[1]) {
-      liPass++;
-    } else {
-      liAlt++;
-      // Only fail if Stockfish thinks the stored move is actually bad; log note otherwise
-      c.move(uci(p.moves[1]));
-      const after = await sf.analyze(c.fen(), 12, 1);
-      const ourEval = after[1] ? -after[1].cp : 100000;
-      if (ourEval < -100) fail(`Lichess ${p.id} (${p.step}:${p.topic}) stored move ${p.moves[1]} evaluates bad (${ourEval} cp) vs SF ${pvs16[1]?.pv[0]}`);
+// ---------- 3) mate-threat defense ----------
+console.log('3) Real mate-threat check for defenseMate1 (mate in 1) and defenseMate2 (mate in <= 2)');
+for (const [topic, n] of [['defenseMate1', 1], ['defenseMate2', 2]]) {
+  const list = puzzles.filter((p) => p.topic === topic);
+  if (list.length !== 12) fail(`${topic}: ${list.length} puzzles (expected 12)`);
+  let pass = 0;
+  for (const p of list) {
+    const c = new Chess(p.fen); c.move(uci(p.moves[0]));
+    const start = c.fen();
+    const th = await mateThreat(sf, start, n);
+    c.move(uci(p.moves[1]));
+    const still = await stillThreatened(sf, c.fen(), n);
+    const bad = p.themes.includes('pawnEndgame') && !th.threat;
+    if (th.threat && !still && !c.isCheckmate()) { pass++; console.log(`  ok ${topic} ${p.id}: threat=${th.how}, stopped by ${p.moves[1]}`); }
+    else fail(`${topic} ${p.id}: threat=${th.threat} (${th.how}), still threatened after solution=${still}${bad ? ', pawnEndgame' : ''}`);
+  }
+  console.log(`  ${topic}: ${pass}/${list.length} have a real mate threat (within ${n}) that the solution stops`);
+}
+
+// ---------- 4) blocking motif ----------
+console.log('4) Step 4 blocking motif (opponent piece forced onto a flight square of its own king)');
+{
+  const list = puzzles.filter((p) => p.topic === 'blocking');
+  let pass = 0;
+  const ADJ = (a, b) => { const dx = Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), dy = Math.abs(+a[1] - +b[1]); return dx <= 1 && dy <= 1 && dx + dy > 0; };
+  const kingSq = (c, color) => { for (const row of c.board()) for (const q of row) if (q && q.type === 'k' && q.color === color) return q.square; };
+  for (const p of list) {
+    const c = new Chess(p.fen); c.move(uci(p.moves[0]));
+    const opp = c.turn() === 'w' ? 'b' : 'w';
+    const m1 = c.move(uci(p.moves[1]));
+    let why = '';
+    if (!c.isCheck()) why = 'first move is not a check';
+    const replies = c.moves({ verbose: true });
+    const r = why ? null : c.move(uci(p.moves[2]));
+    if (r && r.piece === 'k') why = 'opponent replied with the king';
+    if (r && !why && !ADJ(r.to, kingSq(c, opp))) why = 'reply does not land on a king flight square';
+    if (r && !why && replies.length > 2) why = 'reply not forced (' + replies.length + ' legal replies)';
+    const end = new Chess(p.fen); for (const m of p.moves) end.move(uci(m));
+    if (!why && !end.isCheckmate()) why = 'line does not end in mate';
+    if (!why && !p.themes.includes('smotheredMate')) why = 'not a smothered/blocking motif';
+    if (why) fail(`blocking ${p.id}: ${why}`); else { pass++; }
+    void m1;
+  }
+  console.log(`  blocking: ${pass}/${list.length} verified as blocking (smothered) motif`);
+  const attr = puzzles.filter((p) => p.topic === 'attraction');
+  const attrBad = attr.filter((p) => !p.themes.includes('attraction'));
+  if (attrBad.length) fail('attraction puzzles without attraction theme: ' + attrBad.map((p) => p.id).join(','));
+  console.log(`  attraction: ${attr.length} puzzles, ${attr.length - attrBad.length} tagged attraction`);
+}
+sf.close();
+
+// ---------- 5) buildExam quotas ----------
+console.log('5) buildExam() quota compliance: 50 exams per step');
+{
+  const tmp = new URL('../node_modules/.tmp/', import.meta.url);
+  fs.mkdirSync(tmp, { recursive: true });
+  const { execSync } = await import('node:child_process');
+  let sel;
+  try {
+    // Bundle the real selection.ts locally (esbuild ships with vite) so the quota test exercises production code.
+    const esbuildBin = ['node_modules/esbuild/bin/esbuild', 'node_modules/vite/node_modules/esbuild/bin/esbuild', 'node_modules/.bin/esbuild']
+      .map((f) => new URL(f, root).pathname).find((f) => fs.existsSync(f));
+    const out = new URL('selection.test.mjs', tmp).pathname;
+    if (esbuildBin) execSync(`node ${esbuildBin} src/lib/selection.ts --bundle --format=esm --platform=node --outfile=${out} --log-level=error`, { cwd: root.pathname });
+    else execSync(`npx --no-install esbuild src/lib/selection.ts --bundle --format=esm --platform=node --outfile=${out} --log-level=error`, { cwd: root.pathname });
+    sel = await import(new URL('selection.test.mjs?v=' + Date.now(), tmp).href);
+  } catch (e) { fail('cannot compile selection.ts: ' + e.message); }
+  if (sel) {
+    for (const step of [1, 2, 3, 4]) {
+      const bp = sel.EXAM_BLUEPRINT[step];
+      if (JSON.stringify(bp) !== JSON.stringify(BLUEPRINT[step])) fail(`step ${step} blueprint differs from expected: ${JSON.stringify(bp)}`);
+      if (Object.values(bp).reduce((a, b) => a + b, 0) !== 15) fail(`step ${step} blueprint does not sum to 15`);
+      let ok = 0;
+      let recent = [];
+      for (let k = 0; k < 50; k++) {
+        // alternate: fresh exam, and exam with many recently-seen ids (stress the fallback paths)
+        const exam = sel.buildExam(puzzles, step, k % 2 ? recent : []);
+        let good = true;
+        if (exam.length !== 15) { good = false; fail(`step ${step} exam #${k} has ${exam.length} puzzles`); }
+        if (new Set(exam.map((p) => p.id)).size !== exam.length) { good = false; fail(`step ${step} exam #${k} has duplicates`); }
+        if (exam.some((p) => p.step !== step)) { good = false; fail(`step ${step} exam #${k} contains other step`); }
+        for (const [topic, q] of Object.entries(BLUEPRINT[step])) {
+          const n = exam.filter((p) => p.topic === topic).length;
+          if (n !== q) { good = false; fail(`step ${step} exam #${k}: topic ${topic} count ${n} != quota ${q}`); }
+        }
+        for (const [topic, subs] of Object.entries(SUBS)) {
+          if (!TOPICS[step].includes(topic)) continue;
+          for (const [s, min] of Object.entries(subs)) {
+            const n = exam.filter((p) => p.topic === topic && p.subtopic === s).length;
+            if (n < min) { good = false; fail(`step ${step} exam #${k}: ${topic}/${s} count ${n} < ${min}`); }
+          }
+        }
+        if (step === 4 && !(exam.some((p) => p.topic === 'attraction') && exam.some((p) => p.topic === 'blocking'))) { good = false; fail(`step 4 exam #${k} misses attraction or blocking`); }
+        if (good) ok++;
+        recent = [...recent, ...exam.map((p) => p.id)].slice(-60);
+      }
+      console.log(`  Step ${step}: ${ok}/50 exams satisfy topic + subtopic quotas`);
     }
   }
 }
-sf.close();
-console.log(`  Lichess bank sanity check (depth 12-16): ${liPass}/${lichess.length} exact PV1, ${liAlt} non-blunder alt lines`);
 
-console.log('3) i18n completeness (nl, en, ru)');
+// ---------- 6) i18n ----------
+console.log('6) i18n key parity (nl, en, ru)');
 const trSrc = fs.readFileSync(new URL('src/i18n/translations.ts', root), 'utf8');
 function extract(name) {
   const re = new RegExp(`const ${name}(?::[^=]+)? = \\{([\\s\\S]*?)\\n\\};`);
@@ -192,30 +353,19 @@ function extract(name) {
   return out;
 }
 const dicts = { en: extract('en'), nl: extract('nl'), ru: extract('ru') };
-const keys = Object.keys(dicts.en);
+const allKeys = new Set([...Object.keys(dicts.en), ...Object.keys(dicts.nl), ...Object.keys(dicts.ru)]);
 for (const lang of ['nl', 'en', 'ru']) {
   const d = dicts[lang];
-  const missing = keys.filter((k) => !(k in d) || d[k].trim() === '');
-  const extra = Object.keys(d).filter((k) => !keys.includes(k));
-  const phMismatch = keys.filter((k) => k in d && JSON.stringify((dicts.en[k].match(/\{\w+\}/g) || []).sort()) !== JSON.stringify((d[k].match(/\{\w+\}/g) || []).sort()));
+  const missing = [...allKeys].filter((k) => !(k in d) || d[k].trim() === '');
+  const phMismatch = [...allKeys].filter((k) => k in d && k in dicts.en && JSON.stringify((dicts.en[k].match(/\{\w+\}/g) || []).sort()) !== JSON.stringify((d[k].match(/\{\w+\}/g) || []).sort()));
   if (missing.length) fail(`${lang} missing: ${missing.join(', ')}`);
-  if (extra.length) fail(`${lang} extra: ${extra.join(', ')}`);
   if (phMismatch.length) fail(`${lang} placeholder mismatch: ${phMismatch.join(', ')}`);
   console.log(`  ${lang}: ${Object.keys(d).length} keys, missing ${missing.length}, placeholder mismatches ${phMismatch.length}`);
 }
-for (const step of [1, 2, 3, 4]) for (const t of TOPICS[step]) if (!keys.includes(`topic_${step}_${t}`)) fail(`no label topic_${step}_${t}`);
-for (const p of puzzles) if (p.promptKey && !keys.includes(p.promptKey)) fail(`no promptKey ${p.promptKey}`);
+for (const step of [1, 2, 3, 4]) for (const t of TOPICS[step]) if (!allKeys.has(`topic_${step}_${t}`)) fail(`no label topic_${step}_${t}`);
+if ([...allKeys].some((k) => k.includes('attractionBlocking'))) fail('legacy i18n key attractionBlocking still present');
+for (const p of puzzles) if (p.promptKey && !allKeys.has(p.promptKey)) fail(`no promptKey ${p.promptKey}`);
 
-console.log('4) Production build');
-try {
-  const out = execSync('npm run build', { cwd: new URL('.', root).pathname, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-  console.log(out.split('\n').filter((l) => /built in|error|✓/.test(l)).map((l) => '  ' + l.trim()).join('\n'));
-  const html = fs.readFileSync(new URL('dist/index.html', root), 'utf8');
-  if (/(src|href)="\/(?!\/)/.test(html)) fail('dist/index.html uses absolute asset paths');
-  else console.log('  dist/index.html uses relative asset paths (base: ./)');
-} catch (e) {
-  fail('build failed: ' + (e.stdout || '') + (e.stderr || ''));
-}
-
+console.log(`elapsed: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

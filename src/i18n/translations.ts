@@ -161,7 +161,8 @@ const en = {
   topic_4_preparatoryMove: 'Preparatory move',
   topic_4_interference: 'Interference',
   topic_4_clearance: 'Clearance',
-  topic_4_attractionBlocking: 'Attraction & blocking',
+  topic_4_attraction: 'Attraction',
+  topic_4_blocking: 'Blocking',
   topic_4_seventhRankQvsP: '7th rank & Queen vs pawn',
   topic_4_defense4: 'Defense & counterplay',
 };
@@ -328,7 +329,8 @@ const nl: Record<TKey, string> = {
   topic_4_preparatoryMove: 'Voorbereidende zet',
   topic_4_interference: 'Onderbreken (interferentie)',
   topic_4_clearance: 'Ruimen',
-  topic_4_attractionBlocking: 'Lokken & blokkeren',
+  topic_4_attraction: 'Lokken',
+  topic_4_blocking: 'Blokkeren',
   topic_4_seventhRankQvsP: '7e rij & dame tegen pion',
   topic_4_defense4: 'Verdediging & tegenspel',
 };
@@ -493,7 +495,8 @@ const ru: Record<TKey, string> = {
   topic_4_preparatoryMove: 'Подготовительный ход',
   topic_4_interference: 'Перекрытие',
   topic_4_clearance: 'Освобождение линии / поля',
-  topic_4_attractionBlocking: 'Завлечение и блокировка',
+  topic_4_attraction: 'Завлечение',
+  topic_4_blocking: 'Блокировка',
   topic_4_seventhRankQvsP: '7-я горизонталь и ферзь против пешки',
   topic_4_defense4: 'Защита и контригра',
 };
