@@ -44,6 +44,15 @@ export const EXAM_BLUEPRINT: Record<Step, Record<string, number>> = {
     seventhRankQvsP: 3,
     defense4: 2,
   },
+  5: {
+    prepTactics5: 2,
+    pawnBreakthrough5: 2,
+    rookEndgame5: 3,
+    rookVsPawn5: 2,
+    positional5: 2,
+    draws5: 2,
+    defense5: 2,
+  },
 };
 
 /**
@@ -54,6 +63,8 @@ export const SUBTOPIC_QUOTAS: Record<string, Record<string, number>> = {
   specialRules: { castling: 1, enPassant: 1, stalemate: 1 },
   pawnEndgame3: { ruleOfSquare: 1, keySquares: 1 },
   seventhRankQvsP: { queenVsPawn: 1, seventhRank: 1 },
+  prepTactics5: { prepDiscovered: 1, prepPin: 1 },
+  pawnBreakthrough5: { breakthrough: 1, pawnRace: 1 },
 };
 
 export function shuffle<T>(arr: T[], rnd: () => number = Math.random): T[] {

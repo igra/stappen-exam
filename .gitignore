@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Stappenmethode reference PDFs (not committed)
+reference-pdfs/

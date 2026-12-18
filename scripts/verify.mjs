@@ -19,17 +19,21 @@ const TOPICS = {
   2: ['fork', 'pin', 'discoveredAttack', 'mateIn2', 'intermezzo', 'eliminatingDefender', 'defenseMate2', 'rookMate'],
   3: ['discoveredAttack', 'mateIn2', 'skewer', 'trappedPiece', 'deflection', 'defenseTactics3', 'pawnEndgame3'],
   4: ['preparatoryMove', 'interference', 'clearance', 'attraction', 'blocking', 'seventhRankQvsP', 'defense4'],
+  5: ['prepTactics5', 'pawnBreakthrough5', 'rookEndgame5', 'rookVsPawn5', 'positional5', 'draws5', 'defense5'],
 };
 const BLUEPRINT = {
   1: { mateIn1: 3, backRankMate1: 2, winningMaterial1: 3, fork1: 2, defenseMate1: 2, specialRules: 3 },
   2: { fork: 2, pin: 2, discoveredAttack: 2, mateIn2: 2, intermezzo: 1, eliminatingDefender: 2, defenseMate2: 2, rookMate: 2 },
   3: { discoveredAttack: 2, mateIn2: 2, skewer: 2, trappedPiece: 2, deflection: 2, defenseTactics3: 2, pawnEndgame3: 3 },
   4: { preparatoryMove: 3, interference: 2, clearance: 2, attraction: 2, blocking: 1, seventhRankQvsP: 3, defense4: 2 },
+  5: { prepTactics5: 2, pawnBreakthrough5: 2, rookEndgame5: 3, rookVsPawn5: 2, positional5: 2, draws5: 2, defense5: 2 },
 };
 const SUBS = {
   specialRules: { castling: 1, enPassant: 1, stalemate: 1 },
   pawnEndgame3: { ruleOfSquare: 1, keySquares: 1 },
   seventhRankQvsP: { queenVsPawn: 1, seventhRank: 1 },
+  prepTactics5: { prepDiscovered: 1, prepPin: 1 },
+  pawnBreakthrough5: { breakthrough: 1, pawnRace: 1 },
 };
 
 let failures = 0;
@@ -188,7 +192,7 @@ if (step4Rook !== 0) fail('Step 4 has rookEndgame puzzles: ' + step4Rook);
 console.log(`  puzzles: ${puzzles.length}, unique IDs: ${ids.size}, unique FENs: ${fens.size}, invalid: ${invalid}`);
 console.log(`  Step 1 puzzles with moves.length !== 2: ${step1Multi} (must be 0)`);
 console.log(`  Step 4 rookEndgame puzzles: ${step4Rook} (must be 0)`);
-for (const step of [1, 2, 3, 4]) {
+for (const step of [1, 2, 3, 4, 5]) {
   const inStep = puzzles.filter((p) => p.step === step);
   const parts = TOPICS[step].map((t) => {
     const n = inStep.filter((p) => p.topic === t).length;
@@ -277,6 +281,32 @@ console.log('1b) Step 3 invariants: discovered/double check, sacrificial access 
   const sq = pe.filter((p) => p.subtopic === 'ruleOfSquare').length, ks = pe.filter((p) => p.subtopic === 'keySquares').length;
   if (sq !== 6 || ks !== 6) fail(`step3 pawnEndgame3 split ruleOfSquare=${sq} keySquares=${ks} (expected 6/6)`);
   console.log(`  step3 pawnEndgame3: ${peOk}/${pe.length} pure K+P with multi-move solutions (ruleOfSquare=${sq}, keySquares=${ks}), ratings ${Math.min(...pe.map((p) => p.rating))}-${Math.max(...pe.map((p) => p.rating))}`);
+
+  // Step 5 structural checks
+  const s5pe = puzzles.filter((p) => p.step === 5 && p.topic === 'pawnBreakthrough5');
+  let s5peOk = 0;
+  for (const p of s5pe) {
+    const c = new Chess(p.fen); c.move(uci(p.moves[0]));
+    if (/[^kpKP1-8\/]/.test(c.fen().split(' ')[0]) || p.moves.length < 6) fail(`step5 pawnBreakthrough5 ${p.id}: not pure K+P multi-move`);
+    else s5peOk++;
+  }
+  const s5re = puzzles.filter((p) => p.step === 5 && p.topic === 'rookEndgame5');
+  let s5reOk = 0;
+  for (const p of s5re) {
+    const c = new Chess(p.fen); c.move(uci(p.moves[0]));
+    const b = c.fen().split(' ')[0];
+    if (/[^krpKRP1-8\/]/.test(b) || !b.includes('R') || !b.includes('r')) fail(`step5 rookEndgame5 ${p.id}: not pure K+R+P`);
+    else s5reOk++;
+  }
+  const s5rvp = puzzles.filter((p) => p.step === 5 && p.topic === 'rookVsPawn5');
+  let s5rvpOk = 0;
+  for (const p of s5rvp) {
+    const c = new Chess(p.fen); c.move(uci(p.moves[0]));
+    const b = c.fen().split(' ')[0];
+    if (/[^krpKRP1-8\/]/.test(b) || !((b.includes('R') && !b.includes('r')) || (b.includes('r') && !b.includes('R')))) fail(`step5 rookVsPawn5 ${p.id}: not K+R vs K+P`);
+    else s5rvpOk++;
+  }
+  console.log(`  step5 endgames: pawnBreakthrough5=${s5peOk}/${s5pe.length}, rookEndgame5=${s5reOk}/${s5re.length}, rookVsPawn5=${s5rvpOk}/${s5rvp.length}`);
 }
 
 // ---------- 2) Stockfish ----------
@@ -284,7 +314,7 @@ const sf = new Stockfish();
 await sf.init();
 console.log(`2) Stockfish PV1 check of EVERY puzzle — engine: ${sf.version}`);
 if (!/Stockfish 17/.test(sf.version)) fail('unexpected engine version ' + sf.version);
-const isDeep = (p) => p.id.startsWith('cur_') || p.topic === 'defenseMate1' || p.topic === 'defenseMate2' || p.topic === 'blocking';
+const isDeep = (p) => p.id.startsWith('cur_') || p.topic === 'defenseMate1' || p.topic === 'defenseMate2' || p.topic === 'blocking' || p.topic === 'draws5' || p.topic === 'defense5' || p.topic === 'defenseTactics3';
 let deepPass = 0, deepTotal = 0, liPass = 0, liTotal = 0;
 for (const p of puzzles) {
   const deep = isDeep(p);
@@ -379,13 +409,13 @@ console.log('5) buildExam() quota compliance: 50 exams per step');
     sel = await import(new URL('selection.test.mjs?v=' + Date.now(), tmp).href);
   } catch (e) { fail('cannot compile selection.ts: ' + e.message); }
   if (sel) {
-    for (const step of [1, 2, 3, 4]) {
+    for (const step of [1, 2, 3, 4, 5]) {
       const bp = sel.EXAM_BLUEPRINT[step];
       if (JSON.stringify(bp) !== JSON.stringify(BLUEPRINT[step])) fail(`step ${step} blueprint differs from expected: ${JSON.stringify(bp)}`);
       if (Object.values(bp).reduce((a, b) => a + b, 0) !== 15) fail(`step ${step} blueprint does not sum to 15`);
       let ok = 0;
       let recent = [];
-      for (let k = 0; k < 50; k++) {
+      for (let k = 0; k < 1000; k++) {
         // alternate: fresh exam, and exam with many recently-seen ids (stress the fallback paths)
         const exam = sel.buildExam(puzzles, step, k % 2 ? recent : []);
         let good = true;
@@ -407,7 +437,7 @@ console.log('5) buildExam() quota compliance: 50 exams per step');
         if (good) ok++;
         recent = [...recent, ...exam.map((p) => p.id)].slice(-60);
       }
-      console.log(`  Step ${step}: ${ok}/50 exams satisfy topic + subtopic quotas`);
+      console.log(`  Step ${step}: ${ok}/1000 exams satisfy topic + subtopic quotas`);
     }
   }
 }
@@ -436,7 +466,7 @@ for (const lang of ['nl', 'en', 'ru']) {
   if (phMismatch.length) fail(`${lang} placeholder mismatch: ${phMismatch.join(', ')}`);
   console.log(`  ${lang}: ${Object.keys(d).length} keys, missing ${missing.length}, placeholder mismatches ${phMismatch.length}`);
 }
-for (const step of [1, 2, 3, 4]) for (const t of TOPICS[step]) if (!allKeys.has(`topic_${step}_${t}`)) fail(`no label topic_${step}_${t}`);
+for (const step of [1, 2, 3, 4, 5]) for (const t of TOPICS[step]) if (!allKeys.has(`topic_${step}_${t}`)) fail(`no label topic_${step}_${t}`);
 if ([...allKeys].some((k) => k.includes('attractionBlocking'))) fail('legacy i18n key attractionBlocking still present');
 for (const p of puzzles) if (p.promptKey && !allKeys.has(p.promptKey)) fail(`no promptKey ${p.promptKey}`);
 

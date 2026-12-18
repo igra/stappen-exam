@@ -3,7 +3,7 @@ export const LANGS: Lang[] = ['nl', 'en', 'ru'];
 
 const en = {
   appTitle: 'Stappenmethode Exam Trainer',
-  appSubtitle: 'Trainer for the Stappenmethode syllabus — Steps 1 to 4',
+  appSubtitle: 'Trainer for the Stappenmethode syllabus — Steps 1 to 5',
   language: 'Language',
   nav_home: 'Home',
   nav_history: 'History',
@@ -68,6 +68,7 @@ const en = {
   prompt_enPassant: 'Look for an en passant capture.',
   prompt_avoidStalemate: 'Avoid stalemate — deliver checkmate in 1 move.',
   prompt_forceStalemate: 'Save the lost position — force stalemate (draw).',
+  prompt_saveDraw: 'Save the position — find the draw.',
 
   hint1: 'Show topic',
   hint2: 'Show piece to move',
@@ -165,13 +166,21 @@ const en = {
   topic_4_blocking: 'Blocking',
   topic_4_seventhRankQvsP: '7th rank & Queen vs pawn',
   topic_4_defense4: 'Defense & counterplay',
+
+  topic_5_prepTactics5: 'Prepared discovered attack & pin',
+  topic_5_pawnBreakthrough5: 'Pawn breakthroughs & races',
+  topic_5_rookEndgame5: 'Rook endgames',
+  topic_5_rookVsPawn5: 'Rook vs pawn',
+  topic_5_positional5: 'Strong squares, open files & time',
+  topic_5_draws5: 'Draws (saving the half point)',
+  topic_5_defense5: 'Advanced defense & counterplay',
 };
 
 export type TKey = keyof typeof en;
 
 const nl: Record<TKey, string> = {
   appTitle: 'Stappenmethode Examentrainer',
-  appSubtitle: 'Trainer voor het lesprogramma van de Stappenmethode — Stap 1 t/m 4',
+  appSubtitle: 'Trainer voor het lesprogramma van de Stappenmethode — Stap 1 t/m 5',
   language: 'Taal',
   nav_home: 'Start',
   nav_history: 'Geschiedenis',
@@ -236,6 +245,7 @@ const nl: Record<TKey, string> = {
   prompt_enPassant: 'Zoek een en-passant-slag.',
   prompt_avoidStalemate: 'Voorkom pat — zet in 1 zet mat.',
   prompt_forceStalemate: 'Red de verloren stelling — forceer pat (remise).',
+  prompt_saveDraw: 'Red de stelling — vind de remise.',
 
   hint1: 'Toon thema',
   hint2: 'Toon het stuk dat zet',
@@ -333,11 +343,19 @@ const nl: Record<TKey, string> = {
   topic_4_blocking: 'Blokkeren',
   topic_4_seventhRankQvsP: '7e rij & dame tegen pion',
   topic_4_defense4: 'Verdediging & tegenspel',
+
+  topic_5_prepTactics5: 'Voorbereide aftrekaanval & penning',
+  topic_5_pawnBreakthrough5: 'Piondoorbraak & pionnenrace',
+  topic_5_rookEndgame5: 'Toreneindspel',
+  topic_5_rookVsPawn5: 'Toren tegen pion',
+  topic_5_positional5: 'Sterke velden, open lijnen & tijd',
+  topic_5_draws5: 'Remise (stelling redden)',
+  topic_5_defense5: 'Verdedigen & tegenspel (Stap 5)',
 };
 
 const ru: Record<TKey, string> = {
   appTitle: 'Тренажёр экзаменов Stappenmethode',
-  appSubtitle: 'Тренажёр по программе Stappenmethode, ступени 1–4',
+  appSubtitle: 'Тренажёр по программе Stappenmethode, ступени 1–5',
   language: 'Язык',
   nav_home: 'Главная',
   nav_history: 'История',
@@ -402,6 +420,7 @@ const ru: Record<TKey, string> = {
   prompt_enPassant: 'Найдите взятие на проходе (en passant).',
   prompt_avoidStalemate: 'Избегите пата — поставьте мат в 1 ход.',
   prompt_forceStalemate: 'Спасите проигранную позицию — добейтесь пата (ничьей).',
+  prompt_saveDraw: 'Спасите позицию — найдите ничью.',
 
   hint1: 'Показать тему',
   hint2: 'Показать фигуру для хода',
@@ -499,6 +518,14 @@ const ru: Record<TKey, string> = {
   topic_4_blocking: 'Блокировка',
   topic_4_seventhRankQvsP: '7-я горизонталь и ферзь против пешки',
   topic_4_defense4: 'Защита и контригра',
+
+  topic_5_prepTactics5: 'Подготовленный вскрытый удар и связка',
+  topic_5_pawnBreakthrough5: 'Пешечные прорывы и гонки пешек',
+  topic_5_rookEndgame5: 'Ладейные эндшпили',
+  topic_5_rookVsPawn5: 'Ладья против пешки',
+  topic_5_positional5: 'Сильные поля, открытые линии и время',
+  topic_5_draws5: 'Ничьи (спасение позиции)',
+  topic_5_defense5: 'Защита и контригра (Ступень 5)',
 };
 
 export const translations: Record<Lang, Record<TKey, string>> = { nl, en, ru };
