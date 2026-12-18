@@ -74,10 +74,8 @@ function Home({ progress, go }: { progress: Progress; go: (v: View) => void }) {
   return (
     <main className="container">
       <section className="hero">
-        <h1>{t('appTitle')}</h1>
-        <p className="muted">{t('appSubtitle')}</p>
+        <h1>{t('appSubtitle')}</h1>
         <p>{t('home_intro')}</p>
-        <p className="disclaimer">{t('disclaimer_notOfficial')}</p>
       </section>
       <div className="step-grid">
         {STEPS.map((step) => {
@@ -480,7 +478,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div>{t('footer_data')} <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noreferrer">database.lichess.org</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a></div>
-      <div>{t('footer_mapping')}</div>
+      <div>{t('disclaimer_notOfficial')} {t('footer_mapping')}</div>
       <div>{t('footer_pieces')}</div>
     </footer>
   );

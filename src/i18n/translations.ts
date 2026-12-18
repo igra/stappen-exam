@@ -3,7 +3,7 @@ export const LANGS: Lang[] = ['nl', 'en', 'ru'];
 
 const en = {
   appTitle: 'Stappenmethode Exam Trainer',
-  appSubtitle: 'Trainer for the Stappenmethode syllabus — Steps 1 to 5',
+  appSubtitle: 'Steps 1–5 · choose a level for an exam or practice',
   language: 'Language',
   nav_home: 'Home',
   nav_allTests: 'All tests',
@@ -181,7 +181,7 @@ export type TKey = keyof typeof en;
 
 const nl: Record<TKey, string> = {
   appTitle: 'Stappenmethode Examentrainer',
-  appSubtitle: 'Trainer voor het lesprogramma van de Stappenmethode — Stap 1 t/m 5',
+  appSubtitle: 'Stap 1 t/m 5 · kies een niveau voor examen of training',
   language: 'Taal',
   nav_home: 'Start',
   nav_allTests: 'Alle toetsen',
@@ -357,7 +357,7 @@ const nl: Record<TKey, string> = {
 
 const ru: Record<TKey, string> = {
   appTitle: 'Тренажёр экзаменов Stappenmethode',
-  appSubtitle: 'Тренажёр по программе Stappenmethode, ступени 1–5',
+  appSubtitle: 'Ступени 1–5 · выберите уровень для экзамена или тренировки',
   language: 'Язык',
   nav_home: 'Главная',
   nav_allTests: 'К списку тестов',
