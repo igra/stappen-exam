@@ -317,3 +317,14 @@ h1{font-weight:600;letter-spacing:-.01em}
   .header-right .lang-switch{margin-left:auto}
   .home-lead{margin:10px 2px 2px;font-size:.92rem}
 }
+@media (max-width:640px){
+  .header-right{flex-wrap:nowrap!important;align-items:center;gap:8px}
+  .header-right .nav-btn{padding:5px 10px!important;font-size:.82rem!important;white-space:nowrap;min-height:0}
+  .header-right .lang-switch{margin-left:auto;flex-shrink:0;padding:2px}
+  .header-right .lang-btn{padding:3px 8px;font-size:.8rem}
+}
+@media (max-width:380px){
+  .header-right{gap:6px}
+  .header-right .nav-btn{padding:4px 8px!important;font-size:.8rem!important}
+  .header-right .lang-btn{padding:3px 6px}
+}

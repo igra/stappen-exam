@@ -6,7 +6,7 @@ const en = {
   appSubtitle: 'Steps 1–5 · choose a level for an exam or practice',
   language: 'Language',
   nav_home: 'Home',
-  nav_allTests: 'All tests',
+  nav_allTests: 'Tests',
   nav_history: 'History',
 
   home_intro: 'Steps 1–5 · 15 puzzles per exam, 80% to pass. Choose a level.',
@@ -184,7 +184,7 @@ const nl: Record<TKey, string> = {
   appSubtitle: 'Stap 1 t/m 5 · kies een niveau voor examen of training',
   language: 'Taal',
   nav_home: 'Start',
-  nav_allTests: 'Alle toetsen',
+  nav_allTests: 'Toetsen',
   nav_history: 'Geschiedenis',
 
   home_intro: 'Stap 1 t/m 5 · 15 opgaven per examen, 80% om te slagen. Kies een niveau.',
@@ -360,7 +360,7 @@ const ru: Record<TKey, string> = {
   appSubtitle: 'Ступени 1–5 · выберите уровень для экзамена или тренировки',
   language: 'Язык',
   nav_home: 'Главная',
-  nav_allTests: 'К списку тестов',
+  nav_allTests: 'К списку',
   nav_history: 'История',
 
   home_intro: 'Ступени 1–5 · 15 задач на экзамен, проходной балл — 80%. Выберите уровень.',
