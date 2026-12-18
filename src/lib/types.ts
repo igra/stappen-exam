@@ -11,11 +11,13 @@ export interface Puzzle {
   moves: string[];
   rating: number;
   themes: string[];
+  /** Optional localized objective prompt (e.g. castling, en passant, stalemate). */
+  promptKey?: string;
 }
 
 export const TOPICS: Record<Step, string[]> = {
-  1: ['mateIn1', 'hangingPiece', 'fork', 'backRankMate', 'oneMove'],
-  2: ['fork', 'pin', 'discoveredAttack', 'mateIn2', 'capturingDefender', 'intermezzo'],
-  3: ['skewer', 'discoveredAttack', 'deflection', 'trappedPiece', 'endgame', 'mateIn2'],
-  4: ['interference', 'clearance', 'sacrifice', 'rookEndgame', 'mateIn3', 'defensiveMove'],
+  1: ['mateIn1', 'backRankMate1', 'winningMaterial1', 'fork1', 'defenseMate1', 'specialRules'],
+  2: ['fork', 'pin', 'discoveredAttack', 'mateIn2', 'intermezzo', 'eliminatingDefender', 'defenseMate2', 'rookMate'],
+  3: ['discoveredAttack', 'mateIn2', 'skewer', 'trappedPiece', 'deflection', 'defenseTactics3', 'pawnEndgame3'],
+  4: ['preparatoryMove', 'interference', 'clearance', 'attractionBlocking', 'seventhRankQvsP', 'defense4'],
 };

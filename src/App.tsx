@@ -72,6 +72,7 @@ function Home({ progress, go }: { progress: Progress; go: (v: View) => void }) {
         <h1>{t('appTitle')}</h1>
         <p className="muted">{t('appSubtitle')}</p>
         <p>{t('home_intro')}</p>
+        <p className="disclaimer">{t('disclaimer_notOfficial')}</p>
       </section>
       <div className="step-grid">
         {STEPS.map((step) => {
@@ -87,10 +88,12 @@ function Home({ progress, go }: { progress: Progress; go: (v: View) => void }) {
                 {best && !passed && <span className="badge badge-fail">{t('home_notPassed')}</span>}
               </div>
               <div className="step-stats">
-                <div>
-                  <div className="stat-label">{t('home_bestScore')}</div>
-                  <div className="stat-value">{best ? `${best.correct}/${best.total} — ${Math.round((100 * best.correct) / best.total)}%` : t('home_noExamYet')}</div>
-                </div>
+                {best && (
+                  <div>
+                    <div className="stat-label">{t('home_bestScore')}</div>
+                    <div className="stat-value">{`${best.correct}/${best.total} — ${Math.round((100 * best.correct) / best.total)}%`}</div>
+                  </div>
+                )}
                 <div className="stat-small muted">{t('home_puzzlesAvailable', { n: count })}{taken > 0 ? ` · ${t('home_examsTaken', { n: taken })}` : ''}</div>
               </div>
               <ul className="topic-chips">
@@ -119,6 +122,7 @@ function ExamSetup({ step, go, recent }: { step: Step; go: (v: View) => void; re
         <ul className="rules">
           {[1, 2, 3, 4, 5].map((n) => <li key={n}>{t(`setup_rule${n}` as 'setup_rule1')}</li>)}
         </ul>
+        <p className="disclaimer">{t('disclaimer_notOfficial')}</p>
         <div className="field">
           <div className="field-label">{t('setup_timer')}</div>
           <div className="segmented" role="radiogroup" aria-label={t('setup_timer')}>

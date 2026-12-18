@@ -6,6 +6,7 @@ import type { Puzzle } from '../lib/types';
 import { applyUci, judgeMove, parseUci, playerColor, startPosition, uciOf } from '../lib/puzzleEngine';
 import { useI18n } from '../i18n/I18nContext';
 import { topicKey } from '../i18n/translations';
+import type { TKey } from '../i18n/translations';
 
 export interface PuzzleOutcome {
   correct: boolean;
@@ -197,6 +198,7 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
 
   return (
     <div className="runner" data-puzzle-id={puzzle.id}>
+      {puzzle.promptKey && <div className="puzzle-prompt">{t(puzzle.promptKey as TKey)}</div>}
       <div className={`turn-banner ${status.cls}`} aria-live="polite">
         <span className={`side-dot ${sideToMove === 'w' ? 'dot-w' : 'dot-b'}`} />
         {status.text}
