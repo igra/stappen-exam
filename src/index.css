@@ -293,3 +293,7 @@ h1{font-weight:600;letter-spacing:-.01em}
 .history th,.history td{border-color:var(--border)}
 .footer{border-top:1px solid var(--border)}.footer a{color:#7c583a}
 @media(max-width:520px){.result-actions .btn{width:100%}.result-score{font-size:2.3rem}.board-wrap{padding:5px;border-radius:10px;max-width:100%}.promo-overlay{inset:5px}.header{padding:8px 12px}}
+.hero h1{font-size:2rem;line-height:1.2;margin:0 0 .35rem}
+.hero .hero-sub{font-size:1.05rem;margin:0 0 .6rem}
+.hero .hero-intro{font-size:.95rem;margin:0}
+@media (max-width:640px){.hero h1{font-size:1.5rem}.hero .hero-sub{font-size:.95rem}}

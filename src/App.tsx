@@ -45,7 +45,7 @@ function Header({ go, isHome }: { go: (v: View) => void; isHome: boolean }) {
     <header className="header">
       <button type="button" className="brand" onClick={() => go({ name: 'home' })}>
         <span className="brand-icon" aria-hidden="true">♞</span>
-        <span>{t('appTitle')}</span>
+        <span>Stappenmethode</span>
       </button>
       <div className="header-right">
         {!isHome && (
@@ -74,8 +74,9 @@ function Home({ progress, go }: { progress: Progress; go: (v: View) => void }) {
   return (
     <main className="container">
       <section className="hero">
-        <h1>{t('appSubtitle')}</h1>
-        <p>{t('home_intro')}</p>
+        <h1>{t('appTitle')}</h1>
+        <p className="hero-sub muted">{t('appSubtitle')}</p>
+        <p className="hero-intro">{t('home_intro')}</p>
       </section>
       <div className="step-grid">
         {STEPS.map((step) => {
