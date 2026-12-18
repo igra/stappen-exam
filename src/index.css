@@ -213,3 +213,7 @@ h3 { margin: 0 0 0.6rem; }
   padding: 7px 12px;
   border-radius: 9px;
 }
+
+.nav-home{font-weight:600;white-space:nowrap}
+.result-actions .btn-home{min-height:48px}
+@media (max-width:520px){.result-actions .btn-home{width:100%}}

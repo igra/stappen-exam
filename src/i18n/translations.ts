@@ -6,6 +6,7 @@ const en = {
   appSubtitle: 'Trainer for the Stappenmethode syllabus — Steps 1 to 5',
   language: 'Language',
   nav_home: 'Home',
+  nav_allTests: 'All tests',
   nav_history: 'History',
 
   home_intro: 'Choose the step you want to test. An exam has 15 puzzles; you pass with 80% or more.',
@@ -183,6 +184,7 @@ const nl: Record<TKey, string> = {
   appSubtitle: 'Trainer voor het lesprogramma van de Stappenmethode — Stap 1 t/m 5',
   language: 'Taal',
   nav_home: 'Start',
+  nav_allTests: 'Alle toetsen',
   nav_history: 'Geschiedenis',
 
   home_intro: 'Kies de stap die je wilt toetsen. Een toets bestaat uit 15 opgaven; je slaagt met 80% of meer.',
@@ -358,6 +360,7 @@ const ru: Record<TKey, string> = {
   appSubtitle: 'Тренажёр по программе Stappenmethode, ступени 1–5',
   language: 'Язык',
   nav_home: 'Главная',
+  nav_allTests: 'К списку тестов',
   nav_history: 'История',
 
   home_intro: 'Выберите ступень для проверки. Экзамен состоит из 15 задач; для сдачи нужно 80% или больше.',

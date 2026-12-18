@@ -39,7 +39,7 @@ type View =
 
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
-function Header({ go }: { go: (v: View) => void }) {
+function Header({ go, isHome }: { go: (v: View) => void; isHome: boolean }) {
   const { lang, setLang, t } = useI18n();
   return (
     <header className="header">
@@ -48,6 +48,11 @@ function Header({ go }: { go: (v: View) => void }) {
         <span>{t('appTitle')}</span>
       </button>
       <div className="header-right">
+        {!isHome && (
+          <button type="button" className="btn btn-secondary nav-btn nav-home" onClick={() => go({ name: 'home' })} aria-label={t('nav_allTests')}>
+            <span aria-hidden="true">⌂</span> {t('nav_allTests')}
+          </button>
+        )}
         <button type="button" className="btn btn-ghost nav-btn" onClick={() => go({ name: 'history' })}>{t('nav_history')}</button>
         <div className="lang-switch" role="group" aria-label={t('language')}>
           {LANGS.map((l, i) => (
@@ -284,6 +289,7 @@ function Result({ result, go }: { result: ExamResult; go: (v: View) => void }) {
       </section>
 
       <div className="result-actions">
+        <button type="button" className="btn btn-primary btn-lg btn-home" onClick={() => go({ name: 'home' })}>⌂ {t('nav_allTests')}</button>
         {weak.length > 0 ? (
           <button type="button" className="btn btn-primary btn-lg" onClick={() => go({ name: 'practice', step, topics: weak })}>{t('result_practiceWeak')}</button>
         ) : (
@@ -508,7 +514,7 @@ function Shell() {
 
   return (
     <div className="app">
-      <Header go={go} />
+      <Header go={go} isHome={view.name === 'home'} />
       {content}
       <Footer />
     </div>
