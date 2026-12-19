@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ConfirmDialog } from './components/ConfirmDialog';
 import puzzleData from './data/puzzles.json';
 import type { Puzzle, Step } from './lib/types';
 import { STEPS, TOPICS } from './lib/types';
@@ -152,7 +151,6 @@ function Exam({ step, puzzles, timed, go, onDone }: {
   const results = useRef<{ puzzle: Puzzle; outcome: PuzzleOutcome }[]>([]);
   const [remaining, setRemaining] = useState(EXAM_SECONDS);
   const [timeUp, setTimeUp] = useState(false);
-  const [quitOpen, setQuitOpen] = useState(false);
   const startedAt = useRef(Date.now());
   const doneRef = useRef(false);
 
@@ -232,7 +230,7 @@ function Exam({ step, puzzles, timed, go, onDone }: {
       <div className="play-top">
         <div className="play-title">
           <span className="play-title-text"><span className="mode-tag">{t('play_examMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}</span>
-          <button type="button" className="link-btn" onClick={() => setQuitOpen(true)}>{t('play_quitExam')}</button>
+          <button type="button" className="link-btn" onClick={() => go({ name: 'home' })}>{t('play_quitExam')}</button>
         </div>
         <ConfirmDialog open={quitOpen} danger message={t('play_quitConfirm')} confirmLabel={t('confirm_abort')} cancelLabel={t('confirm_cancel')}
           onConfirm={() => { setQuitOpen(false); go({ name: 'home' }); }} onCancel={() => setQuitOpen(false)} />
@@ -447,7 +445,6 @@ function Practice({ step, topics, go, onResult }: {
 }
 
 function History({ progress, go, onClear }: { progress: Progress; go: (v: View) => void; onClear: () => void }) {
-  const [confirmOpen, setConfirmOpen] = useState(false);
   const { t, lang } = useI18n();
   const locale = lang === 'nl' ? 'nl-NL' : lang === 'ru' ? 'ru-RU' : 'en-GB';
   return (
@@ -473,7 +470,7 @@ function History({ progress, go, onClear }: { progress: Progress; go: (v: View) 
       <div className="row">
         <button type="button" className="btn btn-ghost" onClick={() => go({ name: 'home' })}>{t('setup_back')}</button>
         {progress.exams.length > 0 && (
-          <button type="button" className="btn btn-secondary" onClick={() => setConfirmOpen(true)}>{t('history_clear')}</button>
+          <button type="button" className="btn btn-secondary" onClick={onClear}>{t('history_clear')}</button>
         )}
       </div>
       <ConfirmDialog open={confirmOpen} danger message={t('history_clearConfirm')} confirmLabel={t('confirm_clear')} cancelLabel={t('confirm_cancel')}

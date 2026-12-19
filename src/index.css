@@ -359,8 +359,3 @@ h1{font-weight:600;letter-spacing:-.01em}
 .play-top{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
 @media (max-width:640px){.play-bottom{min-height:44px}}
 .btn-danger{background:#c0392b;color:#fff;border-color:#c0392b}
-.modal-backdrop{position:fixed;inset:0;background:rgba(26,31,43,.38);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000;animation:fadeIn .15s ease}
-.modal-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 12px 40px rgba(0,0,0,.18);padding:22px 22px 18px;max-width:380px;width:100%}
-.modal-message{margin:0 0 18px;font-size:1.02rem;line-height:1.45;color:var(--text)}
-.modal-actions{display:flex;justify-content:flex-end;gap:10px}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}

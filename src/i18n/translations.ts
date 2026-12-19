@@ -131,9 +131,6 @@ const en = {
   history_result: 'Result',
   history_clear: 'Clear history',
   history_clearConfirm: 'Clear all exam history? Results and statistics will be deleted.',
-  confirm_cancel: 'Cancel',
-  confirm_clear: 'Clear',
-  confirm_abort: 'Stop',
 
   footer_data: 'Puzzles from the Lichess puzzle database (CC0) and Stockfish-verified endgame/rule studies.',
   footer_mapping: 'Puzzles are grouped by the KNSB Stappenmethode syllabus; positions are not taken from the Stappenmethode books.',
@@ -312,9 +309,6 @@ const nl: Record<TKey, string> = {
   history_result: 'Uitslag',
   history_clear: 'Geschiedenis wissen',
   history_clearConfirm: 'Alle toetsgeschiedenis wissen? Uitslagen en statistieken worden verwijderd.',
-  confirm_cancel: 'Annuleren',
-  confirm_clear: 'Wissen',
-  confirm_abort: 'Stoppen',
 
   footer_data: 'Opgaven uit de Lichess-opgavendatabase (CC0) en door Stockfish gecontroleerde eindspel- en regelstudies.',
   footer_mapping: 'De opgaven zijn ingedeeld naar het lesprogramma van de KNSB-Stappenmethode; de stellingen komen niet uit de Stappenmethode-boeken.',
@@ -491,9 +485,6 @@ const ru: Record<TKey, string> = {
   history_result: 'Результат',
   history_clear: 'Очистить историю',
   history_clearConfirm: 'Очистить всю историю попыток? Результаты и статистика будут удалены.',
-  confirm_cancel: 'Отмена',
-  confirm_clear: 'Очистить',
-  confirm_abort: 'Прервать',
 
   footer_data: 'Задачи из базы Lichess (CC0) и эндшпильные/правиловые позиции, проверенные движком Stockfish.',
   footer_mapping: 'Задачи распределены по программе KNSB Stappenmethode; позиции не взяты из книг Stappenmethode.',
