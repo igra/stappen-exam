@@ -5,12 +5,13 @@
 //    curated / defense / blocking puzzles: depth 16 MultiPV=2). Any mismatch = FAIL.
 //  - defenseMate1: real mate-in-1 threat; defenseMate2: real mate threat in <= 2
 //  - blocking: check forces an opponent piece onto a flight square of its own king (smothered motif)
-//  - buildExam(): 50 exams per step, exact topic + subtopic quotas
+//  - buildExam(): 1000 exams per step, exact topic + subtopic quotas
 //  - Step 3: discoveredAttack = true discovered/double check; mateIn2 = sacrificial access mate; pawnEndgame3 = pure K+P
 //  - i18n: 100% key parity nl/en/ru
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import { Chess } from 'chess.js';
+import { stripTypeScriptTypes } from 'node:module';
 
 const root = new URL('..', import.meta.url);
 const puzzles = JSON.parse(fs.readFileSync(new URL('src/data/puzzles.json', root), 'utf8'));
@@ -18,7 +19,7 @@ const TOPICS = {
   1: ['mateIn1', 'backRankMate1', 'winningMaterial1', 'fork1', 'defenseMate1', 'specialRules'],
   2: ['fork', 'pin', 'discoveredAttack', 'mateIn2', 'intermezzo', 'eliminatingDefender', 'defenseMate2', 'rookMate'],
   3: ['discoveredAttack', 'mateIn2', 'skewer', 'trappedPiece', 'deflection', 'defenseTactics3', 'pawnEndgame3'],
-  4: ['preparatoryMove', 'interference', 'clearance', 'attraction', 'blocking', 'seventhRankQvsP', 'defense4'],
+  4: ['preparatoryMove', 'interference', 'clearance', 'attraction', 'blocking', 'seventhRankQvsP', 'defense4', 'pawnStrategy4'],
   5: ['prepTactics5', 'pawnBreakthrough5', 'rookEndgame5', 'rookVsPawn5', 'positional5', 'draws5', 'defense5'],
 };
 const BLUEPRINT = {
@@ -44,7 +45,7 @@ const t0 = Date.now();
 
 class Stockfish {
   constructor() {
-    this.proc = spawn('/usr/games/stockfish', [], { stdio: ['pipe', 'pipe', 'pipe'] });
+    this.proc = spawn(process.env.STOCKFISH_PATH ?? '/usr/games/stockfish', [], { stdio: ['pipe', 'pipe', 'pipe'] });
     this.buf = ''; this.waiter = null; this.dead = false;
     this.proc.stdout.setEncoding('utf8');
     this.proc.stdout.on('data', (chunk) => {
@@ -197,7 +198,8 @@ for (const step of [1, 2, 3, 4, 5]) {
   const inStep = puzzles.filter((p) => p.step === step);
   const parts = TOPICS[step].map((t) => {
     const n = inStep.filter((p) => p.topic === t).length;
-    if (n !== 12) fail(`step ${step} topic ${t} has ${n} puzzles (expected 12)`);
+    const min = t === 'pawnStrategy4' ? 3 : 12;
+    if (n < min) fail(`step ${step} topic ${t} has ${n} puzzles (minimum ${min})`);
     return `${t}=${n}`;
   });
   console.log(`  Step ${step}: ${inStep.length} (${parts.join(', ')})`);
@@ -210,6 +212,42 @@ for (const p of puzzles) if (SUBS[p.topic]) {
   const k = p.topic + '/' + p.subtopic; subCount[k] = (subCount[k] || 0) + 1;
 }
 console.log('  subtopics: ' + Object.entries(subCount).map(([k, v]) => `${k}=${v}`).join(', '));
+
+// Step 1 twofold attack: two legal attackers, one legal defender.
+{
+  const value = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+  const list = puzzles.filter((p) => p.step === 1 && p.topic === 'fork1');
+  for (const p of list) {
+    const c = new Chess(p.fen);
+    c.move(uci(p.moves[0]));
+    const move = uci(p.moves[1]);
+    const attackers = c.moves({ verbose: true }).filter((m) => m.to === move.to && m.captured);
+    const first = c.move(move);
+    const recaptures = c.moves({ verbose: true }).filter((m) => m.to === move.to && m.captured);
+    if (attackers.length !== 2 || recaptures.length !== 1 || !first.captured) {
+      fail(`Step 1 twofold attack ${p.id}: expected two attackers and one defender`);
+      continue;
+    }
+    const defense = c.move(recaptures[0]);
+    const help = c.moves({ verbose: true }).find((m) => m.to === move.to && m.captured);
+    const netWithoutHelp = value[first.captured] - value[first.piece];
+    if (!help || netWithoutHelp > 0 || netWithoutHelp + value[defense.piece] <= 0) {
+      fail(`Step 1 twofold attack ${p.id}: second attacker must make the exchange profitable`);
+    }
+  }
+  console.log(`  Step 1 twofold attack: ${list.length} target/recapture patterns checked`);
+}
+
+// Step 4 pawn strategy is a practice topic with no exam quota.
+{
+  const list = puzzles.filter((p) => p.step === 4 && p.topic === 'pawnStrategy4');
+  for (const p of list) {
+    const c = new Chess(p.fen); c.move(uci(p.moves[0]));
+    if (/[^kpKP1-8\/]/.test(c.fen().split(' ')[0]) || !p.themes.includes('pawnEndgame')) {
+      fail(`Step 4 pawn strategy ${p.id}: must start as a pure pawn ending`);
+    }
+  }
+}
 
 // ---------- 1b) Step 3 coach feedback invariants ----------
 console.log('1b) Step 3 invariants: discovered/double check, sacrificial access mate in 2, pawn endgames');
@@ -500,20 +538,18 @@ console.log('4) Step 4 blocking motif (opponent piece forced onto a flight squar
 sf.close();
 
 // ---------- 5) buildExam quotas ----------
-console.log('5) buildExam() quota compliance: 50 exams per step');
+console.log('5) buildExam() quota compliance: 1000 exams per step');
 {
   const tmp = new URL('../node_modules/.tmp/', import.meta.url);
   fs.mkdirSync(tmp, { recursive: true });
-  const { execSync } = await import('node:child_process');
   let sel;
   try {
-    // Bundle the real selection.ts locally (esbuild ships with vite) so the quota test exercises production code.
-    const esbuildBin = ['node_modules/esbuild/bin/esbuild', 'node_modules/vite/node_modules/esbuild/bin/esbuild', 'node_modules/.bin/esbuild']
-      .map((f) => new URL(f, root).pathname).find((f) => fs.existsSync(f));
-    const out = new URL('selection.test.mjs', tmp).pathname;
-    if (esbuildBin) execSync(`node ${esbuildBin} src/lib/selection.ts --bundle --format=esm --platform=node --outfile=${out} --log-level=error`, { cwd: root.pathname });
-    else execSync(`npx --no-install esbuild src/lib/selection.ts --bundle --format=esm --platform=node --outfile=${out} --log-level=error`, { cwd: root.pathname });
-    sel = await import(new URL('selection.test.mjs?v=' + Date.now(), tmp).href);
+    for (const name of ['types', 'selection']) {
+      const input = fs.readFileSync(new URL(`src/lib/${name}.ts`, root), 'utf8');
+      const output = stripTypeScriptTypes(input).replaceAll("'./types'", "'./types.mjs'");
+      fs.writeFileSync(new URL(`${name}.mjs`, tmp), output);
+    }
+    sel = await import(new URL('selection.mjs?v=' + Date.now(), tmp).href);
   } catch (e) { fail('cannot compile selection.ts: ' + e.message); }
   if (sel) {
     for (const step of [1, 2, 3, 4, 5]) {
