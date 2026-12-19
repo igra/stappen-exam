@@ -3151,25 +3151,22 @@
     ]
   },
   {
-    "id": "0t2lx",
+    "id": "2GFDT",
     "step": 3,
     "topic": "defenseTactics3",
-    "fen": "2kr3r/pp1q1ppp/2p1Pb2/7b/3P4/2NB4/PPP3PP/R3QRK1 b - - 0 16",
+    "fen": "1b4k1/6pp/2n1r3/1Npppn2/7q/2P2P2/PP1B2QP/3RR1K1 w - - 2 25",
     "moves": [
-      "d7e6",
-      "d3f5",
-      "f6d4",
-      "g1h1",
-      "e6f5",
-      "f1f5"
+      "g2g4",
+      "e6g6",
+      "g4g6",
+      "h7g6"
     ],
-    "rating": 1285,
+    "rating": 1369,
     "themes": [
-      "advantage",
-      "defensiveMove",
-      "long",
+      "crushing",
       "middlegame",
-      "pin"
+      "pin",
+      "short"
     ]
   },
   {
@@ -3195,111 +3192,100 @@
     ]
   },
   {
-    "id": "0VUG1",
+    "id": "099hE",
     "step": 3,
     "topic": "defenseTactics3",
-    "fen": "6k1/p6p/2p5/8/4N1p1/3r2P1/PP3K1P/8 b - - 3 38",
+    "fen": "r1b1nr2/5k1p/2qppbpP/pN6/1pn1P3/1B2B2Q/PPP1NP2/2KR3R w - - 2 21",
     "moves": [
-      "d3d5",
-      "e4f6",
-      "g8f7",
-      "f6d5",
-      "c6d5",
-      "f2e3"
+      "b3c4",
+      "c6c4",
+      "b5d6",
+      "e8d6"
     ],
-    "rating": 1295,
+    "rating": 1108,
     "themes": [
       "advantage",
-      "defensiveMove",
-      "endgame",
       "fork",
-      "long"
-    ]
-  },
-  {
-    "id": "03r8Y",
-    "step": 3,
-    "topic": "defenseTactics3",
-    "fen": "8/p1p3rk/1p2p2p/4Q3/5P2/2P2b1K/P1P5/8 w - - 21 35",
-    "moves": [
-      "e5e6",
-      "f3g4",
-      "e6g4",
-      "g7g4",
-      "h3g4",
-      "h7g6"
-    ],
-    "rating": 1334,
-    "themes": [
-      "crushing",
-      "defensiveMove",
-      "endgame",
-      "fork",
-      "long"
-    ]
-  },
-  {
-    "id": "0JwA4",
-    "step": 3,
-    "topic": "defenseTactics3",
-    "fen": "3r3k/5ppp/p2r1n2/1p1P4/5Q2/5B2/qP3PPP/2RR2K1 w - - 0 27",
-    "moves": [
-      "f4d6",
-      "d8d6",
-      "c1c8",
-      "f6g8"
-    ],
-    "rating": 1195,
-    "themes": [
-      "advantage",
-      "defensiveMove",
-      "hangingPiece",
       "middlegame",
       "short"
     ]
   },
   {
-    "id": "0euEd",
+    "id": "10bcH",
     "step": 3,
     "topic": "defenseTactics3",
-    "fen": "r7/1p3kp1/8/pb1pR3/3P2N1/2P2K2/PP6/8 w - - 3 38",
+    "fen": "2r5/1p2k3/p6K/3Ppbp1/8/2P4P/3BR3/8 w - - 0 36",
     "moves": [
-      "e5d5",
-      "b5c6",
-      "g4e5",
-      "f7e6",
-      "e5c6",
-      "e6d5"
+      "e2e5",
+      "e7f6",
+      "e5f5",
+      "f6f5"
     ],
-    "rating": 1389,
-    "themes": [
-      "advantage",
-      "defensiveMove",
-      "endgame",
-      "long",
-      "pin"
-    ]
-  },
-  {
-    "id": "1oxmi",
-    "step": 3,
-    "topic": "defenseTactics3",
-    "fen": "2b5/5k2/p1N1p3/1p1pPp2/1P3P1K/P7/8/8 b - - 4 45",
-    "moves": [
-      "f7g6",
-      "c6e7",
-      "g6h6",
-      "e7c8",
-      "d5d4",
-      "h4g3"
-    ],
-    "rating": 1400,
+    "rating": 1438,
     "themes": [
       "crushing",
       "defensiveMove",
       "endgame",
+      "short"
+    ]
+  },
+  {
+    "id": "0qqza",
+    "step": 3,
+    "topic": "defenseTactics3",
+    "fen": "r2qkb1r/ppp2ppp/2n1p3/3p1b2/2PPnB2/1P1BPN2/P4PPP/RN1QK2R b KQkq - 2 7",
+    "moves": [
+      "e4f2",
+      "e1f2",
+      "f5d3",
+      "d1d3"
+    ],
+    "rating": 1029,
+    "themes": [
+      "advantage",
+      "hangingPiece",
+      "opening",
+      "short"
+    ]
+  },
+  {
+    "id": "0AMtd",
+    "step": 3,
+    "topic": "defenseTactics3",
+    "fen": "3b1rk1/pp5p/2pp1rp1/5P2/2PpQ1Pq/3P3P/PP4B1/R4RK1 w - - 2 21",
+    "moves": [
+      "e4d4",
+      "d8b6",
+      "c4c5",
+      "b6c5",
+      "d4c5",
+      "d6c5"
+    ],
+    "rating": 1392,
+    "themes": [
+      "crushing",
+      "long",
+      "middlegame",
+      "pin"
+    ]
+  },
+  {
+    "id": "0eQ6K",
+    "step": 3,
+    "topic": "defenseTactics3",
+    "fen": "r6r/pp2bkpp/2p2q2/4p3/3nQ3/3P1P1P/PPP2PK1/RNB1R3 b - - 1 14",
+    "moves": [
+      "d4c2",
+      "e4c4",
+      "f6e6",
+      "c4c2"
+    ],
+    "rating": 1145,
+    "themes": [
+      "crushing",
       "fork",
-      "long"
+      "middlegame",
+      "short"
     ]
   },
   {
@@ -3345,22 +3331,24 @@
     ]
   },
   {
-    "id": "0GXpR",
+    "id": "0Ic5y",
     "step": 3,
     "topic": "defenseTactics3",
-    "fen": "1r1k3r/5pp1/pp1Pp1b1/2p3Pp/q6P/3P1Q2/P1P2P2/1RB1K2R b K - 0 20",
+    "fen": "6k1/q2n1p2/4p1p1/3pP1Pp/1p1P3P/1P3QP1/2rB4/5RK1 b - - 6 43",
     "moves": [
-      "a4c2",
-      "f3c6",
-      "c2c3",
-      "c1d2"
+      "a7d4",
+      "d2e3",
+      "d7e5",
+      "e3d4",
+      "e5f3",
+      "f1f3"
     ],
-    "rating": 1520,
+    "rating": 1144,
     "themes": [
-      "crushing",
+      "advantage",
       "defensiveMove",
-      "middlegame",
-      "short"
+      "endgame",
+      "long"
     ]
   },
   {
