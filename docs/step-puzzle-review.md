@@ -1,8 +1,8 @@
-# Новые задачи StepsExam: Stap 1–5
+# StepsExam puzzle review: Steps 1–5
 
-Предложение для проверки до слияния. Данные в этом PR не меняют опубликованный сайт.
+This draft proposes 36 new positions: 22 replacements and 14 additions. If merged, the bank will grow from 420 to 434.
 
-| Stap | Заменяем | Добавляем | Задач в банке после изменений |
+| Step | Replacements | Additions | Bank after merge |
 |---:|---:|---:|---:|
 | 1 | 12 | 0 | 72 |
 | 2 | 2 | 4 | 100 |
@@ -10,82 +10,82 @@
 | 4 | 2 | 5 | 89 |
 | 5 | 3 | 2 | 86 |
 
-## Границы изменений
+## Scope
 
-- Экзамен по-прежнему содержит 15 задач; квоты тем и подтем, проходной балл и правила проверки хода не меняются.
-- Новая тема Stap 4 «Стратегия пешечных окончаний» добавлена только в тренировку. В экзамен она не попадает.
-- Названия Stap 1 на EN/RU уточнены: две атакующие фигуры против одной цели. В базе ключ темы остался прежним.
-- Темы определены по [официальным памяткам](https://www.stappenmethode.nl/en/material/download). Позиции из памяток и их тексты не копировались.
-- Источник позиций помечен ниже: [Lichess CC0](https://database.lichess.org/#puzzles) либо отдельно составленная позиция. Рейтинги авторских задач — ориентир редактора, а не измеренный рейтинг Lichess.
-- Это подборка новых задач, а не заявление о полном покрытии программы. Шесть старых задач Stap 4 «Ферзь против пешки» и обработка их альтернативных выигрышей в этот PR не входят.
+- Exam length stays at 15 puzzles. Topic and subtopic quotas, the pass threshold, and move scoring are unchanged.
+- The five Step 4 pawn endgame strategy puzzles are available in practice only.
+- The English and Russian labels for Step 1 now clarify the motif: two pieces attack one target. The internal topic key stays the same.
+- The [official Steps Method materials](https://www.stappenmethode.nl/en/material/download) were used to check topic fit. No text or positions from them were copied.
+- Linked positions come from [Lichess CC0](https://database.lichess.org/#puzzles). The two entries marked **original** were composed separately; their difficulty ratings are estimates.
+- This is not a full syllabus expansion. The six existing Step 4 queen-versus-pawn puzzles and their alternative winning moves are outside this review.
 
-## Что проверять
+## Review checklist
 
-1. Соответствует ли решение названию темы и уровню, а не просто оценке движка.
-2. Нет ли другого хода, который достигает той же цели, но сайт ошибочно отклонит.
-3. Сохранились ли тема и подтема при каждой замене; нет ли дублей игровых позиций.
-4. В Stap 1 ученик вводит только первое взятие. Ответ и завершающее взятие приведены в пояснении, чтобы показать работу второй фигуры.
+1. Does each solution demonstrate the stated motif at the intended level?
+2. Does the site reject any alternative move that achieves the same goal?
+3. Does each replacement preserve its topic and subtopic? Are any playable positions duplicated?
+4. For Step 1, the player enters only the first capture; the table explains how the second attacker makes the exchange profitable.
 
-## Новые позиции и решения
+## Positions and solutions
 
-### Stap 1
+### Step 1
 
-| Вместо | Новая задача | Тема | Ходы ученика и ответы | Зачем эта позиция |
+| Replaces | New puzzle | Topic | Solution line | Why it fits |
 |---|---|---|---|---|
-| 01o70 | [1aISz](https://lichess.org/training/1aISz) | fork1 | 17. Nxd5 | Фигуры с c3 и d2 атакуют d5; защищает только фигура на b7. Первое взятие правильной фигурой выигрывает размен: Nxd5 Bxd5 Qxd5. Начать с Qxd5 хуже. |
-| 09RCH | [1BWuq](https://lichess.org/training/1BWuq) | fork1 | 22. Rxf7 | Фигуры с f2 и c4 атакуют f7; защищает только фигура на f8. Первое взятие правильной фигурой выигрывает размен: Rxf7 Rxf7 Qxf7. Начать с Qxf7 хуже. |
-| 09XtO | [08lfj](https://lichess.org/training/08lfj) | fork1 | 14...Bxe5 | Фигуры с d6 и e8 атакуют e5; защищает только фигура на f4. Первое взятие правильной фигурой выигрывает размен: Bxe5 Bxe5 Qxe5. Начать с Qxe5 хуже. |
-| 04f43 | [3QJhj](https://lichess.org/training/3QJhj) | fork1 | 18. Bxf4 | Фигуры с c1 и e4 атакуют f4; защищает только фигура на e6. Первое взятие правильной фигурой выигрывает размен: Bxf4 Nxf4 Qxf4. Начать с Qxf4 хуже. |
-| 032NX | [0fEuq](https://lichess.org/training/0fEuq) | fork1 | 13...Nxe5 | Фигуры с c6 и e7 атакуют e5; защищает только фигура на c4. Первое взятие правильной фигурой выигрывает размен: Nxe5 Nxe5 Qxe5. Начать с Qxe5 хуже. |
-| 09Lts | [0cy3C](https://lichess.org/training/0cy3C) | fork1 | 20...Rxd6 | Фигуры с c6 и e7 атакуют d6; защищает только фигура на d1. Первое взятие правильной фигурой выигрывает размен: Rxd6 Rxd6 Qxd6. Начать с Qxd6 хуже. |
-| 04KbO | [04ZrX](https://lichess.org/training/04ZrX) | fork1 | 34. Rxd5 | Фигуры с d1 и f3 атакуют d5; защищает только фигура на b7. Первое взятие правильной фигурой выигрывает размен: Rxd5 Bxd5 Qxd5. Начать с Qxd5 хуже. |
-| 02yqs | [4YlRN](https://lichess.org/training/4YlRN) | fork1 | 23. Nxd5 | Фигуры с c3 и d1 атакуют d5; защищает только фигура на b7. Первое взятие правильной фигурой выигрывает размен: Nxd5 Bxd5 Rxd5. Начать с Rxd5 хуже. |
-| 04zUx | [2yHFR](https://lichess.org/training/2yHFR) | fork1 | 27. Bxd5 | Фигуры с b3 и d1 атакуют d5; защищает только фигура на c6. Первое взятие правильной фигурой выигрывает размен: Bxd5 cxd5 Rxd5. Начать с Rxd5 хуже. |
-| 01NVd | [50fAB](https://lichess.org/training/50fAB) | fork1 | 26...Bxf5 | Фигуры с c8 и e5 атакуют f5; защищает только фигура на f3. Первое взятие правильной фигурой выигрывает размен: Bxf5 Rxf5 Qxf5. Начать с Qxf5 хуже. |
-| 00BNd | [0feym](https://lichess.org/training/0feym) | fork1 | 38...Nxf6 | Фигуры с g8 и f8 атакуют f6; защищает только фигура на e5. Первое взятие правильной фигурой выигрывает размен: Nxf6 exf6 Rxf6+. Начать с Rxf6+ хуже. |
-| 0482f | [5e5yO](https://lichess.org/training/5e5yO) | fork1 | 15...Nxe3 | Фигуры с g4 и e8 атакуют e3; защищает только фигура на f2. Первое взятие правильной фигурой выигрывает размен: Nxe3 fxe3 Rxe3+. Начать с Rxe3+ хуже. |
+| 01o70 | [1aISz](https://lichess.org/training/1aISz) | fork1 | 17. Nxd5 | The pieces on c3 and d2 attack d5; only the piece on b7 defends it. The exchange Nxd5 Bxd5 Qxd5 wins material. Starting with Qxd5 is worse. |
+| 09RCH | [1BWuq](https://lichess.org/training/1BWuq) | fork1 | 22. Rxf7 | The pieces on f2 and c4 attack f7; only the piece on f8 defends it. The exchange Rxf7 Rxf7 Qxf7 wins material. Starting with Qxf7 is worse. |
+| 09XtO | [08lfj](https://lichess.org/training/08lfj) | fork1 | 14...Bxe5 | The pieces on d6 and e8 attack e5; only the piece on f4 defends it. The exchange Bxe5 Bxe5 Qxe5 wins material. Starting with Qxe5 is worse. |
+| 04f43 | [3QJhj](https://lichess.org/training/3QJhj) | fork1 | 18. Bxf4 | The pieces on c1 and e4 attack f4; only the piece on e6 defends it. The exchange Bxf4 Nxf4 Qxf4 wins material. Starting with Qxf4 is worse. |
+| 032NX | [0fEuq](https://lichess.org/training/0fEuq) | fork1 | 13...Nxe5 | The pieces on c6 and e7 attack e5; only the piece on c4 defends it. The exchange Nxe5 Nxe5 Qxe5 wins material. Starting with Qxe5 is worse. |
+| 09Lts | [0cy3C](https://lichess.org/training/0cy3C) | fork1 | 20...Rxd6 | The pieces on c6 and e7 attack d6; only the piece on d1 defends it. The exchange Rxd6 Rxd6 Qxd6 wins material. Starting with Qxd6 is worse. |
+| 04KbO | [04ZrX](https://lichess.org/training/04ZrX) | fork1 | 34. Rxd5 | The pieces on d1 and f3 attack d5; only the piece on b7 defends it. The exchange Rxd5 Bxd5 Qxd5 wins material. Starting with Qxd5 is worse. |
+| 02yqs | [4YlRN](https://lichess.org/training/4YlRN) | fork1 | 23. Nxd5 | The pieces on c3 and d1 attack d5; only the piece on b7 defends it. The exchange Nxd5 Bxd5 Rxd5 wins material. Starting with Rxd5 is worse. |
+| 04zUx | [2yHFR](https://lichess.org/training/2yHFR) | fork1 | 27. Bxd5 | The pieces on b3 and d1 attack d5; only the piece on c6 defends it. The exchange Bxd5 cxd5 Rxd5 wins material. Starting with Rxd5 is worse. |
+| 01NVd | [50fAB](https://lichess.org/training/50fAB) | fork1 | 26...Bxf5 | The pieces on c8 and e5 attack f5; only the piece on f3 defends it. The exchange Bxf5 Rxf5 Qxf5 wins material. Starting with Qxf5 is worse. |
+| 00BNd | [0feym](https://lichess.org/training/0feym) | fork1 | 38...Nxf6 | The pieces on g8 and f8 attack f6; only the piece on e5 defends it. The exchange Nxf6 exf6 Rxf6+ wins material. Starting with Rxf6+ is worse. |
+| 0482f | [5e5yO](https://lichess.org/training/5e5yO) | fork1 | 15...Nxe3 | The pieces on g4 and e8 attack e3; only the piece on f2 defends it. The exchange Nxe3 fxe3 Rxe3+ wins material. Starting with Rxe3+ is worse. |
 
-### Stap 2
+### Step 2
 
-| Вместо | Новая задача | Тема | Ходы ученика и ответы | Зачем эта позиция |
+| Replaces | New puzzle | Topic | Solution line | Why it fits |
 |---|---|---|---|---|
-| 03X4N | [02Fi0](https://lichess.org/training/02Fi0) | discoveredAttack | 12...Nxd5 13. Bxd5 Bxh4 | 12…Nxd5 без шаха: конь f6 уходит с диагонали, и слон e7 вскрывает нападение на слона h4. После Bxd5 — Bxh4. |
-| 02LtW | [02BpP](https://lichess.org/training/02BpP) | discoveredAttack | 22...Nc5 23. Qb1 Qxe7 | 22…Nc5 без шаха: конь нападает на ферзя d3, одновременно открывая линию своего ферзя b7 на слона e7. Qb1 Qxe7. |
-| Добавление | [00DPI](https://lichess.org/training/00DPI) | fork | 36. Nf6+ Kg7 37. Nxg4 | Nf6+ одновременно атакует короля g8 и ладью g4; после Kg7 — Nxg4. |
-| Добавление | [0ChRE](https://lichess.org/training/0ChRE) | pin | 32. Be6 Kh8 33. Bxf7 | Be6 связывает чёрного ферзя f7 относительно короля g8; после Kh8 — Bxf7. |
-| Добавление | [009lk](https://lichess.org/training/009lk) | mateIn2 | 40...Qd1+ 41. Re1 Qxe1# | Qd1+ вынуждает Re1, затем Qxe1#; быстрее мата нет. |
-| Добавление | [0CHyU](https://lichess.org/training/0CHyU) | intermezzo | 25...Bb6+ 26. Kh1 Rxa4 | Вместо немедленного Rxa4 с потерей слона на d8, промежуточный Bb6+ спасает слона с темпом, затем Rxa4. |
+| 03X4N | [02Fi0](https://lichess.org/training/02Fi0) | discoveredAttack | 12...Nxd5 13. Bxd5 Bxh4 | Nxd5 is not a check: the knight leaves f6 and uncovers the bishop's attack from e7 to h4. After Bxd5, Black plays Bxh4. |
+| 02LtW | [02BpP](https://lichess.org/training/02BpP) | discoveredAttack | 22...Nc5 23. Qb1 Qxe7 | Nc5 attacks the queen on d3 and uncovers the queen's attack from b7 to the bishop on e7. After Qb1, Black plays Qxe7. |
+| Addition | [00DPI](https://lichess.org/training/00DPI) | fork | 36. Nf6+ Kg7 37. Nxg4 | Nf6+ forks the king on g8 and rook on g4. After Kg7, the knight takes the rook. |
+| Addition | [0ChRE](https://lichess.org/training/0ChRE) | pin | 32. Be6 Kh8 33. Bxf7 | Be6 pins the queen on f7 to the king on g8. After Kh8, White plays Bxf7. |
+| Addition | [009lk](https://lichess.org/training/009lk) | mateIn2 | 40...Qd1+ 41. Re1 Qxe1# | Qd1+ forces Re1, followed by Qxe1#. There is no mate in one. |
+| Addition | [0CHyU](https://lichess.org/training/0CHyU) | intermezzo | 25...Bb6+ 26. Kh1 Rxa4 | Immediate Rxa4 loses the bishop on d8. The intermediate Bb6+ saves it with tempo, then Black takes on a4. |
 
-### Stap 3
+### Step 3
 
-| Вместо | Новая задача | Тема | Ходы ученика и ответы | Зачем эта позиция |
+| Replaces | New puzzle | Topic | Solution line | Why it fits |
 |---|---|---|---|---|
-| 03DTp | [02dgL](https://lichess.org/training/02dgL) | deflection | 21. Qxf8+ Nxf8 22. Bf6# | Ладья f8 защищает поле f6 по вертикали, конь d7 — прыжком. Qxf8+ снимает ладью и вынуждает Nxf8: конь перестаёт защищать f6, и Bf6# становится возможен. |
-| 04HRH | [01hEk](https://lichess.org/training/01hEk) | deflection | 30...Qxg3+ 31. hxg3 Rh1# | Конь g3 держит h1. …Qxg3+ снимает его, hxg3 освобождает h-линию для …Rh1#. На альтернативное Rg2 следует …Qxg2#; «короткий мат» остаётся форсированным. |
-| 04e5c | [037lM](https://lichess.org/training/037lM) | deflection | 34. Rg8+ Rxg8 35. Nxf7# | Ладья f8 могла бы взять матующего коня на f7. Rg8+ заставляет …Rxg8, уводя ладью с f-линии: Nxf7#. |
-| Добавление | [01z9G](https://lichess.org/training/01z9G) | deflection | 16. Qxc6+ bxc6 17. Ba6# | Пешка b7 могла бы сбить слона с a6. Qxc6+ вынуждает …bxc6, отвлекая пешку, после чего Ba6#. |
-| Добавление | [03wxG](https://lichess.org/training/03wxG) | deflection | 25...Be4+ 26. Rxe4 Qf1# | Белая ладья e1 держит f1. …Be4+ вынуждает Rxe4; ладья покидает 1-ю горизонталь и …Qf1# становится возможен. |
-| Добавление | [063lr](https://lichess.org/training/063lr) | deflection | 27. Re8+ Rd8 28. Qxb7# | Чёрная ладья d7 защищает b7. Re8+ вынуждает …Rd8 в записанной линии, освобождая b7 для Qxb7#. После альтернативного …Kc7 король сам перекрывает ладье линию d7–b7: Qxb7# или Rxb7#. |
+| 03DTp | [02dgL](https://lichess.org/training/02dgL) | deflection | 21. Qxf8+ Nxf8 22. Bf6# | The rook on f8 and the knight on d7 both guard f6. Qxf8+ removes the rook and forces the knight away with Nxf8, allowing Bf6#. |
+| 04HRH | [01hEk](https://lichess.org/training/01hEk) | deflection | 30...Qxg3+ 31. hxg3 Rh1# | The knight on g3 guards h1. Qxg3+ removes it; hxg3 opens the h-file for Rh1#. The alternative Rg2 allows Qxg2#. |
+| 04e5c | [037lM](https://lichess.org/training/037lM) | deflection | 34. Rg8+ Rxg8 35. Nxf7# | The rook on f8 could take a knight on f7. Rg8+ forces the rook off the f-file, allowing Nxf7#. |
+| Addition | [01z9G](https://lichess.org/training/01z9G) | deflection | 16. Qxc6+ bxc6 17. Ba6# | The pawn on b7 guards a6. Qxc6+ forces bxc6, taking that pawn away from a6 so Ba6# works. |
+| Addition | [03wxG](https://lichess.org/training/03wxG) | deflection | 25...Be4+ 26. Rxe4 Qf1# | The white rook on e1 guards f1. Be4+ forces Rxe4 and diverts the rook from the first rank, allowing Qf1#. |
+| Addition | [063lr](https://lichess.org/training/063lr) | deflection | 27. Re8+ Rd8 28. Qxb7# | Re8+ draws the rook away from its defense of b7 in the recorded line. The alternative Kc7 blocks the rook's line and also allows immediate mate. |
 
-### Stap 4
+### Step 4
 
-| Вместо | Новая задача | Тема | Ходы ученика и ответы | Зачем эта позиция |
+| Replaces | New puzzle | Topic | Solution line | Why it fits |
 |---|---|---|---|---|
-| Eg6XB | [5BTUc](https://lichess.org/training/5BTUc) | blocking / blocking | 29...Qg2+ 30. Qxg2 Ne2# | …Qg2+ вынуждает Qxg2. Белый ферзь занял единственное потенциальное поле g2; …Ne2#; без белого ферзя на g2 король смог бы уйти туда. Единственная постановка мата в два, единственные ответ и матующий ход, оригинальный тег smotheredMate. |
-| 00CMj | [077Dw](https://lichess.org/training/077Dw) | defense4 | 17. Rg1 Qxg1+ 18. Nxg1 | После реального Qh1+ белые отражают шах ходом Rg1 и после Qxg1+ отвечают Nxg1. Вместо пассивного Ng1 белые не только спасаются, но и получают достаточно материала за отражённую атаку. |
-| Добавление | [09m4A](https://lichess.org/training/09m4A) | pawnStrategy4 / activateKing | 63. Kf4 Ke6 64. Kg5 Ke5 65. Kxh5 Kf6 66. Kh6 f4 67. gxf4 | Активность короля: Kf4, затем Kg5 и Kxh5. Король входит по флангу, пешки сами пока остаются на месте; Kf2 и прочие альтернативы не выигрывают. |
-| Добавление | [09END](https://lichess.org/training/09END) | pawnStrategy4 / outsidePasser | 74. a6 Kc6 75. b5+ | Отдалённая проходная: a6 уходит из-под контроля b6, отвлекает чёрного короля на ферзевый фланг. После Kc6 ход b5+ сохраняет проходную с темпом. |
-| Добавление | [1t0tv](https://lichess.org/training/1t0tv) | pawnStrategy4 / protectedPasser | 60. Kd4 Ke6 61. Kc5 d4 62. Kxd4 | Защищённая проходная: a4 прикрывает b5; чёрный король не может взять b5. Kd4, Kc5, Kxd4 используют это, чтобы забрать центральную пешку. Начинать с продвижения b-пешки не выигрывает. |
-| Добавление | [3oWeM](https://lichess.org/training/3oWeM) | pawnStrategy4 / zugzwang | 43. h3 f4 44. gxf4 Kh4 45. Kxg6 | Темп и цугцванг: h3, а не h4?, закрывает королю чёрных g4 и оставляет только ходы пешками; h4 допускает …Kg4 и ничью. После …f4 белые берут gxf4 и активизируют короля. |
-| Добавление | [0haJU](https://lichess.org/training/0haJU) | pawnStrategy4 / candidateFirst | 50...a5 51. Kf5 a4 52. Ke4 a3 | Правило кандидата: чёрная a-пешка не имеет соперницы на своей вертикали, b-пешка встретит b3. Только …a5 выигрывает (…b4? ничья), затем …a4 и …a3. Пешка b5 поддерживает продвижение на a4. |
+| Eg6XB | [5BTUc](https://lichess.org/training/5BTUc) | blocking / blocking | 29...Qg2+ 30. Qxg2 Ne2# | Qg2+ forces Qxg2. The white queen now blocks its own king's escape to g2, so Ne2# mates. The key move, defense and final mate are each unique. |
+| 00CMj | [077Dw](https://lichess.org/training/077Dw) | defense4 | 17. Rg1 Qxg1+ 18. Nxg1 | White meets Qh1+ with Rg1 and can recapture with Nxg1 after Qxg1+. Unlike immediate Ng1, this defense also wins material. |
+| Addition | [09m4A](https://lichess.org/training/09m4A) | pawnStrategy4 / activateKing | 63. Kf4 Ke6 64. Kg5 Ke5 65. Kxh5 Kf6 66. Kh6 f4 67. gxf4 | Activate the king with Kf4 and Kg5, then capture on h5. Kf2 and the other first moves do not win. |
+| Addition | [09END](https://lichess.org/training/09END) | pawnStrategy4 / outsidePasser | 74. a6 Kc6 75. b5+ | a6 creates an outside passed pawn and draws the opposing king toward the queenside. After Kc6, b5+ keeps the passer safe with tempo. |
+| Addition | [1t0tv](https://lichess.org/training/1t0tv) | pawnStrategy4 / protectedPasser | 60. Kd4 Ke6 61. Kc5 d4 62. Kxd4 | The pawn on a4 protects b5. White uses that protected passer to occupy d4 and c5 and take the central pawn. Pushing b6 first does not win. |
+| Addition | [3oWeM](https://lichess.org/training/3oWeM) | pawnStrategy4 / zugzwang | 43. h3 f4 44. gxf4 Kh4 45. Kxg6 | h3 denies the black king g4 and leaves Black in zugzwang; h4 allows Kg4 and draws. White then meets f4 with gxf4 and brings in the king. |
+| Addition | [0haJU](https://lichess.org/training/0haJU) | pawnStrategy4 / candidateFirst | 50...a5 51. Kf5 a4 52. Ke4 a3 | The a-pawn is the candidate passer. Only a5 wins; b4 draws against b3. The pawn on b5 supports the advance to a4. |
 
-### Stap 5
+### Step 5
 
-| Вместо | Новая задача | Тема | Ходы ученика и ответы | Зачем эта позиция |
+| Replaces | New puzzle | Topic | Solution line | Why it fits |
 |---|---|---|---|---|
-| 0rL3W | [0Z3Vx](https://lichess.org/training/0Z3Vx) | pawnBreakthrough5 / pawnRace | 43...b3 44. g6 b2 45. g7 b1=Q+ | Black drives b3–b2–b1=Q+ while White plays g6–g7; promotion with check wins a crucial tempo. Black king d7 keeps the other white passer c7 under control. Original Lichess CC0 game position and line. |
-| 0K9j4 | [0Q1GF](https://lichess.org/training/0Q1GF) | pawnBreakthrough5 / pawnRace | 53. g5 h3 54. Kf3 b4 55. g6 Kxc2 56. g7 h2 57. Kg2 b3 58. g8=Q | Genuine race with several opposing passers: g5–g6–g7–g8=Q succeeds only with Kf3 and Kg2 in time to contain …h3–h2 and …b4–b3. Original Lichess CC0 game position and line. |
-| D5gkx | `cur_s5_rvp_king_support` (авторская) | rookVsPawn5 | 32. Ke4 Kg2 33. Rxf3 | Ke4! supports f3 before the rook captures. Immediate Rxf3+ permits Kxf3 and draws. After …Kg2, Rxf3 alone wins. Rating is an editorial estimate. |
-| Добавление | `cur_s5_rvp_pawn_king_draw` (авторская) | rookVsPawn5 | 31...Kc2 | …Kc2 is the only draw: its king supports the passer and White’s king is too far. …b1=Q? Rxb1 wins because Kc3 cannot recapture on b1. Illustrative …Kc2 Rc6+ Kb3 Rb6+ Kc3 is not graded because Black has several equally drawing replies to Rc6+. Rating is an editorial estimate. |
-| Добавление | [0Bf2G](https://lichess.org/training/0Bf2G) | pawnBreakthrough5 / pawnRace | 54. c5 a2 55. Kb2 a1=Q+ 56. Kxa1 | Optional original Lichess CC0 game position: c5 a2 Kb2 a1=Q+ Kxa1. White elects to advance its own passer before using its king to catch the faster a-pawn. Every graded move is uniquely winning. |
+| 0rL3W | [0Z3Vx](https://lichess.org/training/0Z3Vx) | pawnBreakthrough5 / pawnRace | 43...b3 44. g6 b2 45. g7 b1=Q+ | Black's b-pawn and White's g-pawn race. Promotion with check on b1 gains the decisive tempo; the black king restrains the other white passer. |
+| 0K9j4 | [0Q1GF](https://lichess.org/training/0Q1GF) | pawnBreakthrough5 / pawnRace | 53. g5 h3 54. Kf3 b4 55. g6 Kxc2 56. g7 h2 57. Kg2 b3 58. g8=Q | The g-pawn wins the race only because Kf3 and Kg2 help contain Black's h- and b-pawns. |
+| D5gkx | `cur_s5_rvp_king_support` (original) | rookVsPawn5 | 32. Ke4 Kg2 33. Rxf3 | Ke4 supports f3 before the rook captures. Immediate Rxf3+ allows Kxf3 and draws. After Kg2, only Rxf3 wins. |
+| Addition | `cur_s5_rvp_pawn_king_draw` (original) | rookVsPawn5 | 31...Kc2 | Kc2 is the only move that draws: the king supports its passer. Immediate promotion loses to Rxb1 because the king cannot recapture. |
+| Addition | [0Bf2G](https://lichess.org/training/0Bf2G) | pawnBreakthrough5 / pawnRace | 54. c5 a2 55. Kb2 a1=Q+ 56. Kxa1 | White advances its own passer with c5, then gets the king to b2 in time to catch Black's faster a-pawn. |
 
