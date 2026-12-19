@@ -358,3 +358,4 @@ h1{font-weight:600;letter-spacing:-.01em}
 }
 .play-top{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
 @media (max-width:640px){.play-bottom{min-height:44px}}
+.btn-danger{background:#c0392b;color:#fff;border-color:#c0392b}

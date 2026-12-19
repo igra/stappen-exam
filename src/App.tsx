@@ -443,6 +443,12 @@ function Practice({ step, topics, go, onResult }: {
 }
 
 function History({ progress, go, onClear }: { progress: Progress; go: (v: View) => void; onClear: () => void }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const id = setTimeout(() => setArmed(false), 4000);
+    return () => clearTimeout(id);
+  }, [armed]);
   const { t, lang } = useI18n();
   const locale = lang === 'nl' ? 'nl-NL' : lang === 'ru' ? 'ru-RU' : 'en-GB';
   return (
@@ -468,7 +474,7 @@ function History({ progress, go, onClear }: { progress: Progress; go: (v: View) 
       <div className="row">
         <button type="button" className="btn btn-ghost" onClick={() => go({ name: 'home' })}>{t('setup_back')}</button>
         {progress.exams.length > 0 && (
-          <button type="button" className="btn btn-secondary" onClick={() => { if (window.confirm(t('history_clearConfirm'))) onClear(); }}>{t('history_clear')}</button>
+          <button type="button" className={armed ? 'btn btn-danger' : 'btn btn-secondary'} onClick={() => { if (armed) { setArmed(false); onClear(); } else setArmed(true); }}>{armed ? t('history_clearSure') : t('history_clear')}</button>
         )}
       </div>
     </main>

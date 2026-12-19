@@ -130,6 +130,7 @@ const en = {
   history_score: 'Score',
   history_result: 'Result',
   history_clear: 'Clear history',
+  history_clearSure: 'Tap again to clear',
   history_clearConfirm: 'Delete all saved exam results and statistics?',
 
   footer_data: 'Puzzles from the Lichess puzzle database (CC0) and Stockfish-verified endgame/rule studies.',
@@ -308,6 +309,7 @@ const nl: Record<TKey, string> = {
   history_score: 'Score',
   history_result: 'Uitslag',
   history_clear: 'Geschiedenis wissen',
+  history_clearSure: 'Tik nogmaals om te wissen',
   history_clearConfirm: 'Alle bewaarde toetsuitslagen en statistieken verwijderen?',
 
   footer_data: 'Opgaven uit de Lichess-opgavendatabase (CC0) en door Stockfish gecontroleerde eindspel- en regelstudies.',
@@ -484,6 +486,7 @@ const ru: Record<TKey, string> = {
   history_score: 'Счёт',
   history_result: 'Результат',
   history_clear: 'Очистить историю',
+  history_clearSure: 'Нажми ещё раз — очистить',
   history_clearConfirm: 'Удалить все сохранённые результаты экзаменов и статистику?',
 
   footer_data: 'Задачи из базы Lichess (CC0) и эндшпильные/правиловые позиции, проверенные движком Stockfish.',
