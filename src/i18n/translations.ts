@@ -10,7 +10,7 @@ const en = {
   nav_history: 'History',
 
   home_intro: 'Steps 1–5 · 15 puzzles per exam, 80% to pass. Choose a level.',
-  disclaimer_notOfficial: 'Self-assessment trainer aligned with the KNSB Stappenmethode syllabus — not an official KNSB diploma exam.',
+  disclaimer_notOfficial: 'Unofficial Steps Method trainer; puzzles are not from KNSB books.',
   home_stepTransition: 'Step {from} → Step {to}',
   home_bestScore: 'Best score',
   home_passed: 'Passed',
@@ -132,9 +132,8 @@ const en = {
   history_clear: 'Clear history',
   history_clearConfirm: 'Clear all exam history? Results and statistics will be deleted.',
 
-  footer_data: 'Puzzles from the Lichess puzzle database (CC0) and Stockfish-verified endgame/rule studies.',
-  footer_mapping: 'Puzzles are grouped by the KNSB Stappenmethode syllabus; positions are not taken from the Stappenmethode books.',
-  footer_pieces: 'Chess pieces: Chessnut set by Alexis Luengas (Apache 2.0).',
+  footer_puzzles: 'Puzzles:',
+  footer_pieces: '· Pieces: Chessnut (Apache 2.0)',
 
   topic_1_mateIn1: 'Mate in 1',
   topic_1_backRankMate1: 'Back-rank mate in 1',
@@ -188,7 +187,7 @@ const nl: Record<TKey, string> = {
   nav_history: 'Geschiedenis',
 
   home_intro: 'Stap 1 t/m 5 · 15 opgaven per examen, 80% om te slagen. Kies een niveau.',
-  disclaimer_notOfficial: 'Zelftoets-trainer gebaseerd op het lesprogramma van de KNSB-Stappenmethode — geen officieel KNSB-diploma-examen.',
+  disclaimer_notOfficial: 'Onofficiële Stappenmethode-trainer; opgaven komen niet uit de KNSB-boeken.',
   home_stepTransition: 'Stap {from} → Stap {to}',
   home_bestScore: 'Beste score',
   home_passed: 'Geslaagd',
@@ -310,9 +309,8 @@ const nl: Record<TKey, string> = {
   history_clear: 'Geschiedenis wissen',
   history_clearConfirm: 'Alle toetsgeschiedenis wissen? Uitslagen en statistieken worden verwijderd.',
 
-  footer_data: 'Opgaven uit de Lichess-opgavendatabase (CC0) en door Stockfish gecontroleerde eindspel- en regelstudies.',
-  footer_mapping: 'De opgaven zijn ingedeeld naar het lesprogramma van de KNSB-Stappenmethode; de stellingen komen niet uit de Stappenmethode-boeken.',
-  footer_pieces: 'Schaakstukken: Chessnut-set van Alexis Luengas (Apache 2.0).',
+  footer_puzzles: 'Opgaven:',
+  footer_pieces: '· Stukken: Chessnut (Apache 2.0)',
 
   topic_1_mateIn1: 'Mat in 1',
   topic_1_backRankMate1: 'Mat op de onderste rij (1 zet)',
@@ -364,7 +362,7 @@ const ru: Record<TKey, string> = {
   nav_history: 'История',
 
   home_intro: 'Ступени 1–5 · 15 задач на экзамен, проходной балл — 80%. Выберите уровень.',
-  disclaimer_notOfficial: 'Тренажёр для самопроверки по программе KNSB Stappenmethode — не является официальным дипломным экзаменом KNSB.',
+  disclaimer_notOfficial: 'Неофициальный тренажёр по программе Steps; задачи не взяты из книг KNSB.',
   home_stepTransition: 'Ступень {from} → Ступень {to}',
   home_bestScore: 'Лучший результат',
   home_passed: 'Сдано',
@@ -486,9 +484,8 @@ const ru: Record<TKey, string> = {
   history_clear: 'Очистить историю',
   history_clearConfirm: 'Очистить всю историю попыток? Результаты и статистика будут удалены.',
 
-  footer_data: 'Задачи из базы Lichess (CC0) и эндшпильные/правиловые позиции, проверенные движком Stockfish.',
-  footer_mapping: 'Задачи распределены по программе KNSB Stappenmethode; позиции не взяты из книг Stappenmethode.',
-  footer_pieces: 'Шахматные фигуры: набор Chessnut, Alexis Luengas (Apache 2.0).',
+  footer_puzzles: 'Задачи:',
+  footer_pieces: '· Фигуры: Chessnut (Apache 2.0)',
 
   topic_1_mateIn1: 'Мат в 1 ход',
   topic_1_backRankMate1: 'Мат на последней горизонтали (1 ход)',

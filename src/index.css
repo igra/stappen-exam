@@ -194,15 +194,6 @@ h3 { margin: 0 0 0.6rem; }
   .nav-btn { padding: 4px 6px; font-size: 0.85rem; }
 }
 
-.disclaimer {
-  font-size: 0.85rem;
-  color: var(--muted);
-  background: #edf3f0;
-  border-left: 3px solid var(--primary);
-  padding: 7px 11px;
-  border-radius: 6px;
-  margin: 8px 0 4px;
-}
 .puzzle-prompt {
   text-align: center;
   font-size: 0.95rem;
@@ -241,7 +232,7 @@ h1{font-weight:600;letter-spacing:-.01em}
 .lang-sep{display:none}
 .lang-btn{color:var(--muted);border-radius:999px;padding:4px 10px}
 .lang-btn.active{background:#fffcf6;color:var(--text);box-shadow:0 1px 3px rgba(62,42,22,.15)}
-.step-card,.panel,.turn-banner,.disclaimer,.puzzle-prompt,.review-item,.line-move,.segmented,.segmented button,.chip{background:var(--panel);border-color:var(--border)}
+.step-card,.panel,.turn-banner,.puzzle-prompt,.review-item,.line-move,.segmented,.segmented button,.chip{background:var(--panel);border-color:var(--border)}
 .step-card{border:1px solid var(--border);border-top:3px solid var(--step-accent);box-shadow:var(--shadow);border-radius:var(--radius);padding:20px;transition:transform .15s,box-shadow .15s}
 .step-card:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(62,42,22,.08),0 16px 34px -10px rgba(62,42,22,.16)}
 .step-card.is-passed{border-color:var(--border);border-top-color:var(--step-accent)}
@@ -269,7 +260,6 @@ h1{font-weight:600;letter-spacing:-.01em}
 .status-info,.hint-topic{background:var(--step-tint);color:var(--step-accent);border-color:var(--step-border)}
 .timer-low{color:#b5382a}
 .puzzle-prompt{color:var(--text);border:1px solid var(--border);border-left:3px solid var(--step-accent);box-shadow:var(--shadow)}
-.disclaimer{border:1px solid var(--border);border-left:3px solid var(--step-accent);color:var(--muted)}
 /* wooden bezel */
 .board-wrap{padding:8px;background:linear-gradient(145deg,#7c583a,#5c3f28);border-radius:14px;box-shadow:0 10px 26px rgba(58,38,20,.22),inset 0 1px 0 rgba(255,228,196,.22);max-width:min(640px,calc(100vh - 240px))}
 .board{border-radius:4px;box-shadow:0 0 0 1px rgba(40,25,12,.45)}

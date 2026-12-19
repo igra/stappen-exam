@@ -125,7 +125,6 @@ function ExamSetup({ step, go, recent }: { step: Step; go: (v: View) => void; re
         <ul className="rules">
           {[1, 2, 3, 4, 5].map((n) => <li key={n}>{t(`setup_rule${n}` as 'setup_rule1')}</li>)}
         </ul>
-        <p className="disclaimer">{t('disclaimer_notOfficial')}</p>
         <div className="field">
           <div className="field-label">{t('setup_timer')}</div>
           <div className="segmented" role="radiogroup" aria-label={t('setup_timer')}>
@@ -479,9 +478,8 @@ function Footer() {
   const { t } = useI18n();
   return (
     <footer className="footer">
-      <div>{t('footer_data')} <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noreferrer">database.lichess.org</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a></div>
-      <div>{t('disclaimer_notOfficial')} {t('footer_mapping')}</div>
-      <div>{t('footer_pieces')}</div>
+      <div>{t('disclaimer_notOfficial')}</div>
+      <div>{t('footer_puzzles')} <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noreferrer">Lichess</a> <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">(CC0)</a> {t('footer_pieces')}</div>
     </footer>
   );
 }
