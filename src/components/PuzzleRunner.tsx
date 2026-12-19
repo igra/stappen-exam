@@ -44,7 +44,6 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
   const [wrongFlash, setWrongFlash] = useState(false);
   const [mistakes, setMistakes] = useState(0);
   const [usedHelp, setUsedHelp] = useState(false);
-  const [wrongInfo, setWrongInfo] = useState<{ move: BoardMove; fen: string; index: number } | null>(null);
   const [revealPly, setRevealPly] = useState(0); // for solution walkthrough
   const timers = useRef<number[]>([]);
   const finishedRef = useRef(false);
@@ -65,7 +64,6 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
     setHint(0);
     setMistakes(0);
     setUsedHelp(false);
-    setWrongInfo(null);
     setWrongFlash(false);
     setRevealPly(0);
     later(() => {
@@ -130,7 +128,6 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
         applyUci(c, uciOf(m));
         setFen(c.fen());
         setLastMove({ from: m.from, to: m.to });
-        setWrongInfo({ move: m, fen: before, index: idx });
         setPhase('failed');
         finish({ correct: false, wrongMove: m, wrongFen: before, missedIndex: idx });
       } else {
@@ -179,17 +176,19 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
       arrows.push({ from: e.from, to: e.to, color: 'rgba(37, 99, 235, 0.85)' });
     }
   }
-  if (phase === 'failed' && wrongInfo) {
-    highlights[wrongInfo.move.from] = 'rgba(220, 38, 38, 0.45)';
-    highlights[wrongInfo.move.to] = 'rgba(220, 38, 38, 0.45)';
-  }
-  if (phase === 'solved' && lastMove) {
+  if (mode === 'practice' && phase === 'solved' && lastMove) {
     highlights[lastMove.to] = 'rgba(22, 163, 74, 0.35)';
   }
 
+  const promptKey = mode === 'practice'
+    ? puzzle.promptKey
+    : puzzle.promptKey === 'prompt_forceStalemate' || puzzle.promptKey === 'prompt_saveDraw'
+      ? 'prompt_saveDraw'
+      : undefined;
   const sideToMove = new Chess(fen).turn();
   let status: { text: string; cls: string };
   if (phase === 'setup' || phase === 'opponent') status = { text: t('play_opponentMoving'), cls: 'status-wait' };
+  else if (mode === 'exam' && (phase === 'solved' || phase === 'failed')) status = { text: t('play_answerRecorded'), cls: 'status-info' };
   else if (phase === 'solved') status = { text: mode === 'practice' && (mistakes > 0 || usedHelp) ? t('play_practiceSolvedWithHelp') : t('play_solved'), cls: 'status-good' };
   else if (phase === 'failed') status = { text: t('play_incorrect'), cls: 'status-bad' };
   else if (phase === 'revealed') status = { text: t('play_solutionShown'), cls: 'status-info' };
@@ -198,9 +197,9 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
 
   return (
     <div className="runner" data-puzzle-id={puzzle.id}>
-      {puzzle.promptKey && <div className="puzzle-prompt">{t(puzzle.promptKey as TKey)}</div>}
+      {promptKey && <div className="puzzle-prompt">{t(promptKey as TKey)}</div>}
       <div className={`turn-banner ${status.cls}`} aria-live="polite">
-        {phase === 'solved' && <span className="status-icon status-icon-good" aria-hidden="true">✓</span>}
+        {mode === 'practice' && phase === 'solved' && <span className="status-icon status-icon-good" aria-hidden="true">✓</span>}
         {status.text}
       </div>
       <Board fen={fen} orientation={orientation} interactive={phase === 'player'} lastMove={lastMove}

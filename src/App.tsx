@@ -430,7 +430,7 @@ function Practice({ step, topics, go, onResult }: {
         </div>
         <div className="play-meta">
           <span>{t('play_practiceCount', { n: solved })}</span>
-          <span className="topic-line">{topics.map((tp) => t(topicKey(step, tp))).join(' · ')}</span>
+          <span className="topic-line">{t(topicKey(puzzle.step, puzzle.topic))}</span>
         </div>
       </div>
       <PuzzleRunner key={`${puzzle.id}-${round}`} puzzle={puzzle} mode="practice" onFinished={onFinished} />
