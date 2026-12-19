@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Chess } from 'chess.js';
 import Board from './Board';
 import type { Puzzle } from '../lib/types';
-import { applyUci, moveToSan, playerColor } from '../lib/puzzleEngine';
+import { applyUci, moveToSan } from '../lib/puzzleEngine';
 import { useI18n } from '../i18n/I18nContext';
 
 interface Props {
@@ -13,7 +13,6 @@ interface Props {
 
 export default function ReviewBoard({ puzzle, wrongMove, wrongFen }: Props) {
   const { t } = useI18n();
-  const orientation = playerColor(puzzle);
 
   // positions: 0 = after setup move, k = after k solution plies
   const positions = useMemo(() => {
@@ -52,7 +51,7 @@ export default function ReviewBoard({ puzzle, wrongMove, wrongFen }: Props) {
 
   return (
     <div className="review-board">
-      <Board fen={pos.fen} orientation={orientation} interactive={false} lastMove={pos.last} highlights={mistakeHighlights} />
+      <Board fen={pos.fen} orientation="w" interactive={false} lastMove={pos.last} highlights={mistakeHighlights} />
       <div className="review-controls">
         <button type="button" className="btn btn-secondary" onClick={() => { setShowMistake(false); setPlaying(false); setPly(0); }} disabled={!showMistake && ply === 0}>⏮</button>
         <button type="button" className="btn btn-secondary" onClick={() => { setShowMistake(false); setPlaying(false); setPly((p) => Math.max(0, p - 1)); }} disabled={showMistake ? false : ply === 0}>◀ {t('review_prev')}</button>

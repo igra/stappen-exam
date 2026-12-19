@@ -3,7 +3,7 @@ import { Chess } from 'chess.js';
 import Board from './Board';
 import type { Arrow, BoardMove } from './Board';
 import type { Puzzle } from '../lib/types';
-import { applyUci, judgeMove, parseUci, playerColor, startPosition, uciOf } from '../lib/puzzleEngine';
+import { applyUci, judgeMove, parseUci, startPosition, uciOf } from '../lib/puzzleEngine';
 import { useI18n } from '../i18n/I18nContext';
 import { topicKey } from '../i18n/translations';
 import type { TKey } from '../i18n/translations';
@@ -33,7 +33,6 @@ const REPLY_DELAY = 450;
 export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
   const { t } = useI18n();
   const start = useMemo(() => startPosition(puzzle), [puzzle]);
-  const orientation = useMemo(() => playerColor(puzzle), [puzzle]);
 
   const gameRef = useRef<Chess>(new Chess(puzzle.fen));
   const [fen, setFen] = useState(puzzle.fen);
@@ -208,7 +207,7 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
         {phase === 'solved' && <span className="status-icon status-icon-good" aria-hidden="true">✓</span>}
         {status.text}
       </div>
-      <Board fen={fen} orientation={orientation} interactive={phase === 'player'} lastMove={lastMove}
+      <Board fen={fen} orientation="w" interactive={phase === 'player'} lastMove={lastMove}
         highlights={highlights} arrows={arrows} onMove={onMove} />
       {mode === 'practice' && (
         <div className="practice-tools">
