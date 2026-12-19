@@ -4,6 +4,6 @@ import { defineConfig } from 'vite'
 // base './' => relative asset URLs, so the build works on GitHub Pages
 // (project sub-path), Vercel and Cloudflare Pages without changes.
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react()],
 })
