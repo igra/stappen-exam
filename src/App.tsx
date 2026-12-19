@@ -232,8 +232,6 @@ function Exam({ step, puzzles, timed, go, onDone }: {
           <span className="play-title-text"><span className="mode-tag">{t('play_examMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}</span>
           <button type="button" className="link-btn" onClick={() => go({ name: 'home' })}>{t('play_quitExam')}</button>
         </div>
-        <ConfirmDialog open={quitOpen} danger message={t('play_quitConfirm')} confirmLabel={t('confirm_abort')} cancelLabel={t('confirm_cancel')}
-          onConfirm={() => { setQuitOpen(false); go({ name: 'home' }); }} onCancel={() => setQuitOpen(false)} />
         <div className="play-meta">
           <span>{t('play_puzzleOf', { n: index + 1, total: puzzles.length })}</span>
           {timed && <span className={`timer ${remaining < 60 ? 'timer-low' : ''}`}>⏱ <span className="timer-label">{t('play_timeLeft')}: </span>{fmtTime(remaining)}</span>}
@@ -473,8 +471,6 @@ function History({ progress, go, onClear }: { progress: Progress; go: (v: View) 
           <button type="button" className="btn btn-secondary" onClick={onClear}>{t('history_clear')}</button>
         )}
       </div>
-      <ConfirmDialog open={confirmOpen} danger message={t('history_clearConfirm')} confirmLabel={t('confirm_clear')} cancelLabel={t('confirm_cancel')}
-        onConfirm={() => { setConfirmOpen(false); onClear(); }} onCancel={() => setConfirmOpen(false)} />
     </main>
   );
 }
