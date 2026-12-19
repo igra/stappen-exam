@@ -3289,25 +3289,22 @@
     ]
   },
   {
-    "id": "18YiW",
+    "id": "0fPoy",
     "step": 3,
     "topic": "defenseTactics3",
-    "fen": "r2qk2r/ppp2ppp/3b4/8/3n4/5B2/P1P2PPP/R1BQ1RK1 w kq - 0 12",
+    "fen": "r2k2q1/1ppb2p1/p2p3p/3n2p1/6P1/1PNQ2BP/P6N/5R1K w - - 0 31",
     "moves": [
-      "d1d4",
-      "d6h2",
-      "g1h2",
-      "d8d4",
-      "f1e1",
-      "e8f8"
+      "d3d5",
+      "d7c6",
+      "d5c6",
+      "b7c6"
     ],
-    "rating": 1396,
+    "rating": 1194,
     "themes": [
       "advantage",
-      "defensiveMove",
-      "discoveredAttack",
-      "long",
-      "middlegame"
+      "middlegame",
+      "pin",
+      "short"
     ]
   },
   {
