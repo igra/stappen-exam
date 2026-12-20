@@ -10,7 +10,7 @@ const en = {
   nav_history: 'History',
 
   home_intro: 'Steps 1–5 · 15 puzzles per exam, 80% to pass. Choose a level.',
-  disclaimer_notOfficial: 'Unofficial Steps Method trainer; puzzles are not from KNSB books.',
+  disclaimer_notOfficial: 'Unofficial Steps Method trainer; puzzles are not from the Steps Method books.',
   home_stepTransition: 'Step {from} → Step {to}',
   home_bestScore: 'Best score',
   home_passed: 'Passed',
@@ -187,7 +187,7 @@ const nl: Record<TKey, string> = {
   nav_history: 'Geschiedenis',
 
   home_intro: 'Stap 1 t/m 5 · 15 opgaven per examen, 80% om te slagen. Kies een niveau.',
-  disclaimer_notOfficial: 'Onofficiële Stappenmethode-trainer; opgaven komen niet uit de KNSB-boeken.',
+  disclaimer_notOfficial: 'Onofficiële Stappenmethode-trainer; opgaven komen niet uit de Stappenmethode-boeken.',
   home_stepTransition: 'Stap {from} → Stap {to}',
   home_bestScore: 'Beste score',
   home_passed: 'Geslaagd',
@@ -362,7 +362,7 @@ const ru: Record<TKey, string> = {
   nav_history: 'История',
 
   home_intro: 'Ступени 1–5 · 15 задач на экзамен, проходной балл — 80%. Выберите уровень.',
-  disclaimer_notOfficial: 'Неофициальный тренажёр по программе Steps; задачи не взяты из книг KNSB.',
+  disclaimer_notOfficial: 'Неофициальный тренажёр по программе Steps; задачи не взяты из книг Stappenmethode.',
   home_stepTransition: 'Ступень {from} → Ступень {to}',
   home_bestScore: 'Лучший результат',
   home_passed: 'Сдано',
