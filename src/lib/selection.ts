@@ -41,8 +41,9 @@ export const EXAM_BLUEPRINT: Record<Step, Record<string, number>> = {
     clearance: 2,
     attraction: 2,
     blocking: 1,
-    seventhRankQvsP: 3,
+    seventhRankQvsP: 2,
     defense4: 2,
+    pawnStrategy4: 1,
   },
   5: {
     prepTactics5: 2,

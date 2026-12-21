@@ -137,7 +137,7 @@ const en = {
   topic_1_mateIn1: 'Mate in 1',
   topic_1_backRankMate1: 'Back-rank mate in 1',
   topic_1_winningMaterial1: 'Winning material in 1 move',
-  topic_1_fork1: 'Double attack (1 move)',
+  topic_1_fork1: 'Two attackers, one target (1 move)',
   topic_1_defenseMate1: 'Defending against mate (1 move)',
   topic_1_specialRules: 'Castling, en passant & stalemate',
 
@@ -165,6 +165,7 @@ const en = {
   topic_4_blocking: 'Blocking',
   topic_4_seventhRankQvsP: '7th rank & Queen vs pawn',
   topic_4_defense4: 'Defense & counterplay',
+  topic_4_pawnStrategy4: 'Pawn endgame strategy',
 
   topic_5_prepTactics5: 'Prepared discovered attack & pin',
   topic_5_pawnBreakthrough5: 'Pawn breakthroughs & races',
@@ -341,6 +342,7 @@ const nl: Record<TKey, string> = {
   topic_4_blocking: 'Blokkeren',
   topic_4_seventhRankQvsP: '7e rij & dame tegen pion',
   topic_4_defense4: 'Verdediging & tegenspel',
+  topic_4_pawnStrategy4: 'Strategie in het pionneneindspel',
 
   topic_5_prepTactics5: 'Voorbereide aftrekaanval & penning',
   topic_5_pawnBreakthrough5: 'Piondoorbraak & pionnenrace',
@@ -487,7 +489,7 @@ const ru: Record<TKey, string> = {
   topic_1_mateIn1: 'Мат в 1 ход',
   topic_1_backRankMate1: 'Мат на последней горизонтали (1 ход)',
   topic_1_winningMaterial1: 'Выигрыш материала в 1 ход',
-  topic_1_fork1: 'Двойной удар (1 ход)',
+  topic_1_fork1: 'Две фигуры против одной цели (1 ход)',
   topic_1_defenseMate1: 'Защита от мата (1 ход)',
   topic_1_specialRules: 'Рокировка, взятие на проходе и пат',
 
@@ -515,6 +517,7 @@ const ru: Record<TKey, string> = {
   topic_4_blocking: 'Блокировка',
   topic_4_seventhRankQvsP: '7-я горизонталь и ферзь против пешки',
   topic_4_defense4: 'Защита и контригра',
+  topic_4_pawnStrategy4: 'Стратегия пешечных окончаний',
 
   topic_5_prepTactics5: 'Подготовленный вскрытый удар и связка',
   topic_5_pawnBreakthrough5: 'Пешечные прорывы и гонки пешек',

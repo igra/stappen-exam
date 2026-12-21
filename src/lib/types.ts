@@ -21,6 +21,6 @@ export const TOPICS: Record<Step, string[]> = {
   1: ['mateIn1', 'backRankMate1', 'winningMaterial1', 'fork1', 'defenseMate1', 'specialRules'],
   2: ['fork', 'pin', 'discoveredAttack', 'mateIn2', 'intermezzo', 'eliminatingDefender', 'defenseMate2', 'rookMate'],
   3: ['discoveredAttack', 'mateIn2', 'skewer', 'trappedPiece', 'deflection', 'defenseTactics3', 'pawnEndgame3'],
-  4: ['preparatoryMove', 'interference', 'clearance', 'attraction', 'blocking', 'seventhRankQvsP', 'defense4'],
+  4: ['preparatoryMove', 'interference', 'clearance', 'attraction', 'blocking', 'seventhRankQvsP', 'defense4', 'pawnStrategy4'],
   5: ['prepTactics5', 'pawnBreakthrough5', 'rookEndgame5', 'rookVsPawn5', 'positional5', 'draws5', 'defense5'],
 };
