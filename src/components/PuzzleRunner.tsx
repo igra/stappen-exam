@@ -163,7 +163,7 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
   };
 
   const nextHint = () => {
-    setHint((h) => Math.min(3, h + 1));
+    setHint((h) => Math.min(2, h + 1));
     setUsedHelp(true);
   };
 
@@ -172,8 +172,8 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
   const arrows: Arrow[] = [];
   if (mode === 'practice' && phase === 'player' && expectedMove) {
     const e = parseUci(expectedMove);
-    if (hint >= 2) highlights[e.from] = 'rgba(37, 99, 235, 0.45)';
-    if (hint >= 3) {
+    if (hint >= 1) highlights[e.from] = 'rgba(37, 99, 235, 0.45)';
+    if (hint >= 2) {
       highlights[e.to] = 'rgba(37, 99, 235, 0.35)';
       arrows.push({ from: e.from, to: e.to, color: 'rgba(37, 99, 235, 0.85)' });
     }
@@ -213,8 +213,8 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
         <div className="practice-tools">
           {hint >= 1 && <div className="hint-topic">{t('play_hintTopic', { topic: t(topicKey(puzzle.step, puzzle.topic)) })}</div>}
           <div className="tool-row">
-            <button type="button" className="btn btn-secondary" onClick={nextHint} disabled={phase !== 'player' || hint >= 3}>
-              💡 {t('play_hint')} {hint > 0 ? `(${hint}/3)` : ''}
+            <button type="button" className="btn btn-secondary" onClick={nextHint} disabled={phase !== 'player' || hint >= 2}>
+              💡 {t('play_hint')} {hint > 0 ? `(${hint}/2)` : ''}
             </button>
             <button type="button" className="btn btn-secondary" onClick={showSolution} disabled={phase !== 'player'}>
               {t('play_showSolution')}
