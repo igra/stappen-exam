@@ -370,3 +370,9 @@ h1{font-weight:600;letter-spacing:-.01em}
   .review .board-wrap{max-width:min(100%,max(250px,calc(100dvh - 390px)))!important}
   .review-pager .btn{padding:8px 10px;font-size:.95rem;min-height:40px}
 }
+
+.history-row{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s}
+.history-row:hover{background:color-mix(in srgb,var(--border) 35%,transparent)}
+.history-row:active{background:color-mix(in srgb,var(--border) 60%,transparent)}
+.history-row:focus-visible{outline:2px solid var(--border);outline-offset:-2px}
+.history .chev{width:1em;padding-left:0;padding-right:4px;text-align:right;color:var(--caption);font-size:1.25rem;line-height:1}

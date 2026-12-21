@@ -11,7 +11,7 @@ import { buildExam } from './lib/selection';
 import {
   PASS_RATIO, bestExam, examsForStep, loadProgress, markSeen, recordExam, recordTopicResult, saveProgress, weakTopics,
 } from './lib/storage';
-import type { ExamRecord, Progress } from './lib/storage';
+import type { ExamRecord, MissedDetail, Progress } from './lib/storage';
 
 const PUZZLES = puzzleData as Puzzle[];
 const EXAM_SECONDS = 20 * 60;
@@ -32,10 +32,21 @@ type View =
   | { name: 'history' }
   | { name: 'examSetup'; step: Step }
   | { name: 'exam'; step: Step; puzzles: Puzzle[]; timed: boolean }
-  | { name: 'result'; result: ExamResult }
-  | { name: 'review'; result: ExamResult }
+  | { name: 'result'; result: ExamResult; fromHistory?: boolean }
+  | { name: 'review'; result: ExamResult; fromHistory?: boolean }
   | { name: 'practiceSetup'; step: Step; topics?: string[]; weak?: boolean }
   | { name: 'practice'; step: Step; topics: string[] };
+
+function resultFromRecord(record: ExamRecord): ExamResult {
+  const byId = new Map(PUZZLES.map((p) => [p.id, p]));
+  const details: MissedDetail[] = record.missedDetails ?? (record.missed ?? []).map((puzzleId) => ({ puzzleId }));
+  const missed: MissedInfo[] = [];
+  for (const d of details) {
+    const puzzle = byId.get(d.puzzleId);
+    if (puzzle) missed.push({ puzzle, wrongMove: d.wrongMove, wrongFen: d.wrongFen });
+  }
+  return { record, missed };
+}
 
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
@@ -183,6 +194,7 @@ function Exam({ step, puzzles, timed, go, onDone }: {
       durationSec: up ? EXAM_SECONDS : Math.round((Date.now() - startedAt.current) / 1000),
       byTopic,
       missed: missed.map((m) => m.puzzle.id),
+      missedDetails: missed.map((m) => ({ puzzleId: m.puzzle.id, wrongMove: m.wrongMove, wrongFen: m.wrongFen })),
     };
     onDone({ record, missed });
   };
@@ -250,7 +262,7 @@ function Exam({ step, puzzles, timed, go, onDone }: {
   );
 }
 
-function Result({ result, go }: { result: ExamResult; go: (v: View) => void }) {
+function Result({ result, go, fromHistory }: { result: ExamResult; go: (v: View) => void; fromHistory?: boolean }) {
   const { t } = useI18n();
   const { record, missed } = result;
   const step = record.step;
@@ -293,27 +305,29 @@ function Result({ result, go }: { result: ExamResult; go: (v: View) => void }) {
           <button type="button" className="btn btn-secondary btn-lg" onClick={() => go({ name: 'practice', step, topics: TOPICS[step] })}>{t('result_practiceAll')}</button>
         )}
         {missed.length > 0 ? (
-          <button type="button" className="btn btn-secondary btn-lg" onClick={() => go({ name: 'review', result })}>{t('result_review')} ({missed.length})</button>
+          <button type="button" className="btn btn-secondary btn-lg" onClick={() => go({ name: 'review', result, fromHistory })}>{t('result_review')} ({missed.length})</button>
         ) : (
           <div className="muted">{t('result_noMissed')}</div>
         )}
       </div>
       <div className="row">
-        <button type="button" className="btn btn-ghost" onClick={() => go({ name: 'home' })}>{t('result_home')}</button>
+        {fromHistory
+          ? <button type="button" className="btn btn-ghost" onClick={() => go({ name: 'history' })}>← {t('nav_history')}</button>
+          : <button type="button" className="btn btn-ghost" onClick={() => go({ name: 'home' })}>{t('result_home')}</button>}
         <button type="button" className="btn btn-secondary" onClick={() => go({ name: 'examSetup', step })}>{t('result_retake')}</button>
       </div>
     </main>
   );
 }
 
-function Review({ result, go }: { result: ExamResult; go: (v: View) => void }) {
+function Review({ result, go, fromHistory }: { result: ExamResult; go: (v: View) => void; fromHistory?: boolean }) {
   const { t } = useI18n();
   const [sel, setSel] = useState(0);
   const missed = result.missed;
   const total = missed.length;
   const m = missed[sel];
   const isLast = sel >= total - 1;
-  const toResults = () => go({ name: 'result', result });
+  const toResults = () => go({ name: 'result', result, fromHistory });
   useEffect(() => {
     document.querySelector('.review-pills .active')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   }, [sel]);
@@ -471,14 +485,17 @@ function History({ progress, go, onClear }: { progress: Progress; go: (v: View) 
       {progress.exams.length === 0 ? <p className="muted">{t('history_empty')}</p> : (
         <div className="panel table-wrap">
           <table className="history">
-            <thead><tr><th>{t('history_date')}</th><th>{t('history_step')}</th><th>{t('history_score')}</th><th>{t('history_result')}</th></tr></thead>
+            <thead><tr><th>{t('history_date')}</th><th>{t('history_step')}</th><th>{t('history_score')}</th><th>{t('history_result')}</th><th aria-hidden="true" className="chev"></th></tr></thead>
             <tbody>
               {progress.exams.map((e) => (
-                <tr key={e.id}>
+                <tr key={e.id} className="history-row" role="button" tabIndex={0}
+                  onClick={() => go({ name: 'result', result: resultFromRecord(e), fromHistory: true })}
+                  onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go({ name: 'result', result: resultFromRecord(e), fromHistory: true }); } }}>
                   <td>{new Date(e.date).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' })}</td>
                   <td>{t('home_stepTransition', { from: e.step, to: e.step + 1 })}</td>
                   <td>{e.correct}/{e.total} — {Math.round((100 * e.correct) / e.total)}%</td>
                   <td>{e.passed ? <span className="badge badge-pass">✓ {t('home_passed')}</span> : <span className="badge badge-fail">{t('home_notPassed')}</span>}</td>
+                  <td className="chev" aria-hidden="true">›</td>
                 </tr>
               ))}
             </tbody>
@@ -525,8 +542,8 @@ function Shell() {
       update((p) => markSeen(recordExam(p, r.record), r.record.step, view.puzzles.map((x) => x.id)));
       go({ name: 'result', result: r });
     }} />; break;
-    case 'result': content = <Result result={view.result} go={go} />; break;
-    case 'review': content = <Review result={view.result} go={go} />; break;
+    case 'result': content = <Result result={view.result} go={go} fromHistory={view.fromHistory} />; break;
+    case 'review': content = <Review result={view.result} go={go} fromHistory={view.fromHistory} />; break;
     case 'practiceSetup': content = <PracticeSetup step={view.step} topics={view.topics} weak={view.weak} progress={progress} go={go} />; break;
     case 'practice': content = <Practice step={view.step} topics={view.topics} go={go} onResult={(topic, correct) => update((p) => recordTopicResult(p, view.step, topic, correct))} />; break;
   }
