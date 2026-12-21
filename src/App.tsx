@@ -328,30 +328,10 @@ function Review({ result, go, fromHistory }: { result: ExamResult; go: (v: View)
   const m = missed[sel];
   const isLast = sel >= total - 1;
   const toResults = () => go({ name: 'result', result, fromHistory });
-  useEffect(() => {
-    document.querySelector('.review-pills .active')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-  }, [sel]);
   return (
     <main className="container play review">
-      <div className="play-top">
-        <h1 className="h-inline review-h">{t('review_title')}</h1>
-        <button type="button" className="link-btn" onClick={toResults}>← {t('review_back')}</button>
-      </div>
-      {m && (
-        <p className="review-meta">
-          <strong>{t('review_mistakeOf', { n: sel + 1, total })}</strong> · {t(topicKey(m.puzzle.step, m.puzzle.topic))}
-        </p>
-      )}
-      {total > 1 && (
-        <div className="review-pills" role="tablist" aria-label={t('review_mistakes')}>
-          {missed.map((mi, i) => (
-            <button key={mi.puzzle.id} type="button" role="tab" aria-selected={i === sel}
-              className={`review-pill ${i === sel ? 'active' : ''}`} onClick={() => setSel(i)}
-              title={t(topicKey(mi.puzzle.step, mi.puzzle.topic))}>{i + 1}</button>
-          ))}
-        </div>
-      )}
-      {m && <ReviewBoard key={m.puzzle.id} puzzle={m.puzzle} wrongMove={m.wrongMove} wrongFen={m.wrongFen} />}
+      {m && <ReviewBoard key={m.puzzle.id} puzzle={m.puzzle} wrongMove={m.wrongMove} wrongFen={m.wrongFen}
+        heading={t('review_mistakeOf', { n: sel + 1, total })} topic={t(topicKey(m.puzzle.step, m.puzzle.topic))} onBack={toResults} />}
       <div className="review-pager">
         {total > 1 && (
           <button type="button" className="btn btn-secondary" disabled={sel === 0} onClick={() => setSel((s) => Math.max(0, s - 1))}>{t('review_prevMistake')}</button>
