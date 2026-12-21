@@ -309,22 +309,43 @@ function Result({ result, go }: { result: ExamResult; go: (v: View) => void }) {
 function Review({ result, go }: { result: ExamResult; go: (v: View) => void }) {
   const { t } = useI18n();
   const [sel, setSel] = useState(0);
-  const m = result.missed[sel];
+  const missed = result.missed;
+  const total = missed.length;
+  const m = missed[sel];
+  const isLast = sel >= total - 1;
+  const toResults = () => go({ name: 'result', result });
+  useEffect(() => {
+    document.querySelector('.review-pills .active')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }, [sel]);
   return (
-    <main className="container play">
+    <main className="container play review">
       <div className="play-top">
         <h1 className="h-inline">{t('review_title')}</h1>
-        <button type="button" className="btn btn-ghost" onClick={() => go({ name: 'result', result })}>← {t('review_back')}</button>
+        <button type="button" className="link-btn" onClick={toResults}>← {t('review_back')}</button>
       </div>
-      <p className="muted">{t('review_pick')}</p>
-      <div className="review-list">
-        {result.missed.map((mi, i) => (
-          <button key={mi.puzzle.id} type="button" className={`review-item ${i === sel ? 'active' : ''}`} onClick={() => setSel(i)}>
-            {t('review_puzzle', { n: i + 1 })} · {t(topicKey(mi.puzzle.step, mi.puzzle.topic))}
-          </button>
-        ))}
-      </div>
+      {m && (
+        <p className="review-meta">
+          <strong>{t('review_mistakeOf', { n: sel + 1, total })}</strong> · {t(topicKey(m.puzzle.step, m.puzzle.topic))}
+        </p>
+      )}
+      {total > 1 && (
+        <div className="review-pills" role="tablist" aria-label={t('review_mistakes')}>
+          {missed.map((mi, i) => (
+            <button key={mi.puzzle.id} type="button" role="tab" aria-selected={i === sel}
+              className={`review-pill ${i === sel ? 'active' : ''}`} onClick={() => setSel(i)}
+              title={t(topicKey(mi.puzzle.step, mi.puzzle.topic))}>{i + 1}</button>
+          ))}
+        </div>
+      )}
       {m && <ReviewBoard key={m.puzzle.id} puzzle={m.puzzle} wrongMove={m.wrongMove} wrongFen={m.wrongFen} />}
+      <div className="review-pager">
+        {total > 1 && (
+          <button type="button" className="btn btn-secondary" disabled={sel === 0} onClick={() => setSel((s) => Math.max(0, s - 1))}>← {t('review_prevMistake')}</button>
+        )}
+        {isLast
+          ? <button type="button" className="btn btn-primary" onClick={toResults}>{t('review_back')}</button>
+          : <button type="button" className="btn btn-primary" onClick={() => setSel((s) => s + 1)}>{t('review_nextMistake')} →</button>}
+      </div>
     </main>
   );
 }

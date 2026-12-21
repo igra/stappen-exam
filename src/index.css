@@ -154,11 +154,8 @@ h3 { margin: 0 0 0.6rem; }
 .result-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 16px 0; }
 
 .h-inline { margin: 0; font-size: 1.3rem; }
-.review-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.review-item { border: 1px solid #b7c9bf; background: #fff; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 0.9rem; }
-.review-item.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 .review-board { display: flex; flex-direction: column; gap: 10px; }
-.review-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.review-controls { display: flex; gap: 6px; justify-content: center; }
 .review-status { text-align: center; font-weight: 600; }
 .line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
 .line-label { font-weight: 600; }
@@ -232,7 +229,7 @@ h1{font-weight:600;letter-spacing:-.01em}
 .lang-sep{display:none}
 .lang-btn{color:var(--muted);border-radius:999px;padding:4px 10px}
 .lang-btn.active{background:#fffcf6;color:var(--text);box-shadow:0 1px 3px rgba(62,42,22,.15)}
-.step-card,.panel,.turn-banner,.puzzle-prompt,.review-item,.line-move,.segmented,.segmented button,.chip{background:var(--panel);border-color:var(--border)}
+.step-card,.panel,.turn-banner,.puzzle-prompt,.review-pill,.line-move,.segmented,.segmented button,.chip{background:var(--panel);border-color:var(--border)}
 .step-card{border:1px solid var(--border);border-top:3px solid var(--step-accent);box-shadow:var(--shadow);border-radius:var(--radius);padding:20px;transition:transform .15s,box-shadow .15s}
 .step-card:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(62,42,22,.08),0 16px 34px -10px rgba(62,42,22,.16)}
 .step-card.is-passed{border-color:var(--border);border-top-color:var(--step-accent)}
@@ -274,7 +271,7 @@ h1{font-weight:600;letter-spacing:-.01em}
 .result-msg{color:var(--muted)}
 .bar{height:8px;background:#ede3d3}.bar-ok{background:#2d6a4f}.bar-weak{background:#b45309}
 .breakdown li.weak .bd-name{color:#b45309}
-.review-item.active{background:#3a291c;border-color:#3a291c;color:#fdf8f0}
+.review-pill.active{background:#3a291c;border-color:#3a291c;color:#fdf8f0}
 .line-move.current{outline-color:#b8862b}.line-move.wrong{color:#b5382a;border-color:#e0938a}
 .history th{font-size:.75rem;color:var(--caption);text-transform:uppercase;letter-spacing:.05em}
 .history th,.history td{border-color:var(--border)}
@@ -349,3 +346,19 @@ h1{font-weight:600;letter-spacing:-.01em}
 .play-top{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
 @media (max-width:640px){.play-bottom{min-height:44px}}
 .btn-danger{background:#c0392b;color:#fff;border-color:#c0392b}
+
+/* Review: mistake navigation + playback */
+.review .play-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.review-meta{margin:2px 0 10px;font-size:.92rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.review-meta strong{color:var(--text);font-weight:600}
+.review-pills{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.review-pill{flex:0 0 auto;min-width:36px;height:32px;padding:0 8px;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:.9rem;font-weight:600;color:var(--text);cursor:pointer;font-variant-numeric:tabular-nums}
+.review-pill:hover{border-color:var(--muted)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:38px;padding:0;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);cursor:pointer;transition:background .15s,border-color .15s}
+.icon-btn:hover:not(:disabled){border-color:var(--muted)}
+.icon-btn:disabled{opacity:.35;cursor:default}
+.icon-btn-primary{background:var(--text);border-color:var(--text);color:var(--panel)}
+.icon-btn-primary:hover:not(:disabled){opacity:.88}
+.review-pager{display:flex;gap:10px;margin-top:16px}
+.review-pager .btn{flex:1 1 0;min-width:0;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.review-pager .btn{padding-left:10px;padding-right:10px;font-size:.92rem}.review .h-inline{font-size:1.25rem}}
