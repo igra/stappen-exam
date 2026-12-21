@@ -320,7 +320,7 @@ function Review({ result, go }: { result: ExamResult; go: (v: View) => void }) {
   return (
     <main className="container play review">
       <div className="play-top">
-        <h1 className="h-inline">{t('review_title')}</h1>
+        <h1 className="h-inline review-h">{t('review_title')}</h1>
         <button type="button" className="link-btn" onClick={toResults}>← {t('review_back')}</button>
       </div>
       {m && (
@@ -340,11 +340,11 @@ function Review({ result, go }: { result: ExamResult; go: (v: View) => void }) {
       {m && <ReviewBoard key={m.puzzle.id} puzzle={m.puzzle} wrongMove={m.wrongMove} wrongFen={m.wrongFen} />}
       <div className="review-pager">
         {total > 1 && (
-          <button type="button" className="btn btn-secondary" disabled={sel === 0} onClick={() => setSel((s) => Math.max(0, s - 1))}>← {t('review_prevMistake')}</button>
+          <button type="button" className="btn btn-secondary" disabled={sel === 0} onClick={() => setSel((s) => Math.max(0, s - 1))}>{t('review_prevMistake')}</button>
         )}
         {isLast
-          ? <button type="button" className="btn btn-primary" onClick={toResults}>{t('review_back')}</button>
-          : <button type="button" className="btn btn-primary" onClick={() => setSel((s) => s + 1)}>{t('review_nextMistake')} →</button>}
+          ? <button type="button" className="btn btn-primary" onClick={toResults}>{t('review_toResults')}</button>
+          : <button type="button" className="btn btn-primary" onClick={() => setSel((s) => s + 1)}>{t('review_nextMistake')}</button>}
       </div>
     </main>
   );
