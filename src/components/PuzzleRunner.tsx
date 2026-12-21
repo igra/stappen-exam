@@ -25,12 +25,15 @@ interface Props {
   puzzle: Puzzle;
   mode: 'exam' | 'practice';
   onFinished: (o: PuzzleOutcome) => void;
+  /** practice: go to next puzzle (rendered in the same row as the tools) */
+  onNext?: () => void;
+  nextLabel?: string;
 }
 
 const SETUP_DELAY = 350;
 const REPLY_DELAY = 450;
 
-export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
+export default function PuzzleRunner({ puzzle, mode, onFinished, onNext, nextLabel }: Props) {
   const { t } = useI18n();
   const start = useMemo(() => startPosition(puzzle), [puzzle]);
 
@@ -44,7 +47,7 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
   const [mistakes, setMistakes] = useState(0);
   const [usedHelp, setUsedHelp] = useState(false);
   const [wrongInfo, setWrongInfo] = useState<{ move: BoardMove; fen: string; index: number } | null>(null);
-  const [revealPly, setRevealPly] = useState(0); // for solution walkthrough
+  const [, setRevealPly] = useState(0); // for solution walkthrough
   const timers = useRef<number[]>([]);
   const finishedRef = useRef(false);
 
@@ -209,23 +212,29 @@ export default function PuzzleRunner({ puzzle, mode, onFinished }: Props) {
       </div>
       <Board fen={fen} orientation="w" interactive={phase === 'player'} lastMove={lastMove}
         highlights={highlights} arrows={arrows} onMove={onMove} />
-      {mode === 'practice' && (
+      {mode === 'practice' && (phase === 'solved' || phase === 'revealed' ? (
         <div className="practice-tools">
-          {hint >= 1 && <div className="hint-topic">{t('play_hintTopic', { topic: t(topicKey(puzzle.step, puzzle.topic)) })}</div>}
-          <div className="tool-row">
+          <div className="practice-done-row">
+            {(phase === 'revealed' || mistakes > 0 || usedHelp) && (
+              <button type="button" className="btn btn-secondary" onClick={reset}>{t('play_retry')}</button>
+            )}
+            {onNext && <button type="button" className="btn btn-primary" onClick={onNext}>{nextLabel} →</button>}
+          </div>
+        </div>
+      ) : (
+        <div className="practice-tools">
+          {hint >= 1 && phase === 'player' && <div className="hint-topic">{t('play_hintTopic', { topic: t(topicKey(puzzle.step, puzzle.topic)) })}</div>}
+          <div className="tool-row practice-solve-row">
             <button type="button" className="btn btn-secondary" onClick={nextHint} disabled={phase !== 'player' || hint >= 2}>
-              💡 {t('play_hint')} {hint > 0 ? `(${hint}/2)` : ''}
+              💡 {t('play_hint')}{hint > 0 ? ` (${hint}/2)` : ''}
             </button>
             <button type="button" className="btn btn-secondary" onClick={showSolution} disabled={phase !== 'player'}>
               {t('play_showSolution')}
             </button>
-            {(mistakes > 0 || phase === 'revealed') && (
-              <button type="button" className="btn btn-ghost" onClick={reset}>{t('play_retry')}</button>
-            )}
+            {onNext && <button type="button" className="btn btn-ghost btn-skip" onClick={onNext} title={nextLabel} aria-label={nextLabel}>→</button>}
           </div>
-          {revealPly > 0 && phase === 'revealed' && null}
         </div>
-      )}
+      ))}
     </div>
   );
 }

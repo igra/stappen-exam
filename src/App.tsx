@@ -409,7 +409,7 @@ function Practice({ step, topics, go, onResult }: {
     return a;
   }, [step, topics]);
   const [index, setIndex] = useState(0);
-  const [outcome, setOutcome] = useState<PuzzleOutcome | null>(null);
+  const [, setOutcome] = useState<PuzzleOutcome | null>(null);
   const [solved, setSolved] = useState(0);
   const [round, setRound] = useState(0);
   const recorded = useRef(false);
@@ -448,10 +448,8 @@ function Practice({ step, topics, go, onResult }: {
           <span className="topic-line">{t(topicKey(puzzle.step, puzzle.topic))}</span>
         </div>
       </div>
-      <PuzzleRunner key={`${puzzle.id}-${round}`} puzzle={puzzle} mode="practice" onFinished={onFinished} />
-      <div className="play-bottom">
-        <button type="button" className={`btn ${outcome ? 'btn-primary' : 'btn-secondary'} btn-lg`} onClick={next}>{t('play_skip')} →</button>
-      </div>
+      <PuzzleRunner key={`${puzzle.id}-${round}`} puzzle={puzzle} mode="practice" onFinished={onFinished}
+        onNext={next} nextLabel={t('play_skip')} />
     </main>
   );
 }
