@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Chess } from 'chess.js';
-import Board from './Board';
+import Board, { type Arrow } from './Board';
 import type { Puzzle } from '../lib/types';
-import { applyUci, moveToSan } from '../lib/puzzleEngine';
+import { applyUci, moveToSan, parseUci } from '../lib/puzzleEngine';
 import { useI18n } from '../i18n/I18nContext';
 
 interface Props {
@@ -26,10 +26,25 @@ export default function ReviewBoard({ puzzle, wrongMove, wrongFen }: Props) {
     return list;
   }, [puzzle]);
 
-  const [ply, setPly] = useState(0);
+  const missedPly = useMemo(() => {
+    if (!wrongFen) return 0;
+    const key = (f: string) => f.split(' ').slice(0, 4).join(' ');
+    const k = positions.findIndex((p) => key(p.fen) === key(wrongFen));
+    return k >= 0 && k < positions.length - 1 ? k : 0;
+  }, [positions, wrongFen]);
+
+  const [ply, setPly] = useState(missedPly);
   const [showMistake, setShowMistake] = useState(false);
 
-  useEffect(() => { setPly(0); setShowMistake(false); }, [puzzle]);
+  useEffect(() => { setPly(missedPly); setShowMistake(false); }, [puzzle, missedPly]);
+
+  const compare = !showMistake && ply === missedPly;
+  const arrows: Arrow[] = [];
+  if (compare) {
+    if (wrongMove) arrows.push({ from: wrongMove.from, to: wrongMove.to, color: 'rgba(220, 38, 38, 0.85)' });
+    const exp = puzzle.moves[missedPly + 1];
+    if (exp) { const m = parseUci(exp); arrows.push({ from: m.from, to: m.to, color: 'rgba(22, 163, 74, 0.85)' }); }
+  }
 
   const playerTurn = useMemo(() => new Chess(positions[0].fen).turn(), [positions]);
 
@@ -49,20 +64,20 @@ export default function ReviewBoard({ puzzle, wrongMove, wrongFen }: Props) {
         <span className={`turn-dot ${playerTurn === 'w' ? 'white' : 'black'}`} aria-hidden="true" />
         {t('review_viewOnly')} · {playerTurn === 'w' ? t('review_whiteToMove') : t('review_blackToMove')}
       </div>
-      <Board fen={pos.fen} orientation="w" interactive={false} lastMove={pos.last} highlights={mistakeHighlights} />
+      <Board fen={pos.fen} orientation="w" interactive={false} lastMove={pos.last} highlights={mistakeHighlights} arrows={arrows} />
       <div className="review-bar">
         {wrongMove && (
           <button type="button" className={`line-move wrong ${showMistake ? 'current' : ''}`}
-            onClick={() => { setPly(0); setShowMistake((v) => !v); }}>
-            {t('review_yourMistake')}: {wrongSan}
+            onClick={() => { setPly(missedPly); setShowMistake((v) => !v); }}>
+            <span className="legend-dot red" aria-hidden="true" />{t('review_yourMistake')}: {wrongSan}
           </button>
         )}
-        <span className="line-label">{t('review_solutionMove')}:</span>
+        <span className="line-label"><span className="legend-dot green" aria-hidden="true" />{t('review_solutionMove')}:</span>
         {positions.slice(1).map((p, i) => {
-          const active = !showMistake && ply === i + 1;
+          const active = !showMistake && ply === i + 1 && ply !== missedPly;
           return (
             <button key={i} type="button" className={`line-move ${(i + 1) % 2 === 1 ? 'player-move' : 'opp-move'} ${active ? 'current' : ''}`}
-              onClick={() => { setShowMistake(false); setPly(active ? 0 : i + 1); }}>{p.san}</button>
+              onClick={() => { setShowMistake(false); setPly(active ? missedPly : i + 1); }}>{p.san}</button>
           );
         })}
       </div>
