@@ -26,7 +26,7 @@ const BLUEPRINT = {
   1: { mateIn1: 3, backRankMate1: 2, winningMaterial1: 3, fork1: 2, defenseMate1: 2, specialRules: 3 },
   2: { fork: 2, pin: 2, discoveredAttack: 2, mateIn2: 2, intermezzo: 1, eliminatingDefender: 2, defenseMate2: 2, rookMate: 2 },
   3: { discoveredAttack: 2, mateIn2: 2, skewer: 2, trappedPiece: 2, deflection: 2, defenseTactics3: 2, pawnEndgame3: 3 },
-  4: { preparatoryMove: 3, interference: 2, clearance: 2, attraction: 2, blocking: 1, seventhRankQvsP: 3, defense4: 2 },
+  4: { preparatoryMove: 3, interference: 2, clearance: 2, attraction: 2, blocking: 1, seventhRankQvsP: 2, defense4: 2, pawnStrategy4: 1 },
   5: { prepTactics5: 2, pawnBreakthrough5: 2, rookEndgame5: 3, rookVsPawn5: 2, positional5: 2, draws5: 2, defense5: 2 },
 };
 const SUBS = {
@@ -198,7 +198,7 @@ for (const step of [1, 2, 3, 4, 5]) {
   const inStep = puzzles.filter((p) => p.step === step);
   const parts = TOPICS[step].map((t) => {
     const n = inStep.filter((p) => p.topic === t).length;
-    const min = t === 'pawnStrategy4' ? 3 : 12;
+    const min = t === 'pawnStrategy4' ? 5 : 12;
     if (n < min) fail(`step ${step} topic ${t} has ${n} puzzles (minimum ${min})`);
     return `${t}=${n}`;
   });
@@ -238,7 +238,7 @@ console.log('  subtopics: ' + Object.entries(subCount).map(([k, v]) => `${k}=${v
   console.log(`  Step 1 twofold attack: ${list.length} target/recapture patterns checked`);
 }
 
-// Step 4 pawn strategy is a practice topic with no exam quota.
+// Step 4 pawn strategy consists of pure pawn endings; every exam selects one.
 {
   const list = puzzles.filter((p) => p.step === 4 && p.topic === 'pawnStrategy4');
   for (const p of list) {

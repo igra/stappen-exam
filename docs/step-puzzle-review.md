@@ -12,8 +12,8 @@ This draft proposes 36 new positions: 22 replacements and 14 additions. If merge
 
 ## Scope
 
-- Exam length stays at 15 puzzles. Topic and subtopic quotas, the pass threshold, and move scoring are unchanged.
-- The five Step 4 pawn endgame strategy puzzles are available in practice only.
+- Exam length stays at 15 puzzles. The pass threshold, move scoring, and subtopic guarantees are unchanged.
+- All five Step 4 pawn endgame strategy puzzles are available in practice and eligible for the exam. Each Step 4 exam includes one of them, one queen-versus-pawn puzzle, and one seventh-rank puzzle.
 - The English and Russian labels for Step 1 now clarify the motif: two pieces attack one target. The internal topic key stays the same.
 - The [official Steps Method materials](https://www.stappenmethode.nl/en/material/download) were used to check topic fit. No text or positions from them were copied.
 - Linked positions come from [Lichess CC0](https://database.lichess.org/#puzzles). The two entries marked **original** were composed separately; their difficulty ratings are estimates.
@@ -88,4 +88,3 @@ This draft proposes 36 new positions: 22 replacements and 14 additions. If merge
 | D5gkx | `cur_s5_rvp_king_support` (original) | rookVsPawn5 | 32. Ke4 Kg2 33. Rxf3 | Ke4 supports f3 before the rook captures. Immediate Rxf3+ allows Kxf3 and draws. After Kg2, only Rxf3 wins. |
 | Addition | `cur_s5_rvp_pawn_king_draw` (original) | rookVsPawn5 | 31...Kc2 | Kc2 is the only move that draws: the king supports its passer. Immediate promotion loses to Rxb1 because the king cannot recapture. |
 | Addition | [0Bf2G](https://lichess.org/training/0Bf2G) | pawnBreakthrough5 / pawnRace | 54. c5 a2 55. Kb2 a1=Q+ 56. Kxa1 | White advances its own passer with c5, then gets the king to b2 in time to catch Black's faster a-pawn. |
-

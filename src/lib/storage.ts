@@ -1,5 +1,11 @@
 import type { Step } from './types';
 
+export interface MissedDetail {
+  puzzleId: string;
+  wrongMove?: { from: string; to: string; promotion?: string };
+  wrongFen?: string;
+}
+
 export interface ExamRecord {
   id: string;
   step: Step;
@@ -11,6 +17,7 @@ export interface ExamRecord {
   durationSec: number;
   byTopic: Record<string, { correct: number; total: number }>;
   missed: string[]; // puzzle ids
+  missedDetails?: MissedDetail[];
 }
 
 export interface TopicStat {
