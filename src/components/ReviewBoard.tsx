@@ -27,27 +27,11 @@ export default function ReviewBoard({ puzzle, wrongMove, wrongFen }: Props) {
   }, [puzzle]);
 
   const [ply, setPly] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const [showMistake, setShowMistake] = useState(false);
 
-  useEffect(() => { setPly(0); setPlaying(false); setShowMistake(false); }, [puzzle]);
-
-  useEffect(() => {
-    if (!playing) return;
-    if (ply >= positions.length - 1) { setPlaying(false); return; }
-    const id = window.setTimeout(() => setPly((p) => p + 1), 900);
-    return () => clearTimeout(id);
-  }, [playing, ply, positions.length]);
+  useEffect(() => { setPly(0); setShowMistake(false); }, [puzzle]);
 
   const playerTurn = useMemo(() => new Chess(positions[0].fen).turn(), [positions]);
-  const atStart = !showMistake && ply === 0;
-  const first = () => { setShowMistake(false); setPlaying(false); setPly(0); };
-  const togglePlay = () => {
-    if (playing) { setPlaying(false); return; }
-    setShowMistake(false);
-    setPly(0);
-    setPlaying(true);
-  };
 
   const wrongSan = wrongMove && wrongFen ? moveToSan(wrongFen, wrongMove.from + wrongMove.to + (wrongMove.promotion ?? '')) : '';
 
@@ -67,21 +51,20 @@ export default function ReviewBoard({ puzzle, wrongMove, wrongFen }: Props) {
       </div>
       <Board fen={pos.fen} orientation="w" interactive={false} lastMove={pos.last} highlights={mistakeHighlights} />
       <div className="review-bar">
-        <span className="line-label">{t('review_solutionMove')}:</span>
-        {positions.slice(1).map((p, i) => (
-          <button key={i} type="button" className={`line-move ${(i + 1) % 2 === 1 ? 'player-move' : 'opp-move'} ${!showMistake && ply === i + 1 ? 'current' : ''}`}
-            onClick={() => { setShowMistake(false); setPlaying(false); setPly(i + 1); }}>{p.san}</button>
-        ))}
         {wrongMove && (
           <button type="button" className={`line-move wrong ${showMistake ? 'current' : ''}`}
-            onClick={() => { setPlaying(false); setShowMistake((v) => !v); }}>
+            onClick={() => { setPly(0); setShowMistake((v) => !v); }}>
             {t('review_yourMistake')}: {wrongSan}
           </button>
         )}
-        <span className="review-actions">
-          <button type="button" className="text-btn" onClick={togglePlay}>{playing ? t('review_stop') : t('review_show')}</button>
-          <button type="button" className="text-btn" onClick={first} disabled={atStart && !playing}>{t('review_startBtn')}</button>
-        </span>
+        <span className="line-label">{t('review_solutionMove')}:</span>
+        {positions.slice(1).map((p, i) => {
+          const active = !showMistake && ply === i + 1;
+          return (
+            <button key={i} type="button" className={`line-move ${(i + 1) % 2 === 1 ? 'player-move' : 'opp-move'} ${active ? 'current' : ''}`}
+              onClick={() => { setShowMistake(false); setPly(active ? 0 : i + 1); }}>{p.san}</button>
+          );
+        })}
       </div>
     </div>
   );
