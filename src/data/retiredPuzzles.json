@@ -1,0 +1,116 @@
+[
+  {
+    "id": "cur_s4_qvp1",
+    "step": 4,
+    "topic": "seventhRankQvsP",
+    "fen": "8/7Q/8/3K4/8/4p3/8/3k4 b - - 0 1",
+    "moves": [
+      "e3e2",
+      "h7d3",
+      "d1e1",
+      "d5d4"
+    ],
+    "rating": 1490,
+    "themes": [
+      "endgame",
+      "queenEndgame",
+      "advancedPawn"
+    ],
+    "subtopic": "queenVsPawn"
+  },
+  {
+    "id": "cur_s4_qvp2",
+    "step": 4,
+    "topic": "seventhRankQvsP",
+    "fen": "3K4/8/4P3/8/3k4/8/7q/8 w - - 0 1",
+    "moves": [
+      "e6e7",
+      "h2d6",
+      "d8e8",
+      "d4e5"
+    ],
+    "rating": 1550,
+    "themes": [
+      "endgame",
+      "queenEndgame",
+      "advancedPawn"
+    ],
+    "subtopic": "queenVsPawn"
+  },
+  {
+    "id": "cur_s4_qvp3",
+    "step": 4,
+    "topic": "seventhRankQvsP",
+    "fen": "8/8/8/Q7/8/2K1p3/8/5k2 b - - 0 1",
+    "moves": [
+      "e3e2",
+      "a5f5",
+      "f1e1",
+      "f5f4"
+    ],
+    "rating": 1570,
+    "themes": [
+      "endgame",
+      "queenEndgame",
+      "advancedPawn"
+    ],
+    "subtopic": "queenVsPawn"
+  },
+  {
+    "id": "cur_s4_qvp4",
+    "step": 4,
+    "topic": "seventhRankQvsP",
+    "fen": "8/8/8/7Q/8/2p1K3/8/1k6 b - - 0 1",
+    "moves": [
+      "c3c2",
+      "h5b5",
+      "b1a2",
+      "e3d2"
+    ],
+    "rating": 1610,
+    "themes": [
+      "endgame",
+      "queenEndgame",
+      "advancedPawn"
+    ],
+    "subtopic": "queenVsPawn"
+  },
+  {
+    "id": "cur_s4_qvp5",
+    "step": 4,
+    "topic": "seventhRankQvsP",
+    "fen": "1K6/8/2P1k3/8/7q/8/8/8 w - - 0 1",
+    "moves": [
+      "c6c7",
+      "h4b4",
+      "b8a7",
+      "e6d7"
+    ],
+    "rating": 1610,
+    "themes": [
+      "endgame",
+      "queenEndgame",
+      "advancedPawn"
+    ],
+    "subtopic": "queenVsPawn"
+  },
+  {
+    "id": "cur_s4_qvp6",
+    "step": 4,
+    "topic": "seventhRankQvsP",
+    "fen": "8/8/8/8/4K3/2p5/7Q/3k4 b - - 0 1",
+    "moves": [
+      "c3c2",
+      "e4d3",
+      "c2c1n",
+      "d3e3"
+    ],
+    "rating": 1580,
+    "themes": [
+      "endgame",
+      "queenEndgame",
+      "advancedPawn"
+    ],
+    "subtopic": "queenVsPawn"
+  }
+]

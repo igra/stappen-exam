@@ -6712,23 +6712,23 @@
     "subtopic": "seventhRank"
   },
   {
-    "id": "cur_s4_qvp1",
+    "id": "cur_s4_qvp7",
     "step": 4,
     "topic": "seventhRankQvsP",
-    "fen": "8/7Q/8/3K4/8/4p3/8/3k4 b - - 0 1",
+    "fen": "8/8/8/8/3K4/4Q3/5p2/6k1 w - - 0 1",
     "moves": [
-      "e3e2",
-      "h7d3",
-      "d1e1",
-      "d5d4"
+      "e3g3",
+      "g1h1"
     ],
-    "rating": 1490,
+    "rating": 1520,
     "themes": [
       "endgame",
       "queenEndgame",
-      "advancedPawn"
+      "advancedPawn",
+      "stalemate"
     ],
-    "subtopic": "queenVsPawn"
+    "subtopic": "queenVsPawn",
+    "promptKey": "prompt_saveDraw"
   },
   {
     "id": "02n4I",
@@ -6753,23 +6753,23 @@
     "subtopic": "seventhRank"
   },
   {
-    "id": "cur_s4_qvp2",
+    "id": "cur_s4_qvp8",
     "step": 4,
     "topic": "seventhRankQvsP",
-    "fen": "3K4/8/4P3/8/3k4/8/7q/8 w - - 0 1",
+    "fen": "1K6/P7/3q4/8/8/5k2/8/8 b - - 0 1",
     "moves": [
-      "e6e7",
-      "h2d6",
-      "d8e8",
-      "d4e5"
+      "d6b6",
+      "b8a8"
     ],
-    "rating": 1550,
+    "rating": 1540,
     "themes": [
       "endgame",
       "queenEndgame",
-      "advancedPawn"
+      "advancedPawn",
+      "stalemate"
     ],
-    "subtopic": "queenVsPawn"
+    "subtopic": "queenVsPawn",
+    "promptKey": "prompt_saveDraw"
   },
   {
     "id": "052aq",
@@ -6793,74 +6793,66 @@
     "subtopic": "seventhRank"
   },
   {
-    "id": "cur_s4_qvp3",
+    "id": "cur_s4_qvp9",
     "step": 4,
     "topic": "seventhRankQvsP",
-    "fen": "8/8/8/Q7/8/2K1p3/8/5k2 b - - 0 1",
+    "fen": "1K6/P2q4/2k5/8/8/8/8/8 w - - 0 1",
     "moves": [
-      "e3e2",
-      "a5f5",
-      "f1e1",
-      "f5f4"
-    ],
-    "rating": 1570,
-    "themes": [
-      "endgame",
-      "queenEndgame",
-      "advancedPawn"
-    ],
-    "subtopic": "queenVsPawn"
-  },
-  {
-    "id": "cur_s4_qvp4",
-    "step": 4,
-    "topic": "seventhRankQvsP",
-    "fen": "8/8/8/7Q/8/2p1K3/8/1k6 b - - 0 1",
-    "moves": [
-      "c3c2",
-      "h5b5",
-      "b1a2",
-      "e3d2"
-    ],
-    "rating": 1610,
-    "themes": [
-      "endgame",
-      "queenEndgame",
-      "advancedPawn"
-    ],
-    "subtopic": "queenVsPawn"
-  },
-  {
-    "id": "cur_s4_qvp5",
-    "step": 4,
-    "topic": "seventhRankQvsP",
-    "fen": "1K6/8/2P1k3/8/7q/8/8/8 w - - 0 1",
-    "moves": [
-      "c6c7",
-      "h4b4",
-      "b8a7",
-      "e6d7"
-    ],
-    "rating": 1610,
-    "themes": [
-      "endgame",
-      "queenEndgame",
-      "advancedPawn"
-    ],
-    "subtopic": "queenVsPawn"
-  },
-  {
-    "id": "cur_s4_qvp6",
-    "step": 4,
-    "topic": "seventhRankQvsP",
-    "fen": "8/8/8/8/4K3/2p5/7Q/3k4 b - - 0 1",
-    "moves": [
-      "c3c2",
-      "e4d3",
-      "c2c1n",
-      "d3e3"
+      "a7a8q",
+      "c6b6"
     ],
     "rating": 1580,
+    "themes": [
+      "endgame",
+      "queenEndgame",
+      "advancedPawn"
+    ],
+    "subtopic": "queenVsPawn"
+  },
+  {
+    "id": "cur_s4_qvp10",
+    "step": 4,
+    "topic": "seventhRankQvsP",
+    "fen": "8/8/8/2Q5/5K2/8/2p5/1k6 b - - 0 1",
+    "moves": [
+      "b1a1",
+      "f4e3"
+    ],
+    "rating": 1620,
+    "themes": [
+      "endgame",
+      "queenEndgame",
+      "advancedPawn"
+    ],
+    "subtopic": "queenVsPawn"
+  },
+  {
+    "id": "cur_s4_qvp11",
+    "step": 4,
+    "topic": "seventhRankQvsP",
+    "fen": "8/8/8/8/8/2p1K3/5Q2/1k6 b - - 0 1",
+    "moves": [
+      "c3c2",
+      "f2f5"
+    ],
+    "rating": 1610,
+    "themes": [
+      "endgame",
+      "queenEndgame",
+      "advancedPawn"
+    ],
+    "subtopic": "queenVsPawn"
+  },
+  {
+    "id": "cur_s4_qvp12",
+    "step": 4,
+    "topic": "seventhRankQvsP",
+    "fen": "6K1/2q5/3k1P2/8/8/8/8/8 w - - 0 1",
+    "moves": [
+      "f6f7",
+      "c7c4"
+    ],
+    "rating": 1640,
     "themes": [
       "endgame",
       "queenEndgame",
@@ -7088,7 +7080,7 @@
       "long",
       "pawnEndgame"
     ],
-    "subtopic": "zugzwang"
+    "subtopic": "activateKing"
   },
   {
     "id": "DnKz0",
@@ -7108,27 +7100,25 @@
       "pawnEndgame",
       "short"
     ],
-    "subtopic": "candidateFirst"
+    "subtopic": "protectedPasser"
   },
   {
-    "id": "e7G64",
+    "id": "m3tpI",
     "step": 4,
     "topic": "pawnStrategy4",
-    "fen": "8/8/6p1/p7/P4k1P/1P2p3/2P3K1/8 w - - 2 44",
+    "fen": "8/8/6p1/4K2p/5P1P/6k1/8/8 w - - 2 51",
     "moves": [
-      "c2c3",
-      "f4e4",
-      "g2f1",
-      "e4d3",
-      "f1e1",
-      "d3c3"
+      "e5e4",
+      "g3h4",
+      "e4f3",
+      "h4h3"
     ],
-    "rating": 1700,
+    "rating": 1697,
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "pawnEndgame"
+      "pawnEndgame",
+      "short"
     ],
     "subtopic": "protectedPasser"
   },
