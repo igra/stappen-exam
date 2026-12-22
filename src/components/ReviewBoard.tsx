@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Chess } from 'chess.js';
 import Board from './Board';
 import type { Puzzle } from '../lib/types';
-import { applyUci } from '../lib/puzzleEngine';
+import { computeReviewTabs } from '../lib/historyLookup';
 import { useI18n } from '../i18n/I18nContext';
 
 interface Props {
@@ -19,26 +19,9 @@ type Tab = 'position' | 'mistake' | 'solution';
 export default function ReviewBoard({ puzzle, wrongMove, wrongFen, heading, topic, onBack }: Props) {
   const { t } = useI18n();
 
-  // positions: 0 = after setup move, k = after k solution plies
-  const positions = useMemo(() => {
-    const c = new Chess(puzzle.fen);
-    const setup = applyUci(c, puzzle.moves[0]);
-    const list = [{ fen: c.fen(), last: { from: setup.from, to: setup.to } }];
-    for (let i = 1; i < puzzle.moves.length; i++) {
-      const m = applyUci(c, puzzle.moves[i]);
-      list.push({ fen: c.fen(), last: { from: m.from, to: m.to } });
-    }
-    return list;
-  }, [puzzle]);
-
-  const missedPly = useMemo(() => {
-    if (!wrongFen) return 0;
-    const key = (f: string) => f.split(' ').slice(0, 4).join(' ');
-    const k = positions.findIndex((p) => key(p.fen) === key(wrongFen));
-    return k >= 0 && k < positions.length - 1 ? k : 0;
-  }, [positions, wrongFen]);
-
-  const hasMistake = !!(wrongMove && wrongFen);
+  const review = useMemo(() => computeReviewTabs(puzzle, wrongMove, wrongFen), [puzzle, wrongMove, wrongFen]);
+  const { positions, missedPly } = review;
+  const hasMistake = !!(wrongMove && wrongFen && review.mistakeFen);
   const solTotal = positions.length - 1 - missedPly;
   const [tab, setTab] = useState<Tab>('position');
   const [solStep, setSolStep] = useState(1);
@@ -51,9 +34,7 @@ export default function ReviewBoard({ puzzle, wrongMove, wrongFen, heading, topi
   const highlights: Record<string, string> = {};
   const arrows: { from: string; to: string; color: string }[] = [];
   if (tab === 'mistake' && hasMistake) {
-    const c = new Chess(wrongFen!);
-    applyUci(c, wrongMove!.from + wrongMove!.to + (wrongMove!.promotion ?? ''));
-    fen = c.fen(); last = undefined;
+    fen = review.mistakeFen!; last = undefined;
     highlights[wrongMove!.from] = 'rgba(220, 38, 38, 0.32)';
     highlights[wrongMove!.to] = 'rgba(220, 38, 38, 0.32)';
     arrows.push({ from: wrongMove!.from, to: wrongMove!.to, color: 'rgba(220, 38, 38, 0.85)' });

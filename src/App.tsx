@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import puzzleData from './data/puzzles.json';
+import retiredPuzzleData from './data/retiredPuzzles.json';
+import { resolveMissedFromRecord } from './lib/historyLookup';
 import type { Puzzle, Step } from './lib/types';
 import { STEPS, TOPICS } from './lib/types';
 import { I18nProvider, useI18n } from './i18n/I18nContext';
@@ -11,9 +13,10 @@ import { buildExam } from './lib/selection';
 import {
   PASS_RATIO, bestExam, examsForStep, loadProgress, markSeen, recordExam, recordTopicResult, saveProgress, weakTopics,
 } from './lib/storage';
-import type { ExamRecord, MissedDetail, Progress } from './lib/storage';
+import type { ExamRecord, Progress } from './lib/storage';
 
 const PUZZLES = puzzleData as Puzzle[];
+const RETIRED_PUZZLES = retiredPuzzleData as Puzzle[];
 const EXAM_SECONDS = 20 * 60;
 
 interface MissedInfo {
@@ -38,14 +41,7 @@ type View =
   | { name: 'practice'; step: Step; topics: string[] };
 
 function resultFromRecord(record: ExamRecord): ExamResult {
-  const byId = new Map(PUZZLES.map((p) => [p.id, p]));
-  const details: MissedDetail[] = record.missedDetails ?? (record.missed ?? []).map((puzzleId) => ({ puzzleId }));
-  const missed: MissedInfo[] = [];
-  for (const d of details) {
-    const puzzle = byId.get(d.puzzleId);
-    if (puzzle) missed.push({ puzzle, wrongMove: d.wrongMove, wrongFen: d.wrongFen });
-  }
-  return { record, missed };
+  return { record, missed: resolveMissedFromRecord(record, PUZZLES, RETIRED_PUZZLES) };
 }
 
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
