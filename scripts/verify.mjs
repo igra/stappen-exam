@@ -646,13 +646,15 @@ if ([...allKeys].some((k) => k.includes('attractionBlocking'))) fail('legacy i18
 for (const p of puzzles) if (p.promptKey && !allKeys.has(p.promptKey)) fail(`no promptKey ${p.promptKey}`);
 
 
-// ---------- 7) History compatibility regression test for retired queenVsPawn puzzles ----------
-console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6)');
+// ---------- 7) History compatibility regression test for retired puzzles ----------
+console.log('7) Retired puzzle history-review regression test');
 {
   const retired = JSON.parse(fs.readFileSync(new URL('src/data/retiredPuzzles.json', root), 'utf8'));
   const activeIds = new Set(puzzles.map((p) => p.id));
-  const retiredIds = ['cur_s4_qvp1', 'cur_s4_qvp2', 'cur_s4_qvp3', 'cur_s4_qvp4', 'cur_s4_qvp5', 'cur_s4_qvp6'];
-  const replacementIds = ['cur_s4_qvp7', 'cur_s4_qvp8', 'cur_s4_qvp9', 'cur_s4_qvp10', 'cur_s4_qvp11', 'cur_s4_qvp12'];
+  const retiredIds = ['cur_s4_qvp1', 'cur_s4_qvp2', 'cur_s4_qvp3', 'cur_s4_qvp4', 'cur_s4_qvp5', 'cur_s4_qvp6',
+    'eEYmJ', 'nr5Ta', 'WlOHH', 'z06TZ', 'Uf9iE', 'H5gFP', 'Lc5V8', 'X3vam'];
+  const replacementIds = ['cur_s4_qvp7', 'cur_s4_qvp8', 'cur_s4_qvp9', 'cur_s4_qvp10', 'cur_s4_qvp11', 'cur_s4_qvp12',
+    ...Array.from({ length: 8 }, (_, i) => 'cur_s1_dm_' + String(i + 1).padStart(2, '0'))];
 
   for (const id of retiredIds) {
     if (activeIds.has(id)) fail(`retired puzzle ${id} must not be in active puzzles.json`);
@@ -717,22 +719,35 @@ console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6)')
     void mSol; void mWrong;
   }
 
-  // Also verify every retired puzzle cur_s4_qvp1..6 resolves cleanly and has a valid Position/Solution
+  // Verify every retired puzzle against both saved record formats, including exact board states.
   for (const rp of retired) {
     const c = new Chess(rp.fen);
     c.move(uci(rp.moves[0]));
     const startFen = c.fen();
+    const wrong = c.moves({ verbose: true }).find(m => m.lan !== rp.moves[1]);
+    const wrongMove = wrong && { from: wrong.from, to: wrong.to, promotion: wrong.promotion };
     const rec = {
-      id: 'legacy-' + rp.id, step: 4, date: '2026-12-20T12:00:00.000Z',
+      id: 'legacy-' + rp.id, step: rp.step, date: '2026-12-20T12:00:00.000Z',
       score: 14, total: 15, passed: true, topicStats: {},
-      missed: [rp.id], missedDetails: [{ puzzleId: rp.id, wrongFen: startFen }],
+      missed: [rp.id], missedDetails: [{ puzzleId: rp.id, wrongFen: startFen, wrongMove }],
     };
     const res = hl.resolveMissedFromRecord(rec, puzzles, retired);
-    if (res.length !== 1 || res[0].puzzle.fen !== rp.fen) fail(`history regression: ${rp.id} did not resolve original FEN`);
-    const tabs = hl.computeReviewTabs(res[0].puzzle, undefined, startFen);
+    if (res.length !== 1 || res[0].puzzle.fen !== rp.fen) {
+      fail(`history regression: ${rp.id} did not resolve original FEN`);
+      continue;
+    }
+    const tabs = hl.computeReviewTabs(res[0].puzzle, res[0].wrongMove, res[0].wrongFen);
     if (tabs.positionFen !== startFen) fail(`history regression: ${rp.id} positionFen mismatch`);
+    c.move(uci(rp.moves[1]));
+    if (tabs.solutionFen !== c.fen()) fail(`history regression: ${rp.id} solutionFen mismatch`);
+    if (wrongMove) {
+      const wrongBoard = new Chess(startFen); wrongBoard.move(wrongMove);
+      if (tabs.mistakeFen !== wrongBoard.fen()) fail(`history regression: ${rp.id} mistakeFen mismatch`);
+    }
+    const legacy = hl.resolveMissedFromRecord({ ...rec, missedDetails: undefined }, puzzles, retired);
+    if (legacy.length !== 1 || legacy[0].puzzle.fen !== rp.fen) fail(`history regression: ${rp.id} legacy ID did not resolve`);
   }
-  console.log('  retired cur_s4_qvp1..6: excluded from active bank, resolved in history review with matching Position/Solution/Your move');
+  console.log(`  ${retired.length} retired puzzles: excluded from active bank, resolved in history review with matching Position/Solution/Your move`);
 }
 
 console.log(`elapsed: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
