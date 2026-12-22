@@ -198,7 +198,7 @@ for (const step of [1, 2, 3, 4, 5]) {
   const inStep = puzzles.filter((p) => p.step === step);
   const parts = TOPICS[step].map((t) => {
     const n = inStep.filter((p) => p.topic === t).length;
-    const min = t === 'pawnStrategy4' ? 5 : 12;
+    const min = 12;
     if (n < min) fail(`step ${step} topic ${t} has ${n} puzzles (minimum ${min})`);
     return `${t}=${n}`;
   });
@@ -459,11 +459,11 @@ const sf = new Stockfish();
 await sf.init();
 console.log(`2) Stockfish PV1 check of EVERY puzzle — engine: ${sf.version}`);
 if (!/Stockfish 17/.test(sf.version)) fail('unexpected engine version ' + sf.version);
-const isDeep = (p) => p.id.startsWith('cur_') || p.topic === 'defenseMate1' || p.topic === 'defenseMate2' || p.topic === 'blocking' || p.topic === 'draws5' || p.topic === 'defense5' || p.topic === 'defenseTactics3';
+const isDeep = (p) => p.id.startsWith('cur_') || p.topic === 'defenseMate1' || p.topic === 'defenseMate2' || p.topic === 'blocking' || p.topic === 'draws5' || p.topic === 'defense5' || p.topic === 'defenseTactics3' || p.topic === 'pawnStrategy4';
 let deepPass = 0, deepTotal = 0, liPass = 0, liTotal = 0;
 for (const p of puzzles) {
   const deep = isDeep(p);
-  const depth = deep ? 16 : 14, mpv = deep ? 2 : 1;
+  const depth = p.subtopic === 'queenVsPawn' ? 18 : deep ? 16 : 14, mpv = deep ? 2 : 1;
   if (deep) deepTotal++; else liTotal++;
   const c = new Chess(p.fen); c.move(uci(p.moves[0]));
   let ok = true;
@@ -474,6 +474,24 @@ for (const p of puzzles) {
     if (bestMove !== p.moves[i]) {
       ok = false;
       fail(`${p.id} (${p.step}:${p.topic}) move #${i} ${p.moves[i]} != SF PV1 ${bestMove} (depth ${depth}${mpv === 2 ? ', MultiPV=2' : ''})`);
+    }
+    if (p.subtopic === 'queenVsPawn' && a.pvs[2]) {
+      const pv2 = a.pvs[2];
+      const isDraw = p.promptKey === 'prompt_saveDraw';
+      const uniqueOk = isDraw
+        ? (Math.abs(pv1.cp) <= 20 && pv2.cp <= -300)
+        : (pv1.cp >= 400 && pv2.cp <= 100);
+      if (!uniqueOk) {
+        ok = false;
+        fail(`${p.id} (queenVsPawn) move #${i} not strictly unique: PV1=${bestMove}(${pv1.cp}cp) vs PV2=${pv2.pv[0]}(${pv2.cp}cp)`);
+      }
+    }
+    if (p.topic === 'pawnStrategy4' && a.pvs[2]) {
+      const pv2 = a.pvs[2];
+      if (pv1.cp < 300 || pv2.cp > 100) {
+        ok = false;
+        fail(`${p.id} (pawnStrategy4) move #${i} not strictly unique: PV1=${bestMove}(${pv1.cp}cp) vs PV2=${pv2.pv[0]}(${pv2.cp}cp)`);
+      }
     }
     c.move(uci(p.moves[i]));
     if (i + 1 < p.moves.length) {
