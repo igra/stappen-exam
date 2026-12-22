@@ -46,6 +46,15 @@ function resultFromRecord(record: ExamRecord): ExamResult {
 
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
+function HomeIcon() {
+  return (
+    <svg className="home-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 10.5L12 3l9 7.5" />
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5" />
+    </svg>
+  );
+}
+
 function Header({ go, isHome }: { go: (v: View) => void; isHome: boolean }) {
   const { lang, setLang, t } = useI18n();
   return (
@@ -60,7 +69,7 @@ function Header({ go, isHome }: { go: (v: View) => void; isHome: boolean }) {
       <div className="header-right">
         {!isHome && (
           <button type="button" className="btn btn-secondary nav-btn nav-home" onClick={() => go({ name: 'home' })} aria-label={t('nav_allTests')}>
-            <span aria-hidden="true">⌂</span> {t('nav_allTests')}
+            <HomeIcon /><span>{t('nav_allTests')}</span>
           </button>
         )}
         <button type="button" className="btn btn-ghost nav-btn" onClick={() => go({ name: 'history' })}>{t('nav_history')}</button>
@@ -294,7 +303,7 @@ function Result({ result, go, fromHistory }: { result: ExamResult; go: (v: View)
       </section>
 
       <div className="result-actions">
-        <button type="button" className="btn btn-primary btn-lg btn-home" onClick={() => go({ name: 'home' })}>⌂ {t('nav_allTests')}</button>
+        <button type="button" className="btn btn-primary btn-lg btn-home" onClick={() => go({ name: 'home' })}><HomeIcon /><span>{t('nav_allTests')}</span></button>
         {weak.length > 0 ? (
           <button type="button" className="btn btn-secondary btn-lg" onClick={() => go({ name: 'practice', step, topics: weak })}>{t('result_practiceWeak')}</button>
         ) : (
@@ -436,7 +445,6 @@ function Practice({ step, topics, go, onResult }: {
           <span className="play-title-text"><span className="mode-tag mode-practice">{t('play_practiceMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}</span>
           <span className="play-links">
             <button type="button" className="link-btn" onClick={() => go({ name: 'practiceSetup', step })}>{t('practice_topic')}</button>
-            <button type="button" className="link-btn" onClick={() => go({ name: 'home' })}>{t('play_backToMenu')}</button>
           </span>
         </div>
         <div className="play-meta">

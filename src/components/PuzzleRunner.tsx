@@ -231,7 +231,7 @@ export default function PuzzleRunner({ puzzle, mode, onFinished, onNext, nextLab
             <button type="button" className="btn btn-secondary" onClick={showSolution} disabled={phase !== 'player'}>
               {t('play_showSolution')}
             </button>
-            {onNext && <button type="button" className="btn btn-ghost btn-skip" onClick={onNext} title={nextLabel} aria-label={nextLabel}>→</button>}
+            {onNext && <button type="button" className="btn btn-secondary" onClick={onNext} title={nextLabel}>{t('play_skipShort')} →</button>}
           </div>
         </div>
       ))}
