@@ -463,7 +463,8 @@ const isDeep = (p) => p.id.startsWith('cur_') || p.topic === 'defenseMate1' || p
 let deepPass = 0, deepTotal = 0, liPass = 0, liTotal = 0;
 for (const p of puzzles) {
   const deep = isDeep(p);
-  const depth = p.subtopic === 'queenVsPawn' ? 18 : deep ? 16 : 14, mpv = deep ? 2 : 1;
+  const isUniqueRookMate = /^cur_s2_rm1[3-8]$/.test(p.id);
+  const depth = (p.subtopic === 'queenVsPawn' || isUniqueRookMate) ? 18 : deep ? 16 : 14, mpv = deep ? 2 : 1;
   if (deep) deepTotal++; else liTotal++;
   const c = new Chess(p.fen); c.move(uci(p.moves[0]));
   let ok = true;
@@ -491,6 +492,14 @@ for (const p of puzzles) {
       if (!uniqueOk) {
         ok = false;
         fail(`${p.id} (queenVsPawn) move #${i} not strictly unique: PV1=${bestMove}(${pv1.cp}cp) vs PV2=${pv2.pv[0]}(${pv2.cp}cp)`);
+      }
+    }
+    if (isUniqueRookMate && a.pvs[2]) {
+      const pv2 = a.pvs[2];
+      const uniqueOk = pv1.kind === 'mate' && pv1.val > 0 && pv2.cp <= 100;
+      if (!uniqueOk) {
+        ok = false;
+        fail(`${p.id} (rookMate) move #${i} not strictly unique: PV1=${bestMove}(${pv1.kind === 'mate' ? '#' + pv1.val : pv1.cp + 'cp'}) vs PV2=${pv2.pv[0]}(${pv2.kind === 'mate' ? '#' + pv2.val : pv2.cp + 'cp'})`);
       }
     }
     c.move(uci(p.moves[i]));
@@ -633,12 +642,18 @@ for (const p of puzzles) if (p.promptKey && !allKeys.has(p.promptKey)) fail(`no 
 
 
 // ---------- 7) History compatibility regression test for retired queenVsPawn puzzles ----------
-console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6)');
+console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6, cur_s2_rm07..12)');
 {
   const retired = JSON.parse(fs.readFileSync(new URL('src/data/retiredPuzzles.json', root), 'utf8'));
   const activeIds = new Set(puzzles.map((p) => p.id));
-  const retiredIds = ['cur_s4_qvp1', 'cur_s4_qvp2', 'cur_s4_qvp3', 'cur_s4_qvp4', 'cur_s4_qvp5', 'cur_s4_qvp6'];
-  const replacementIds = ['cur_s4_qvp7', 'cur_s4_qvp8', 'cur_s4_qvp9', 'cur_s4_qvp10', 'cur_s4_qvp11', 'cur_s4_qvp12'];
+  const retiredIds = [
+    'cur_s4_qvp1', 'cur_s4_qvp2', 'cur_s4_qvp3', 'cur_s4_qvp4', 'cur_s4_qvp5', 'cur_s4_qvp6',
+    'cur_s2_rm07', 'cur_s2_rm08', 'cur_s2_rm09', 'cur_s2_rm10', 'cur_s2_rm11', 'cur_s2_rm12',
+  ];
+  const replacementIds = [
+    'cur_s4_qvp7', 'cur_s4_qvp8', 'cur_s4_qvp9', 'cur_s4_qvp10', 'cur_s4_qvp11', 'cur_s4_qvp12',
+    'cur_s2_rm13', 'cur_s2_rm14', 'cur_s2_rm15', 'cur_s2_rm16', 'cur_s2_rm17', 'cur_s2_rm18',
+  ];
 
   for (const id of retiredIds) {
     if (activeIds.has(id)) fail(`retired puzzle ${id} must not be in active puzzles.json`);
@@ -703,13 +718,54 @@ console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6)')
     void mSol; void mWrong;
   }
 
-  // Also verify every retired puzzle cur_s4_qvp1..6 resolves cleanly and has a valid Position/Solution
+  // Reproduce exact pre-update Step 2 exam case: cur_s2_rm07 with original board and wrong move g2h2
+  const origRm07StartFen = '7k/8/5K2/8/8/8/6R1/8 w - - 1 2';
+  const preUpdateStep2Record = {
+    id: 'legacy-exam-step2-rm07',
+    step: 2,
+    date: '2026-12-22T12:00:00.000Z',
+    score: 14,
+    total: 15,
+    passed: true,
+    topicStats: { rookMate: { correct: 1, total: 2 } },
+    missed: ['cur_s2_rm07'],
+    missedDetails: [
+      {
+        puzzleId: 'cur_s2_rm07',
+        wrongMove: { from: 'g2', to: 'h2' },
+        wrongFen: origRm07StartFen,
+      },
+    ],
+  };
+
+  const resolvedRm07 = hl.resolveMissedFromRecord(preUpdateStep2Record, puzzles, retired);
+  if (resolvedRm07.length !== 1 || resolvedRm07[0].puzzle.id !== 'cur_s2_rm07') {
+    fail('history regression: failed to resolve retired cur_s2_rm07');
+  } else {
+    const tabs = hl.computeReviewTabs(resolvedRm07[0].puzzle, resolvedRm07[0].wrongMove, resolvedRm07[0].wrongFen);
+    const fenKey = (f) => f.split(' ').slice(0, 4).join(' ');
+    if (tabs.missedPly !== 0) fail(`history regression: cur_s2_rm07 missedPly=${tabs.missedPly} (expected 0)`);
+    if (fenKey(tabs.positionFen) !== fenKey(origRm07StartFen)) {
+      fail(`history regression: cur_s2_rm07 Position FEN mismatch: ${tabs.positionFen} vs ${origRm07StartFen}`);
+    }
+    if (tabs.solutionMove.from !== 'f6' || tabs.solutionMove.to !== 'f7') {
+      fail(`history regression: cur_s2_rm07 Solution move mismatch: ${tabs.solutionMove.from}${tabs.solutionMove.to} (expected f6f7)`);
+    }
+    const cSol = new Chess(tabs.positionFen);
+    cSol.move({ from: tabs.solutionMove.from, to: tabs.solutionMove.to });
+    if (cSol.fen() !== tabs.solutionFen) fail('history regression: cur_s2_rm07 Solution FEN does not match playing solution move on Position FEN');
+    const cWrong = new Chess(tabs.positionFen);
+    cWrong.move({ from: 'g2', to: 'h2' });
+    if (cWrong.fen() !== tabs.mistakeFen) fail('history regression: cur_s2_rm07 Your move FEN does not match playing g2h2 on Position FEN');
+  }
+
+  // Also verify every retired puzzle (cur_s4_qvp1..6 and cur_s2_rm07..12) resolves cleanly and has a valid Position/Solution
   for (const rp of retired) {
     const c = new Chess(rp.fen);
     c.move(uci(rp.moves[0]));
     const startFen = c.fen();
     const rec = {
-      id: 'legacy-' + rp.id, step: 4, date: '2026-12-20T12:00:00.000Z',
+      id: 'legacy-' + rp.id, step: rp.step, date: '2026-12-20T12:00:00.000Z',
       score: 14, total: 15, passed: true, topicStats: {},
       missed: [rp.id], missedDetails: [{ puzzleId: rp.id, wrongFen: startFen }],
     };
@@ -718,7 +774,7 @@ console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6)')
     const tabs = hl.computeReviewTabs(res[0].puzzle, undefined, startFen);
     if (tabs.positionFen !== startFen) fail(`history regression: ${rp.id} positionFen mismatch`);
   }
-  console.log('  retired cur_s4_qvp1..6: excluded from active bank, resolved in history review with matching Position/Solution/Your move');
+  console.log('  retired cur_s4_qvp1..6 & cur_s2_rm07..12: excluded from active bank, resolved in history review with matching Position/Solution/Your move');
 }
 
 console.log(`elapsed: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
