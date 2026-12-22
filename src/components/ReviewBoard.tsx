@@ -49,23 +49,26 @@ export default function ReviewBoard({ puzzle, wrongMove, wrongFen, heading, topi
   let fen = positions[missedPly].fen;
   let last: { from: string; to: string } | undefined = positions[missedPly].last;
   const highlights: Record<string, string> = {};
+  const arrows: { from: string; to: string; color: string }[] = [];
   if (tab === 'mistake' && hasMistake) {
     const c = new Chess(wrongFen!);
     applyUci(c, wrongMove!.from + wrongMove!.to + (wrongMove!.promotion ?? ''));
     fen = c.fen(); last = undefined;
     highlights[wrongMove!.from] = 'rgba(220, 38, 38, 0.32)';
     highlights[wrongMove!.to] = 'rgba(220, 38, 38, 0.32)';
+    arrows.push({ from: wrongMove!.from, to: wrongMove!.to, color: 'rgba(220, 38, 38, 0.85)' });
   } else if (tab === 'solution') {
     const p = positions[missedPly + solStep];
     fen = p.fen; last = undefined;
     highlights[p.last.from] = 'rgba(22, 163, 74, 0.32)';
     highlights[p.last.to] = 'rgba(22, 163, 74, 0.32)';
+    arrows.push({ from: p.last.from, to: p.last.to, color: 'rgba(22, 163, 74, 0.85)' });
   }
 
   const tabs: { id: Tab; label: string }[] = [
     { id: 'position', label: t('review_tabPosition') },
-    ...(hasMistake ? [{ id: 'mistake' as Tab, label: t('review_yourMistake') }] : []),
     { id: 'solution', label: t('review_solutionMove') },
+    ...(hasMistake ? [{ id: 'mistake' as Tab, label: t('review_yourMistake') }] : []),
   ];
 
   return (
@@ -77,7 +80,7 @@ export default function ReviewBoard({ puzzle, wrongMove, wrongFen, heading, topi
         </div>
         <button type="button" className="link-btn" onClick={onBack}>← {t('review_back')}</button>
       </div>
-      <Board fen={fen} orientation="w" interactive={false} lastMove={last} highlights={highlights} />
+      <Board fen={fen} orientation="w" interactive={false} lastMove={last} highlights={highlights} arrows={arrows} />
       <div className="review-seg" role="tablist" style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}>
         {tabs.map((tb) => (
           <button key={tb.id} type="button" role="tab" aria-selected={tab === tb.id}
