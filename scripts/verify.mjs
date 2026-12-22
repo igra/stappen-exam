@@ -522,6 +522,20 @@ for (const [topic, n] of [['defenseMate1', 1], ['defenseMate2', 2]]) {
   for (const p of list) {
     const c = new Chess(p.fen); c.move(uci(p.moves[0]));
     const start = c.fen();
+    // Step 1 trains preventing a threatened mate, not getting out of an existing check.
+    if (topic === 'defenseMate1' && c.isCheck()) {
+      fail(`${topic} ${p.id}: player is already in check, not defending a mate threat`);
+      continue;
+    }
+    if (topic === 'defenseMate1' && p.id.startsWith('cur_s1_dm_')) {
+      const safe = c.moves({ verbose: true }).filter(m => {
+        const after = new Chess(start); after.move(m);
+        return !hasMateIn1(after.fen());
+      });
+      if (safe.length !== 1 || safe[0].lan !== p.moves[1]) {
+        fail(`${topic} ${p.id}: expected a single legal move preventing mate in one`);
+      }
+    }
     const th = await mateThreat(sf, start, n);
     c.move(uci(p.moves[1]));
     const still = await stillThreatened(sf, c.fen(), n);
@@ -641,19 +655,18 @@ if ([...allKeys].some((k) => k.includes('attractionBlocking'))) fail('legacy i18
 for (const p of puzzles) if (p.promptKey && !allKeys.has(p.promptKey)) fail(`no promptKey ${p.promptKey}`);
 
 
-// ---------- 7) History compatibility regression test for retired queenVsPawn puzzles ----------
-console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6, cur_s2_rm07..12)');
+// ---------- 7) History compatibility regression test for retired puzzles ----------
+console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6, defenseMate1 x8, cur_s2_rm07..12)');
 {
   const retired = JSON.parse(fs.readFileSync(new URL('src/data/retiredPuzzles.json', root), 'utf8'));
   const activeIds = new Set(puzzles.map((p) => p.id));
-  const retiredIds = [
-    'cur_s4_qvp1', 'cur_s4_qvp2', 'cur_s4_qvp3', 'cur_s4_qvp4', 'cur_s4_qvp5', 'cur_s4_qvp6',
-    'cur_s2_rm07', 'cur_s2_rm08', 'cur_s2_rm09', 'cur_s2_rm10', 'cur_s2_rm11', 'cur_s2_rm12',
-  ];
-  const replacementIds = [
-    'cur_s4_qvp7', 'cur_s4_qvp8', 'cur_s4_qvp9', 'cur_s4_qvp10', 'cur_s4_qvp11', 'cur_s4_qvp12',
-    'cur_s2_rm13', 'cur_s2_rm14', 'cur_s2_rm15', 'cur_s2_rm16', 'cur_s2_rm17', 'cur_s2_rm18',
-  ];
+  const retiredIds = ['cur_s4_qvp1', 'cur_s4_qvp2', 'cur_s4_qvp3', 'cur_s4_qvp4', 'cur_s4_qvp5', 'cur_s4_qvp6',
+    'eEYmJ', 'nr5Ta', 'WlOHH', 'z06TZ', 'Uf9iE', 'H5gFP', 'Lc5V8', 'X3vam',
+    'cur_s2_rm07', 'cur_s2_rm08', 'cur_s2_rm09', 'cur_s2_rm10', 'cur_s2_rm11', 'cur_s2_rm12'];
+  const replacementIds = ['cur_s4_qvp7', 'cur_s4_qvp8', 'cur_s4_qvp9', 'cur_s4_qvp10', 'cur_s4_qvp11', 'cur_s4_qvp12',
+    ...Array.from({ length: 8 }, (_, i) => 'cur_s1_dm_' + String(i + 1).padStart(2, '0')),
+    'cur_s2_rm13', 'cur_s2_rm14', 'cur_s2_rm15', 'cur_s2_rm16', 'cur_s2_rm17', 'cur_s2_rm18'];
+  if (retired.length !== 20 || new Set(retired.map((p) => p.id)).size !== 20) fail('retiredPuzzles.json must contain exactly 20 unique puzzles, got ' + retired.length);
 
   for (const id of retiredIds) {
     if (activeIds.has(id)) fail(`retired puzzle ${id} must not be in active puzzles.json`);
@@ -759,22 +772,35 @@ console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6, c
     if (cWrong.fen() !== tabs.mistakeFen) fail('history regression: cur_s2_rm07 Your move FEN does not match playing g2h2 on Position FEN');
   }
 
-  // Also verify every retired puzzle (cur_s4_qvp1..6 and cur_s2_rm07..12) resolves cleanly and has a valid Position/Solution
+  // Verify every retired puzzle against both saved record formats, including exact board states.
   for (const rp of retired) {
     const c = new Chess(rp.fen);
     c.move(uci(rp.moves[0]));
     const startFen = c.fen();
+    const wrong = c.moves({ verbose: true }).find(m => m.lan !== rp.moves[1]);
+    const wrongMove = wrong && { from: wrong.from, to: wrong.to, promotion: wrong.promotion };
     const rec = {
       id: 'legacy-' + rp.id, step: rp.step, date: '2026-12-20T12:00:00.000Z',
       score: 14, total: 15, passed: true, topicStats: {},
-      missed: [rp.id], missedDetails: [{ puzzleId: rp.id, wrongFen: startFen }],
+      missed: [rp.id], missedDetails: [{ puzzleId: rp.id, wrongFen: startFen, wrongMove }],
     };
     const res = hl.resolveMissedFromRecord(rec, puzzles, retired);
-    if (res.length !== 1 || res[0].puzzle.fen !== rp.fen) fail(`history regression: ${rp.id} did not resolve original FEN`);
-    const tabs = hl.computeReviewTabs(res[0].puzzle, undefined, startFen);
+    if (res.length !== 1 || res[0].puzzle.fen !== rp.fen) {
+      fail(`history regression: ${rp.id} did not resolve original FEN`);
+      continue;
+    }
+    const tabs = hl.computeReviewTabs(res[0].puzzle, res[0].wrongMove, res[0].wrongFen);
     if (tabs.positionFen !== startFen) fail(`history regression: ${rp.id} positionFen mismatch`);
+    c.move(uci(rp.moves[1]));
+    if (tabs.solutionFen !== c.fen()) fail(`history regression: ${rp.id} solutionFen mismatch`);
+    if (wrongMove) {
+      const wrongBoard = new Chess(startFen); wrongBoard.move(wrongMove);
+      if (tabs.mistakeFen !== wrongBoard.fen()) fail(`history regression: ${rp.id} mistakeFen mismatch`);
+    }
+    const legacy = hl.resolveMissedFromRecord({ ...rec, missedDetails: undefined }, puzzles, retired);
+    if (legacy.length !== 1 || legacy[0].puzzle.fen !== rp.fen) fail(`history regression: ${rp.id} legacy ID did not resolve`);
   }
-  console.log('  retired cur_s4_qvp1..6 & cur_s2_rm07..12: excluded from active bank, resolved in history review with matching Position/Solution/Your move');
+  console.log(`  ${retired.length} retired puzzles: excluded from active bank, resolved in history review with matching Position/Solution/Your move`);
 }
 
 console.log(`elapsed: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
