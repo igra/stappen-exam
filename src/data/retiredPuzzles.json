@@ -112,5 +112,140 @@
       "advancedPawn"
     ],
     "subtopic": "queenVsPawn"
+  },
+  {
+    "id": "eEYmJ",
+    "step": 1,
+    "topic": "defenseMate1",
+    "fen": "r3k2r/pp1bb1p1/1q5p/2RQ4/8/PP3N2/1P3PPP/4R1K1 w kq - 1 21",
+    "moves": [
+      "e1e7",
+      "e8e7"
+    ],
+    "rating": 648,
+    "themes": [
+      "advantage",
+      "hangingPiece",
+      "middlegame",
+      "oneMove"
+    ]
+  },
+  {
+    "id": "nr5Ta",
+    "step": 1,
+    "topic": "defenseMate1",
+    "fen": "r1b1kb1r/pp1pqppp/8/2p1Q3/2B1nB2/8/PPP2PPP/RN2K2R w KQkq - 0 9",
+    "moves": [
+      "c4f7",
+      "e8f7"
+    ],
+    "rating": 765,
+    "themes": [
+      "advantage",
+      "hangingPiece",
+      "oneMove",
+      "opening"
+    ]
+  },
+  {
+    "id": "WlOHH",
+    "step": 1,
+    "topic": "defenseMate1",
+    "fen": "r2q2k1/pb3p1p/3p2pB/2p1r3/3b1PQP/3B4/P1P3P1/3R1R1K b - - 2 19",
+    "moves": [
+      "d8h4",
+      "g4h4"
+    ],
+    "rating": 821,
+    "themes": [
+      "crushing",
+      "hangingPiece",
+      "middlegame",
+      "oneMove"
+    ]
+  },
+  {
+    "id": "z06TZ",
+    "step": 1,
+    "topic": "defenseMate1",
+    "fen": "Q3R3/1p1r2kp/5qp1/5p2/2P1b3/1P3pP1/5P1P/5BK1 w - - 6 34",
+    "moves": [
+      "e8g8",
+      "g7h6"
+    ],
+    "rating": 880,
+    "themes": [
+      "crushing",
+      "endgame",
+      "oneMove"
+    ]
+  },
+  {
+    "id": "Uf9iE",
+    "step": 1,
+    "topic": "defenseMate1",
+    "fen": "6k1/1p3pp1/p4n1p/5P2/B1Q2P2/7P/1P1q2PK/4r3 b - - 1 33",
+    "moves": [
+      "d2f4",
+      "c4f4"
+    ],
+    "rating": 987,
+    "themes": [
+      "advantage",
+      "endgame",
+      "hangingPiece",
+      "oneMove"
+    ]
+  },
+  {
+    "id": "H5gFP",
+    "step": 1,
+    "topic": "defenseMate1",
+    "fen": "6k1/1p6/p1p1P3/3n1N2/PP1P2PQ/5K1P/8/2q5 w - - 5 42",
+    "moves": [
+      "h4g5",
+      "c1g5"
+    ],
+    "rating": 989,
+    "themes": [
+      "crushing",
+      "endgame",
+      "hangingPiece",
+      "oneMove"
+    ]
+  },
+  {
+    "id": "Lc5V8",
+    "step": 1,
+    "topic": "defenseMate1",
+    "fen": "r1b1k2N/pp2n1pp/2n2p2/8/3q4/8/P1PNQRPP/R5K1 w q - 4 17",
+    "moves": [
+      "e2h5",
+      "g7g6"
+    ],
+    "rating": 1072,
+    "themes": [
+      "advantage",
+      "defensiveMove",
+      "middlegame",
+      "oneMove"
+    ]
+  },
+  {
+    "id": "X3vam",
+    "step": 1,
+    "topic": "defenseMate1",
+    "fen": "6k1/4rppp/r7/3p4/P3pPqN/6P1/2Q2P1P/R3R1K1 w - - 0 27",
+    "moves": [
+      "c2c8",
+      "g4c8"
+    ],
+    "rating": 1163,
+    "themes": [
+      "crushing",
+      "hangingPiece",
+      "middlegame",
+      "oneMove"
+    ]
   }
 ]
