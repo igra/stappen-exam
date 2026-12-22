@@ -6987,6 +6987,152 @@
     "subtopic": "candidateFirst"
   },
   {
+    "id": "1O88J",
+    "step": 4,
+    "topic": "pawnStrategy4",
+    "fen": "8/8/1p6/1P2k2p/P5p1/4K1P1/8/8 b - - 0 45",
+    "moves": [
+      "e5f5",
+      "a4a5",
+      "b6a5",
+      "b5b6"
+    ],
+    "rating": 1450,
+    "themes": [
+      "crushing",
+      "endgame",
+      "pawnEndgame",
+      "short"
+    ],
+    "subtopic": "outsidePasser"
+  },
+  {
+    "id": "1K70a",
+    "step": 4,
+    "topic": "pawnStrategy4",
+    "fen": "8/8/4K1k1/5p2/7p/7P/6P1/8 b - - 11 53",
+    "moves": [
+      "f5f4",
+      "e6e5",
+      "g6g5",
+      "e5e4",
+      "f4f3",
+      "g2f3"
+    ],
+    "rating": 1705,
+    "themes": [
+      "crushing",
+      "endgame",
+      "long",
+      "pawnEndgame"
+    ],
+    "subtopic": "activateKing"
+  },
+  {
+    "id": "e9K5d",
+    "step": 4,
+    "topic": "pawnStrategy4",
+    "fen": "8/8/p2k1p1p/6p1/1P1K2P1/5P1P/8/8 b - - 4 42",
+    "moves": [
+      "d6e6",
+      "d4c5",
+      "e6e5",
+      "c5b6"
+    ],
+    "rating": 1396,
+    "themes": [
+      "crushing",
+      "endgame",
+      "pawnEndgame",
+      "short"
+    ],
+    "subtopic": "activateKing"
+  },
+  {
+    "id": "UN90e",
+    "step": 4,
+    "topic": "pawnStrategy4",
+    "fen": "8/7p/8/7P/5p2/4k1P1/6K1/8 w - - 0 55",
+    "moves": [
+      "g3g4",
+      "e3e2",
+      "g4g5",
+      "f4f3"
+    ],
+    "rating": 1658,
+    "themes": [
+      "crushing",
+      "endgame",
+      "pawnEndgame",
+      "short"
+    ],
+    "subtopic": "activateKing"
+  },
+  {
+    "id": "63v7T",
+    "step": 4,
+    "topic": "pawnStrategy4",
+    "fen": "8/1p3k2/p1p4p/P1P2K2/1P4P1/8/8/8 w - - 13 56",
+    "moves": [
+      "g4g5",
+      "h6g5",
+      "f5g5",
+      "f7e6",
+      "g5f4",
+      "e6d5"
+    ],
+    "rating": 1780,
+    "themes": [
+      "crushing",
+      "endgame",
+      "long",
+      "pawnEndgame"
+    ],
+    "subtopic": "zugzwang"
+  },
+  {
+    "id": "DnKz0",
+    "step": 4,
+    "topic": "pawnStrategy4",
+    "fen": "8/2k5/8/6p1/P2K3p/6P1/8/8 w - - 0 64",
+    "moves": [
+      "d4e3",
+      "h4h3",
+      "e3f3",
+      "g5g4"
+    ],
+    "rating": 1686,
+    "themes": [
+      "crushing",
+      "endgame",
+      "pawnEndgame",
+      "short"
+    ],
+    "subtopic": "candidateFirst"
+  },
+  {
+    "id": "e7G64",
+    "step": 4,
+    "topic": "pawnStrategy4",
+    "fen": "8/8/6p1/p7/P4k1P/1P2p3/2P3K1/8 w - - 2 44",
+    "moves": [
+      "c2c3",
+      "f4e4",
+      "g2f1",
+      "e4d3",
+      "f1e1",
+      "d3c3"
+    ],
+    "rating": 1700,
+    "themes": [
+      "crushing",
+      "endgame",
+      "long",
+      "pawnEndgame"
+    ],
+    "subtopic": "protectedPasser"
+  },
+  {
     "id": "0YTZr",
     "step": 5,
     "topic": "prepTactics5",
