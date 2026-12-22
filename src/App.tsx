@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import puzzleData from './data/puzzles.json';
+import retiredPuzzleData from './data/retiredPuzzles.json';
+import { resolveMissedFromRecord } from './lib/historyLookup';
 import type { Puzzle, Step } from './lib/types';
 import { STEPS, TOPICS } from './lib/types';
 import { I18nProvider, useI18n } from './i18n/I18nContext';
@@ -11,9 +13,10 @@ import { buildExam } from './lib/selection';
 import {
   PASS_RATIO, bestExam, examsForStep, loadProgress, markSeen, recordExam, recordTopicResult, saveProgress, weakTopics,
 } from './lib/storage';
-import type { ExamRecord, MissedDetail, Progress } from './lib/storage';
+import type { ExamRecord, Progress } from './lib/storage';
 
 const PUZZLES = puzzleData as Puzzle[];
+const RETIRED_PUZZLES = retiredPuzzleData as Puzzle[];
 const EXAM_SECONDS = 20 * 60;
 
 interface MissedInfo {
@@ -38,26 +41,10 @@ type View =
   | { name: 'practice'; step: Step; topics: string[] };
 
 function resultFromRecord(record: ExamRecord): ExamResult {
-  const byId = new Map(PUZZLES.map((p) => [p.id, p]));
-  const details: MissedDetail[] = record.missedDetails ?? (record.missed ?? []).map((puzzleId) => ({ puzzleId }));
-  const missed: MissedInfo[] = [];
-  for (const d of details) {
-    const puzzle = byId.get(d.puzzleId);
-    if (puzzle) missed.push({ puzzle, wrongMove: d.wrongMove, wrongFen: d.wrongFen });
-  }
-  return { record, missed };
+  return { record, missed: resolveMissedFromRecord(record, PUZZLES, RETIRED_PUZZLES) };
 }
 
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
-
-function HomeIcon() {
-  return (
-    <svg className="home-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 10.5L12 3l9 7.5" />
-      <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5" />
-    </svg>
-  );
-}
 
 function Header({ go, isHome }: { go: (v: View) => void; isHome: boolean }) {
   const { lang, setLang, t } = useI18n();
@@ -73,7 +60,7 @@ function Header({ go, isHome }: { go: (v: View) => void; isHome: boolean }) {
       <div className="header-right">
         {!isHome && (
           <button type="button" className="btn btn-secondary nav-btn nav-home" onClick={() => go({ name: 'home' })} aria-label={t('nav_allTests')}>
-            <HomeIcon /><span>{t('nav_allTests')}</span>
+            <span aria-hidden="true">⌂</span> {t('nav_allTests')}
           </button>
         )}
         <button type="button" className="btn btn-ghost nav-btn" onClick={() => go({ name: 'history' })}>{t('nav_history')}</button>
@@ -307,7 +294,7 @@ function Result({ result, go, fromHistory }: { result: ExamResult; go: (v: View)
       </section>
 
       <div className="result-actions">
-        <button type="button" className="btn btn-primary btn-lg btn-home" onClick={() => go({ name: 'home' })}><HomeIcon /><span>{t('nav_allTests')}</span></button>
+        <button type="button" className="btn btn-primary btn-lg btn-home" onClick={() => go({ name: 'home' })}>⌂ {t('nav_allTests')}</button>
         {weak.length > 0 ? (
           <button type="button" className="btn btn-secondary btn-lg" onClick={() => go({ name: 'practice', step, topics: weak })}>{t('result_practiceWeak')}</button>
         ) : (
@@ -449,6 +436,7 @@ function Practice({ step, topics, go, onResult }: {
           <span className="play-title-text"><span className="mode-tag mode-practice">{t('play_practiceMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}</span>
           <span className="play-links">
             <button type="button" className="link-btn" onClick={() => go({ name: 'practiceSetup', step })}>{t('practice_topic')}</button>
+            <button type="button" className="link-btn" onClick={() => go({ name: 'home' })}>{t('play_backToMenu')}</button>
           </span>
         </div>
         <div className="play-meta">
