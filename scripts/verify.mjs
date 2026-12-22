@@ -513,6 +513,20 @@ for (const [topic, n] of [['defenseMate1', 1], ['defenseMate2', 2]]) {
   for (const p of list) {
     const c = new Chess(p.fen); c.move(uci(p.moves[0]));
     const start = c.fen();
+    // Step 1 trains preventing a threatened mate, not getting out of an existing check.
+    if (topic === 'defenseMate1' && c.isCheck()) {
+      fail(`${topic} ${p.id}: player is already in check, not defending a mate threat`);
+      continue;
+    }
+    if (topic === 'defenseMate1' && p.id.startsWith('cur_s1_dm_')) {
+      const safe = c.moves({ verbose: true }).filter(m => {
+        const after = new Chess(start); after.move(m);
+        return !hasMateIn1(after.fen());
+      });
+      if (safe.length !== 1 || safe[0].lan !== p.moves[1]) {
+        fail(`${topic} ${p.id}: expected a single legal move preventing mate in one`);
+      }
+    }
     const th = await mateThreat(sf, start, n);
     c.move(uci(p.moves[1]));
     const still = await stillThreatened(sf, c.fen(), n);
