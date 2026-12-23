@@ -64,19 +64,27 @@ export function computeReviewTabs(
     positions.push({ fen: c.fen(), last: { from: m.from, to: m.to } });
   }
 
+  // Saved records come from localStorage and may be corrupted: validate everything.
+  const key = (f: string) => f.split(' ').slice(0, 4).join(' ');
   let missedPly = 0;
-  if (wrongFen) {
-    const key = (f: string) => f.split(' ').slice(0, 4).join(' ');
-    const k = positions.findIndex((p) => key(p.fen) === key(wrongFen));
-    missedPly = k >= 0 && k < positions.length - 1 ? k : 0;
+  let matched = false;
+  if (typeof wrongFen === 'string' && wrongFen) {
+    const wk = key(wrongFen);
+    // learner turns are even plies (0, 2, ...) that are not the final position
+    const k = positions.findIndex((p, i) => i % 2 === 0 && i < positions.length - 1 && key(p.fen) === wk);
+    if (k >= 0) { missedPly = k; matched = true; }
   }
 
   const sol = positions[missedPly + 1];
   let mistakeFen: string | undefined;
-  if (wrongMove && wrongFen) {
-    const mc = new Chess(wrongFen);
-    applyUci(mc, wrongMove.from + wrongMove.to + (wrongMove.promotion ?? ''));
-    mistakeFen = mc.fen();
+  if (matched && wrongMove && typeof wrongMove.from === 'string' && typeof wrongMove.to === 'string') {
+    try {
+      const mc = new Chess(positions[missedPly].fen);
+      applyUci(mc, wrongMove.from + wrongMove.to + (typeof wrongMove.promotion === 'string' ? wrongMove.promotion : ''));
+      mistakeFen = mc.fen();
+    } catch {
+      mistakeFen = undefined;
+    }
   }
 
   return {

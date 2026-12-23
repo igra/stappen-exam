@@ -801,6 +801,35 @@ console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6, d
     if (legacy.length !== 1 || legacy[0].puzzle.fen !== rp.fen) fail(`history regression: ${rp.id} legacy ID did not resolve`);
   }
   console.log(`  ${retired.length} retired puzzles: excluded from active bank, resolved in history review with matching Position/Solution/Your move`);
+  // Corrupted history record guard: illegal wrongMove / bad wrongFen must not throw
+  {
+    const p0 = puzzles[0];
+    const pc = new Chess(p0.fen); pc.move(uci(p0.moves[0]));
+    const startFen = pc.fen();
+    const cases = [
+      [{ from: 'a1', to: 'h8' }, startFen, 'illegal wrongMove'],
+      [{ from: 'e2', to: 'e4' }, 'garbage-fen', 'garbage wrongFen'],
+      [{ from: 'e2', to: 'e4' }, 123, 'non-string wrongFen'],
+      [{ from: 'e2', to: 'e4' }, new Chess().fen(), 'unrelated valid wrongFen'],
+    ];
+    for (const [wm, wf, label] of cases) {
+      try {
+        const t = hl.computeReviewTabs(p0, wm, wf);
+        if (t.positionFen !== startFen || t.missedPly !== 0 || !t.solutionFen || t.mistakeFen !== undefined) fail(`corrupt guard: ${label} returned bad tabs`);
+      } catch (e) { fail(`corrupt guard: ${label} threw ${e.message}`); }
+    }
+    // valid later-ply mistake must still show Your move
+    const deep = puzzles.find(p => p.moves.length >= 4);
+    const dc = new Chess(deep.fen); dc.move(uci(deep.moves[0])); dc.move(uci(deep.moves[1])); dc.move(uci(deep.moves[2]));
+    const ply2 = dc.fen();
+    const dw = dc.moves({ verbose: true }).find(m => m.lan !== deep.moves[3]);
+    if (dw) {
+      const t = hl.computeReviewTabs(deep, { from: dw.from, to: dw.to, promotion: dw.promotion }, ply2);
+      const exp = new Chess(ply2); exp.move({ from: dw.from, to: dw.to, promotion: dw.promotion });
+      if (t.missedPly !== 2 || t.positionFen !== ply2 || t.mistakeFen !== exp.fen()) fail(`corrupt guard: valid later-ply mistake (${deep.id}) broken`);
+    } else fail('corrupt guard: no later-ply test move');
+    console.log('  corrupted history records (illegal move, garbage/non-string/unrelated wrongFen) degrade safely; valid later-ply mistake preserved');
+  }
 }
 
 console.log(`elapsed: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
