@@ -245,7 +245,7 @@ function Exam({ step, puzzles, timed, go, onDone }: {
     <main className="container play" data-step={step}>
       <div className="play-top">
         <div className="play-title">
-          <span className="play-title-text"><span className="mode-tag">{t('play_examMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}</span>
+          <span className="play-title-text"><span className="mode-tag">{t('play_examMode')}</span> <span className="play-step">{t('home_stepTransition', { from: step, to: step + 1 })}</span></span>
           <button type="button" className="link-btn" onClick={() => go({ name: 'home' })}>{t('play_quitExam')}</button>
         </div>
         <div className="play-meta">
@@ -442,7 +442,7 @@ function Practice({ step, topics, go, onResult }: {
     <main className="container play play-practice" data-step={step}>
       <div className="play-top">
         <div className="play-title">
-          <span className="play-title-text"><span className="mode-tag mode-practice">{t('play_practiceMode')}</span> {t('home_stepTransition', { from: step, to: step + 1 })}</span>
+          <span className="play-title-text"><span className="mode-tag mode-practice">{t('play_practiceMode')}</span> <span className="play-step">{t('home_stepTransition', { from: step, to: step + 1 })}</span></span>
           <span className="play-links">
             <button type="button" className="link-btn" onClick={() => go({ name: 'practiceSetup', step })}>{t('practice_topic')}</button>
           </span>
