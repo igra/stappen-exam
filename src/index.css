@@ -316,7 +316,8 @@ h1{font-weight:600;letter-spacing:-.01em}
 
 /* Compact play screen: inline quit link, tight mobile budget */
 .play-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.play-title-text{display:inline-flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.play-title-text{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0}
+.play-step{white-space:nowrap}
 .play-links{display:flex;gap:12px;flex-shrink:0}
 .link-btn{background:none;border:0;padding:2px 0;font:inherit;font-family:var(--sans,inherit);font-size:.85rem;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(120,100,80,.35);cursor:pointer;white-space:nowrap;flex-shrink:0}
 .link-btn:hover{color:var(--text)}
@@ -386,3 +387,11 @@ h1{font-weight:600;letter-spacing:-.01em}
 .practice-done-row .btn-primary{flex:1 1 60%}
 .play-practice .hint-topic{padding:2px 10px;font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.4}
 @media (max-width:420px){.practice-solve-row,.practice-done-row{gap:6px}.practice-solve-row .btn,.practice-done-row .btn{padding:8px 8px;font-size:.85rem}}
+/* Exam header on mobile: badge + abort on row 1, full step title on row 2 (never clipped) */
+@media (max-width:640px){
+  .play:not(.play-practice) .play-title{display:grid;grid-template-columns:auto 1fr auto;align-items:center;row-gap:3px;column-gap:8px}
+  .play:not(.play-practice) .play-title-text{display:contents}
+  .play:not(.play-practice) .play-title .mode-tag{grid-column:1;grid-row:1;justify-self:start;margin-right:0}
+  .play:not(.play-practice) .play-title>.link-btn{grid-column:3;grid-row:1}
+  .play:not(.play-practice) .play-step{grid-column:1/-1;grid-row:2}
+}
