@@ -395,3 +395,12 @@ h1{font-weight:600;letter-spacing:-.01em}
   .play:not(.play-practice) .play-title>.link-btn{grid-column:3;grid-row:1}
   .play:not(.play-practice) .play-step{grid-column:1/-1;grid-row:2}
 }
+
+/* Issue #8: practice topic & hint wrap naturally; buttons never clip */
+.play-meta{align-items:flex-start;gap:8px}
+.play-meta>span:first-child{white-space:nowrap;flex-shrink:0}
+.play-meta .topic-line{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.play-practice .hint-topic{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:center;border-radius:12px}
+.practice-solve-row .btn,.practice-done-row .btn{overflow:visible;text-overflow:clip;flex:1 1 auto;min-width:max-content}
+@media (max-width:360px){.practice-solve-row,.practice-done-row{gap:4px}.practice-solve-row .btn,.practice-done-row .btn{padding:8px 6px;font-size:.8rem;letter-spacing:-.01em}}
+
