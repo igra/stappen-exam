@@ -74,9 +74,14 @@ export function computeReviewTabs(
   const sol = positions[missedPly + 1];
   let mistakeFen: string | undefined;
   if (wrongMove && wrongFen) {
-    const mc = new Chess(wrongFen);
-    applyUci(mc, wrongMove.from + wrongMove.to + (wrongMove.promotion ?? ''));
-    mistakeFen = mc.fen();
+    // Guard against corrupted localStorage records: never throw from review.
+    try {
+      const mc = new Chess(wrongFen);
+      applyUci(mc, wrongMove.from + wrongMove.to + (wrongMove.promotion ?? ''));
+      mistakeFen = mc.fen();
+    } catch {
+      mistakeFen = undefined;
+    }
   }
 
   return {

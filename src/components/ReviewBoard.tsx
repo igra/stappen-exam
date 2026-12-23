@@ -57,7 +57,7 @@ export default function ReviewBoard({ puzzle, wrongMove, wrongFen, heading, topi
       <div className="review-head">
         <div className="review-head-text">
           <div className="review-head-title">{heading}</div>
-          <div className="review-head-sub">{topic} · {turn === 'w' ? t('review_whiteToMove') : t('review_blackToMove')}</div>
+          <div className="review-head-sub"><span className="review-head-topic">{topic}</span><span className="review-head-turn">· {turn === 'w' ? t('review_whiteToMove') : t('review_blackToMove')}</span></div>
         </div>
         <button type="button" className="link-btn" onClick={onBack}>← {t('review_back')}</button>
       </div>

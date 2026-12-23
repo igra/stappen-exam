@@ -801,6 +801,18 @@ console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6, d
     if (legacy.length !== 1 || legacy[0].puzzle.fen !== rp.fen) fail(`history regression: ${rp.id} legacy ID did not resolve`);
   }
   console.log(`  ${retired.length} retired puzzles: excluded from active bank, resolved in history review with matching Position/Solution/Your move`);
+  // Corrupted history record guard: illegal wrongMove / bad wrongFen must not throw
+  {
+    const p0 = puzzles[0];
+    const pc = new Chess(p0.fen); pc.move(uci(p0.moves[0]));
+    for (const [wm, wf, label] of [[{ from: 'a1', to: 'h8' }, pc.fen(), 'illegal wrongMove'], [{ from: 'e2', to: 'e4' }, 'garbage-fen', 'corrupt wrongFen']]) {
+      try {
+        const t = hl.computeReviewTabs(p0, wm, wf);
+        if (!t.positionFen || !t.solutionFen || t.mistakeFen !== undefined) fail(`corrupt guard: ${label} returned bad tabs`);
+      } catch (e) { fail(`corrupt guard: ${label} threw ${e.message}`); }
+    }
+    console.log('  corrupted history records (illegal wrongMove, bad wrongFen) degrade safely without throwing');
+  }
 }
 
 console.log(`elapsed: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
