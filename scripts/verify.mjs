@@ -7,7 +7,7 @@
 //  - blocking: check forces an opponent piece onto a flight square of its own king (smothered motif)
 //  - buildExam(): 1000 exams per step, exact topic + subtopic quotas
 //  - Step 3: discoveredAttack = true discovered/double check; mateIn2 = sacrificial access mate; pawnEndgame3 = pure K+P
-//  - i18n: 100% key parity nl/en/ru
+//  - i18n: 100% key parity nl/en/de/ru
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import { Chess } from 'chess.js';
@@ -627,7 +627,7 @@ console.log('5) buildExam() quota compliance: 1000 exams per step');
 }
 
 // ---------- 6) i18n ----------
-console.log('6) i18n key parity (nl, en, ru)');
+console.log('6) i18n key parity (nl, en, de, ru)');
 const trSrc = fs.readFileSync(new URL('src/i18n/translations.ts', root), 'utf8');
 function extract(name) {
   const re = new RegExp(`const ${name}(?::[^=]+)? = \\{([\\s\\S]*?)\\n\\};`);
@@ -640,9 +640,9 @@ function extract(name) {
   }
   return out;
 }
-const dicts = { en: extract('en'), nl: extract('nl'), ru: extract('ru') };
-const allKeys = new Set([...Object.keys(dicts.en), ...Object.keys(dicts.nl), ...Object.keys(dicts.ru)]);
-for (const lang of ['nl', 'en', 'ru']) {
+const dicts = { en: extract('en'), nl: extract('nl'), de: extract('de'), ru: extract('ru') };
+const allKeys = new Set([...Object.keys(dicts.en), ...Object.keys(dicts.nl), ...Object.keys(dicts.de), ...Object.keys(dicts.ru)]);
+for (const lang of ['nl', 'en', 'de', 'ru']) {
   const d = dicts[lang];
   const missing = [...allKeys].filter((k) => !(k in d) || d[k].trim() === '');
   const phMismatch = [...allKeys].filter((k) => k in d && k in dicts.en && JSON.stringify((dicts.en[k].match(/\{\w+\}/g) || []).sort()) !== JSON.stringify((d[k].match(/\{\w+\}/g) || []).sort()));

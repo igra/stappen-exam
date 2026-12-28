@@ -460,7 +460,7 @@ function Practice({ step, topics, go, onResult }: {
 
 function History({ progress, go, onClear }: { progress: Progress; go: (v: View) => void; onClear: () => void }) {
   const { t, lang } = useI18n();
-  const locale = lang === 'nl' ? 'nl-NL' : lang === 'ru' ? 'ru-RU' : 'en-GB';
+  const locale = lang === 'nl' ? 'nl-NL' : lang === 'ru' ? 'ru-RU' : lang === 'de' ? 'de-DE' : 'en-GB';
   return (
     <main className="container narrow">
       <h1>{t('history_title')}</h1>
