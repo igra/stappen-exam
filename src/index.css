@@ -883,3 +883,26 @@ h1{font-weight:600;letter-spacing:-.01em}
     padding: 4px;
   }
 }
+
+/* #37: keep the board anchored on portrait phones. Only the short move prompt
+   is above the board; variable-length explanations are below the navigation. */
+@media (max-width: 840px) and (orientation: portrait) {
+  .opening-trainer .opening-status-row { order: 1; width: 100%; }
+  .opening-trainer .opening-status-row .opening-status {
+    box-sizing: border-box;
+    block-size: 52px;
+    min-block-size: 52px;
+    max-block-size: 52px;
+    overflow-y: auto;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    display: block;
+    align-content: center;
+    padding: 6px 10px;
+  }
+  .opening-trainer.is-study .opening-board-col { order: 2; }
+  .opening-trainer.is-study .why-box { order: 3; }
+  .opening-trainer .opening-sub-meta { flex-wrap: nowrap; }
+  .opening-trainer .opening-sub-meta > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .opening-trainer .opening-sub-meta > span:last-child { flex: 0 0 12ch; text-align: right; white-space: nowrap; }
+}

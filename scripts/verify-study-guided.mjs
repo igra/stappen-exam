@@ -5,7 +5,7 @@
 //     opponent auto-reply; updates on language switch (nl/en/de/ru) keeping the arrow. White + Black openings.
 //  2) Drill starts with no arrow / highlight / next-move SAN / why spoiler; arrow only after explicit Hint.
 //  3) Viewports 320/375/390/430 portrait + 1280x720 + 1366x768, all 4 locales, Study + Drill:
-//     board bottom <= viewport height, prompt + why fully above the fold in Study, 0 horizontal overflow, 0 console errors.
+//     board bottom <= viewport height, prompt above the fold in Study, explanation below stable board on phones, 0 horizontal overflow, 0 console errors.
 // Uses free ephemeral ports. Requires dist/ (npm run build) and Chrome/Chromium.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -225,7 +225,7 @@ try {
             if (m.ov) fail(tag + ': horizontal overflow');
             if (mode === 'study') {
               if (m.statusBox.bottom > h + 0.5 || m.statusBox.top < 0) fail(tag + ': next-move prompt not above the fold (' + Math.round(m.statusBox.top) + '-' + Math.round(m.statusBox.bottom) + ')');
-              if (w <= 430 && (m.whyBox.bottom > h + 0.5)) fail(tag + ': why not above the fold (' + Math.round(m.whyBox.bottom) + ')');
+              if (w <= 430 && h > w && m.whyBox.top < m.board.bottom - 0.5) fail(tag + ': explanation must remain below stable board');
               if (m.arrows.length !== 1) fail(tag + ': study arrow missing');
             } else if (m.arrows.length) fail(tag + ': drill arrow shown without Hint');
             if (w === 1280 && h === 720) (laptop[lang + ' ' + mode + ' ' + op.side] = Math.round(m.board.bottom));
