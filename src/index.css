@@ -621,3 +621,21 @@ h1{font-weight:600;letter-spacing:-.01em}
   .opening-trainer { padding-top: 12px; }
   .opening-board-col .board-wrap { max-width: 468px; }
 }
+
+/* Compact mobile header: language chooser stays on the right, with navigation below.
+   Explicit placement avoids the third, left-aligned language row after adding Openings. */
+@media (max-width: 640px) {
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand language" "nav nav";
+    column-gap: 8px;
+    align-items: center;
+  }
+  .header > .brand-wrap { grid-area: brand; min-width: 0; }
+  .header > .header-right { display: contents; }
+  .header-right .header-nav { grid-area: nav; min-width: 0; justify-content: flex-start; }
+  .header-right .lang-switch { grid-area: language; justify-self: end; margin: 0; flex-shrink: 0; }
+  .brand .brand-text { overflow-wrap: anywhere; }
+  .brand .brand-icon { flex-shrink: 0; }
+}

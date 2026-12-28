@@ -236,6 +236,10 @@ try {
         await page.viewport(w, h);
         const cat = await page.ev(`({ ov: document.documentElement.scrollWidth > innerWidth, clipped: Array.from(document.querySelectorAll('.header button')).some(b => { const r = b.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; }) })`);
         if (cat.ov || cat.clipped) fail(`${lang} ${w}x${h}: catalog overflow/clipped header`);
+        if (w <= 640) {
+          const aligned = await page.ev(`(() => { const header = document.querySelector('.header').getBoundingClientRect(); const language = document.querySelector('.lang-switch').getBoundingClientRect(); const brand = document.querySelector('.brand-wrap').getBoundingClientRect(); const nav = document.querySelector('.header-nav').getBoundingClientRect(); return language.right >= header.right - 16 && language.left >= brand.right - 1 && nav.top >= Math.max(brand.bottom, language.bottom) - 1; })()`);
+          if (!aligned) fail(`${lang} ${w}x${h}: language selector must stay right of the brand and navigation below`);
+        }
       }
       await page.viewport(1280, 900);
       await openCard(italian.title[lang], 'study');
@@ -314,13 +318,15 @@ try {
     if (baseline) {
       for (const vp of Object.keys(current)) {
         for (const kind of ['exam', 'practice']) {
-          const a = JSON.stringify(current[vp][kind]);
-          const b = JSON.stringify(baseline[vp][kind]);
-          if (!current[vp][kind]) fail(`${kind} board not found at ${vp}`);
-          else if (a !== b) { layoutSame = false; fail(`${kind} layout changed at ${vp}: now ${a}, ${BASELINE_REF} ${b}`); }
+          const a = current[vp][kind];
+          const b = baseline[vp][kind];
+          if (!a || !b) { layoutSame = false; fail(`${kind} board not found at ${vp}`); }
+          else if (a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2] || a[3] > b[3] || a[4] !== b[4] || a[5]) {
+            layoutSame = false; fail(`${kind} layout regressed at ${vp}: now ${JSON.stringify(a)}, ${BASELINE_REF} ${JSON.stringify(b)}`);
+          }
         }
       }
-      if (layoutSame) console.log(`  exam/practice board width/height/left, header height, padding and overflow identical to ${BASELINE_REF} at 320x568, 375x667, 390x844, 1280x900`);
+      if (layoutSame) console.log(`  exam/practice board dimensions and padding unchanged, header no taller and no overflow vs ${BASELINE_REF} at 320x568, 375x667, 390x844, 1280x900`);
     } else {
       for (const vp of Object.keys(current)) for (const kind of ['exam', 'practice']) {
         if (!current[vp][kind]) fail(`${kind} board not found at ${vp}`);
