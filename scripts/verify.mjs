@@ -846,7 +846,7 @@ console.log('8) Openings dataset (unified sides, beginner learning order, legacy
   if (!Array.isArray(openings) || openings.length === 0) fail('openings.json is empty');
 
   // Beginner-oriented learning sequence, approved for #23.
-  const expectedOrder = ['italian', 'scotch', 'london', 'queens-gambit', 'petrov', 'caro-kann', 'french', 'sicilian', 'slav'];
+  const expectedOrder = ['italian', 'spanish', 'scotch', 'london', 'queens-gambit', 'petrov', 'caro-kann', 'french', 'sicilian', 'slav'];
   const mainOpenings = openings.filter((o) => o.category === 'opening');
   const gotOrder = mainOpenings.map((o) => o.id);
   if (JSON.stringify(gotOrder) !== JSON.stringify(expectedOrder)) {
