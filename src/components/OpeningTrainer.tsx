@@ -63,6 +63,8 @@ export default function OpeningTrainer({
   const [usedHint, setUsedHint] = useState<boolean>(false);
   const [mistakes, setMistakes] = useState<number>(0);
   const [feedback, setFeedback] = useState<Feedback>(null);
+  // Study move navigation: true while the learner is parked on an opponent-to-move position via Prev/Next/strip.
+  const [manualBrowse, setManualBrowse] = useState<boolean>(false);
 
   const timers = useRef<number[]>([]);
   const clearTimers = () => {
@@ -120,6 +122,7 @@ export default function OpeningTrainer({
     setUsedHint(false);
     setMistakes(0);
     setFeedback(null);
+    setManualBrowse(false);
     playOpponentIfNeeded(c, 0, targetMode, 0, false);
   }, [mode, playOpponentIfNeeded]);
 
@@ -127,6 +130,37 @@ export default function OpeningTrainer({
     resetLine(mode);
     return clearTimers;
   }, [line.id, mode, resetLine]);
+
+  // ---- Study move navigation (both sides, every half-move of the chosen line) ----
+  const goToPly = useCallback((target: number) => {
+    if (mode !== 'study') return;
+    // Manual stepping always wins over a pending opponent auto-reply.
+    clearTimers();
+    const target_ = Math.max(0, Math.min(line.moves.length, target));
+    const c = new Chess();
+    let last: { from: string; to: string } | null = null;
+    for (let i = 0; i < target_; i++) {
+      const mv = c.move(line.moves[i].san);
+      if (mv) last = { from: mv.from, to: mv.to };
+    }
+    gameRef.current = c;
+    setFen(c.fen());
+    setPly(target_);
+    setLastMove(last);
+    setShowHint(false);
+    setFeedback(null);
+    if (target_ >= line.moves.length) {
+      setManualBrowse(false);
+      finishLine('study', mistakes, usedHint, line.id);
+    } else if (c.turn() !== side) {
+      // Stay on the opponent-to-move position; no auto-reply until the learner plays or restarts.
+      setPhase('opponent');
+      setManualBrowse(true);
+    } else {
+      setManualBrowse(false);
+      setPhase('player');
+    }
+  }, [mode, line, side, finishLine, mistakes, usedHint]);
 
   const expectedMoveDetail = useMemo(() => {
     if (phase !== 'player' || ply >= line.moves.length) return null;
@@ -183,6 +217,21 @@ export default function OpeningTrainer({
     return why ? { moveNum: formatMoveLabel(ply, line.moves[ply].san), text: why[lang] } : null;
   }, [lang, line.moves, phase, ply]);
 
+  // Manual browse on an opponent-to-move ply: explain the learner move that led to this position.
+  const browsedWhyText = useMemo(() => {
+    if (mode !== 'study' || !manualBrowse || phase !== 'opponent' || ply === 0) return null;
+    const i = ply - 1;
+    const why = line.moves[i]?.why;
+    return why ? { moveNum: formatMoveLabel(i, line.moves[i].san), text: why[lang] } : null;
+  }, [lang, line.moves, manualBrowse, mode, phase, ply]);
+
+  const startWhyText = useMemo(() => {
+    // Black openings at ply 0 (reached with Start/Prev): preview the idea of Black's first move.
+    if (mode !== 'study' || ply !== 0 || side !== 'b') return null;
+    const why = line.moves[1]?.why;
+    return why ? { moveNum: formatMoveLabel(1, line.moves[1].san), text: why[lang] } : null;
+  }, [lang, line.moves, mode, side, ply]);
+
   const activeWhyText = useMemo(() => {
     for (let i = ply - 1; i >= 0; i--) {
       const isPlayerPly = (side === 'w' && i % 2 === 0) || (side === 'b' && i % 2 === 1);
@@ -234,7 +283,9 @@ export default function OpeningTrainer({
   const statusText = phase === 'done'
     ? (mode === 'study' ? t('openings_doneStudy') : t(drillResultKey(drillOutcome), { n: mistakes }))
     : phase === 'opponent'
-      ? t('play_opponentMoving')
+      ? (mode === 'study' && manualBrowse
+        ? (ply === 0 ? t('openings_navStartPosition') : t('openings_navAfterMove', { move: formatMoveLabel(ply - 1, line.moves[ply - 1].san) }))
+        : t('play_opponentMoving'))
       : mode === 'study' && phase === 'player' && studyTurnText
         ? studyTurnText
       : feedback?.kind === 'ok'
@@ -300,7 +351,7 @@ export default function OpeningTrainer({
 
       <div className="opening-trainer-grid">
         <div className="opening-board-col">
-          <div className="board-wrap">
+          <div className="board-wrap" data-fen={fen} data-ply={ply}>
             <Board
               fen={fen}
               orientation={side}
@@ -311,9 +362,45 @@ export default function OpeningTrainer({
               onMove={onMove}
             />
           </div>
+          {mode === 'study' && (
+            <div className="study-nav" role="group" aria-label={t('openings_navLabel')} data-ply={ply}>
+              <button
+                type="button"
+                className="study-nav-btn study-nav-start"
+                onClick={() => goToPly(0)}
+                disabled={ply === 0}
+                aria-label={t('openings_navStart')}
+                title={t('openings_navStart')}
+              >
+                <span aria-hidden="true">⏮</span>
+              </button>
+              <button
+                type="button"
+                className="study-nav-btn study-nav-prev"
+                onClick={() => goToPly(ply - 1)}
+                disabled={ply === 0}
+                aria-label={t('openings_navPrev')}
+                title={t('openings_navPrev')}
+              >
+                <span aria-hidden="true">◀</span> <span className="study-nav-text">{t('openings_navPrev')}</span>
+              </button>
+              <span className="study-nav-count" aria-live="polite">{ply}/{line.moves.length}</span>
+              <button
+                type="button"
+                className="study-nav-btn study-nav-next"
+                onClick={() => goToPly(ply + 1)}
+                disabled={ply >= line.moves.length}
+                aria-label={t('openings_navNext')}
+                title={t('openings_navNext')}
+              >
+                <span className="study-nav-text">{t('openings_navNext')}</span> <span aria-hidden="true">▶</span>
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="opening-side-panel">
+          <div className="opening-status-row">
           <div data-guided={mode === 'study' && phase === 'player' && guidedMoveLabel ? 'true' : undefined} className={`turn-banner opening-status ${
             phase === 'done' ? 'is-good'
             : feedback?.kind === 'wrong' ? 'is-bad'
@@ -322,11 +409,22 @@ export default function OpeningTrainer({
           }`}>
             {statusText}
           </div>
+          {mode === 'drill' && phase !== 'done' && (
+            <button
+              type="button"
+              className="btn btn-secondary drill-hint-btn"
+              disabled={phase !== 'player'}
+              onClick={() => { setShowHint(true); setUsedHint(true); }}
+            >
+              {t('openings_hint')}
+            </button>
+          )}
+          </div>
 
           {mode === 'study' && (() => {
-            const shownWhy = upcomingWhyText ?? activeWhyText;
+            const shownWhy = upcomingWhyText ?? browsedWhyText ?? startWhyText ?? activeWhyText;
             return (
-            <div className="why-box" data-why={upcomingWhyText ? 'upcoming' : activeWhyText ? 'played' : 'none'}>
+            <div className="why-box" data-why={upcomingWhyText ? 'upcoming' : browsedWhyText ? 'browsed' : startWhyText ? 'start' : activeWhyText ? 'played' : 'none'}>
               <div className="why-box-label">
                 {shownWhy ? `${t('openings_whyTitle')} · ${shownWhy.moveNum}` : t('openings_whyTitle')}
               </div>
@@ -345,9 +443,18 @@ export default function OpeningTrainer({
                   const numPrefix = i % 2 === 0 ? `${Math.floor(i / 2) + 1}. ` : '';
                   const cls = i < ply - 1 ? 'mv played' : i === ply - 1 ? 'mv cur' : i === ply ? 'mv next-target' : 'mv upcoming';
                   return (
-                    <span key={i} className={cls}>
+                    <button
+                      key={i}
+                      type="button"
+                      className={cls + ' mv-btn'}
+                      data-move-index={i}
+                      aria-current={i === ply - 1 ? 'step' : undefined}
+                      aria-label={t('openings_navGoToMove', { move: formatMoveLabel(i, mv.san) })}
+                      title={t('openings_navGoToMove', { move: formatMoveLabel(i, mv.san) })}
+                      onClick={() => goToPly(i + 1)}
+                    >
                       {numPrefix}{mv.san}
-                    </span>
+                    </button>
                   );
                 })}
               </div>
@@ -392,14 +499,16 @@ export default function OpeningTrainer({
             ) : (
               <>
                 <div className="opening-controls-row">
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    disabled={phase !== 'player'}
-                    onClick={() => { setShowHint(true); setUsedHint(true); }}
-                  >
-                    {t('openings_hint')}
-                  </button>
+                  {mode === 'study' && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      disabled={phase !== 'player'}
+                      onClick={() => { setShowHint(true); setUsedHint(true); }}
+                    >
+                      {t('openings_hint')}
+                    </button>
+                  )}
                   <button type="button" className="btn btn-secondary" onClick={() => resetLine(mode)}>
                     {t('openings_restartLine')}
                   </button>

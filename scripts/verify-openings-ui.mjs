@@ -184,7 +184,7 @@ try {
           }
           if (hintOnFirst && !hinted) {
             hinted = true;
-            await page.ev(`Array.from(document.querySelectorAll('.opening-controls button')).find(b => !b.disabled && b.classList.contains('btn-secondary'))?.click()`);
+            await page.ev(`Array.from(document.querySelectorAll('.drill-hint-btn'))[0]?.click()`);
             await sleep(80);
           }
           const mv = new Chess(c.fen()); const m = mv.move(san);
@@ -342,6 +342,30 @@ try {
       console.log(`  board top/bottom ${vp}: ${rows.join(', ')}`);
     }
     console.log(`  mobile geometry: ${metrics.length} checks (4 langs × 8 viewports), all boards fully above the fold, 0 overflow`);
+
+    // ---------- 3b) Drill Hint reachable without scrolling on iPhone (Issue #18 follow-up) ----------
+    let hintChecks = 0;
+    for (const lang of ['nl', 'en', 'de', 'ru']) {
+      for (const card of [italian, openings.find((o) => o.id === 'queens-gambit'), openings.find((o) => o.id === 'sicilian')]) {
+        await openCatalog(lang);
+        await openCard(card.title[lang], 'drill', card.id === 'italian' ? 'w' : 'b');
+        for (const [w, h] of [[390, 844], [320, 568], [402, 874]]) {
+          await page.viewport(w, h);
+          const m = await page.ev(`(() => { const hs = Array.from(document.querySelectorAll('.drill-hint-btn')); const b = document.querySelector('.opening-trainer .board-wrap').getBoundingClientRect(); const r = hs[0]?.getBoundingClientRect(); return { n: hs.length, top: r ? r.top + scrollY : null, bottom: r ? r.bottom + scrollY : null, boardTop: b.top + scrollY, nav: !!document.querySelector('.study-nav'), arrows: document.querySelectorAll('.opening-trainer .board [data-arrow-from]').length, vh: innerHeight, sy: scrollY, ov: document.documentElement.scrollWidth > innerWidth }; })()`);
+          hintChecks++;
+          const tag = `drill hint ${lang} ${card.id} ${w}x${h}`;
+          if (m.n !== 1) fail(`${tag}: expected exactly one Hint button, found ${m.n}`);
+          else {
+            if (m.bottom > m.vh + 0.5 || m.top < -0.5) fail(`${tag}: Hint button ${Math.round(m.top)}-${Math.round(m.bottom)} not fully within viewport ${m.vh}`);
+            if (m.bottom > m.boardTop + 0.5) fail(`${tag}: Hint button is not above the board`);
+          }
+          if (m.nav) fail(`${tag}: Study navigation visible in Drill`);
+          if (m.arrows) fail(`${tag}: Drill arrow shown without Hint`);
+          if (m.ov) fail(`${tag}: horizontal overflow`);
+        }
+      }
+    }
+    console.log(`  drill Hint placement: ${hintChecks} checks (4 langs × 3 cards × 390x844/320x568/402x874), single Hint above the board and fully visible without scrolling`);
 
     // ---------- 4) exam / practice layout vs origin/main ----------
     const measurePlay = async (p, url) => {
