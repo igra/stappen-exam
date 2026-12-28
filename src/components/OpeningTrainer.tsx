@@ -1,0 +1,392 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Chess } from 'chess.js';
+import Board from './Board';
+import type { Arrow, BoardMove } from './Board';
+import { useI18n } from '../i18n/I18nContext';
+import type { Opening, OpeningMode } from '../lib/openingsTypes';
+import type { OpeningsProgress } from '../lib/openingsStorage';
+import { drillMarksCompleted, drillResult, drillResultKey } from '../lib/openingsDrill';
+
+interface Props {
+  opening: Opening;
+  initialMode: OpeningMode;
+  initialLineIndex: number;
+  progress: OpeningsProgress;
+  onBack: () => void;
+  onLineCompleted: (lineId: string) => void;
+  onLineStudied: (lineId: string) => void;
+}
+
+type Phase = 'opponent' | 'player' | 'done';
+type Feedback = { kind: 'ok'; moveLabel: string } | { kind: 'wrong' } | null;
+
+const OPPONENT_DELAY = 380;
+
+function formatMoveLabel(index: number, san: string): string {
+  const num = Math.floor(index / 2) + 1;
+  return index % 2 === 0 ? `${num}. ${san}` : `${num}... ${san}`;
+}
+
+export default function OpeningTrainer({
+  opening,
+  initialMode,
+  initialLineIndex,
+  progress,
+  onBack,
+  onLineCompleted,
+  onLineStudied,
+}: Props) {
+  const { lang, t } = useI18n();
+  const [mode, setMode] = useState<OpeningMode>(initialMode);
+  const [lineIdx, setLineIdx] = useState<number>(() =>
+    Math.min(Math.max(0, initialLineIndex), opening.lines.length - 1),
+  );
+
+  const line = opening.lines[lineIdx] ?? opening.lines[0];
+  const completedSet = useMemo(() => new Set(progress.completedLines), [progress.completedLines]);
+
+  const onLineCompletedRef = useRef(onLineCompleted);
+  const onLineStudiedRef = useRef(onLineStudied);
+  onLineCompletedRef.current = onLineCompleted;
+  onLineStudiedRef.current = onLineStudied;
+
+  const gameRef = useRef<Chess>(new Chess());
+  const [fen, setFen] = useState<string>(() => new Chess().fen());
+  const [ply, setPly] = useState<number>(0);
+  const [phase, setPhase] = useState<Phase>('player');
+  const [lastMove, setLastMove] = useState<{ from: string; to: string } | null>(null);
+  const [showHint, setShowHint] = useState<boolean>(false);
+  const [usedHint, setUsedHint] = useState<boolean>(false);
+  const [mistakes, setMistakes] = useState<number>(0);
+  const [feedback, setFeedback] = useState<Feedback>(null);
+
+  const timers = useRef<number[]>([]);
+  const clearTimers = () => {
+    timers.current.forEach((id) => clearTimeout(id));
+    timers.current = [];
+  };
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  };
+
+  const finishLine = useCallback((curMode: OpeningMode, curMistakes: number, curUsedHint: boolean, lineId: string) => {
+    setPhase('done');
+    setShowHint(false);
+    if (curMode === 'study') {
+      onLineStudiedRef.current(lineId);
+    } else if (drillMarksCompleted(curMistakes, curUsedHint)) {
+      onLineCompletedRef.current(lineId);
+    }
+  }, []);
+
+  const playOpponentIfNeeded = useCallback((chess: Chess, nextPly: number, curMode: OpeningMode, curMistakes: number, curUsedHint: boolean) => {
+    if (nextPly >= line.moves.length) {
+      finishLine(curMode, curMistakes, curUsedHint, line.id);
+      return;
+    }
+    if (chess.turn() !== opening.side) {
+      setPhase('opponent');
+      later(() => {
+        const expected = line.moves[nextPly];
+        const mv = chess.move(expected.san);
+        if (!mv) return;
+        setFen(chess.fen());
+        setLastMove({ from: mv.from, to: mv.to });
+        const afterPly = nextPly + 1;
+        setPly(afterPly);
+        if (afterPly >= line.moves.length) {
+          finishLine(curMode, curMistakes, curUsedHint, line.id);
+        } else {
+          setPhase('player');
+        }
+      }, OPPONENT_DELAY);
+    } else {
+      setPhase('player');
+    }
+  }, [finishLine, line, opening.side]);
+
+  const resetLine = useCallback((targetMode: OpeningMode = mode) => {
+    clearTimers();
+    const c = new Chess();
+    gameRef.current = c;
+    setFen(c.fen());
+    setPly(0);
+    setLastMove(null);
+    setShowHint(false);
+    setUsedHint(false);
+    setMistakes(0);
+    setFeedback(null);
+    playOpponentIfNeeded(c, 0, targetMode, 0, false);
+  }, [mode, playOpponentIfNeeded]);
+
+  useEffect(() => {
+    resetLine(mode);
+    return clearTimers;
+  }, [line.id, mode, resetLine]);
+
+  const expectedMoveDetail = useMemo(() => {
+    if (phase !== 'player' || ply >= line.moves.length) return null;
+    const tmp = new Chess(fen);
+    try {
+      const m = tmp.move(line.moves[ply].san);
+      return m ? { from: m.from, to: m.to, san: m.san } : null;
+    } catch {
+      return null;
+    }
+  }, [fen, line.moves, phase, ply]);
+
+  const onMove = (bm: BoardMove) => {
+    if (phase !== 'player' || ply >= line.moves.length) return;
+    const c = gameRef.current;
+    const expected = line.moves[ply];
+
+    const probe = new Chess(c.fen());
+    let played;
+    try {
+      played = probe.move({ from: bm.from, to: bm.to, promotion: bm.promotion ?? 'q' });
+    } catch {
+      return;
+    }
+    if (!played) return;
+
+    const expProbe = new Chess(c.fen());
+    const expMove = expProbe.move(expected.san);
+    const isMatch = !!expMove && played.from === expMove.from && played.to === expMove.to && (played.promotion ?? '') === (expMove.promotion ?? '');
+
+    if (!isMatch) {
+      setMistakes((n) => n + 1);
+      setFeedback({ kind: 'wrong' });
+      return;
+    }
+
+    const mv = c.move(expected.san);
+    if (!mv) return;
+    setFen(c.fen());
+    setLastMove({ from: mv.from, to: mv.to });
+    setShowHint(false);
+    setFeedback({ kind: 'ok', moveLabel: formatMoveLabel(ply, mv.san) });
+
+    const nextPly = ply + 1;
+    setPly(nextPly);
+    playOpponentIfNeeded(c, nextPly, mode, mistakes, usedHint);
+  };
+
+  // Always derive active "Why this move" from the last played player move so language switches update immediately
+  const activeWhyText = useMemo(() => {
+    for (let i = ply - 1; i >= 0; i--) {
+      const isPlayerPly = (opening.side === 'w' && i % 2 === 0) || (opening.side === 'b' && i % 2 === 1);
+      if (isPlayerPly && line.moves[i]?.why) {
+        return {
+          moveNum: formatMoveLabel(i, line.moves[i].san),
+          text: line.moves[i].why![lang],
+        };
+      }
+    }
+    return null;
+  }, [lang, line.moves, opening.side, ply]);
+
+  const arrows: Arrow[] = [];
+  const highlights: Record<string, string> = {};
+  if (showHint && expectedMoveDetail) {
+    arrows.push({ from: expectedMoveDetail.from, to: expectedMoveDetail.to, color: 'rgba(21,128,61,0.85)' });
+    highlights[expectedMoveDetail.from] = 'rgba(21,128,61,0.28)';
+  }
+
+  const totalPlayerMoves = useMemo(
+    () => line.moves.filter((_, i) => (opening.side === 'w' ? i % 2 === 0 : i % 2 === 1)).length,
+    [line.moves, opening.side],
+  );
+  const donePlayerMoves = useMemo(
+    () => line.moves.slice(0, ply).filter((_, i) => (opening.side === 'w' ? i % 2 === 0 : i % 2 === 1)).length,
+    [line.moves, opening.side, ply],
+  );
+  const pct = totalPlayerMoves > 0 ? Math.round((donePlayerMoves / totalPlayerMoves) * 100) : 0;
+
+  const hasNextLine = lineIdx < opening.lines.length - 1;
+  const goNextLine = () => {
+    if (hasNextLine) setLineIdx(lineIdx + 1);
+    else setLineIdx(0);
+  };
+
+  const drillOutcome = drillResult(mistakes, usedHint);
+  const cleanDrillDone = phase === 'done' && mode === 'drill' && drillOutcome === 'clean';
+
+  const statusText = phase === 'done'
+    ? (mode === 'study' ? t('openings_doneStudy') : t(drillResultKey(drillOutcome), { n: mistakes }))
+    : phase === 'opponent'
+      ? t('play_opponentMoving')
+      : feedback?.kind === 'ok'
+        ? t('openings_goodMove', { move: feedback.moveLabel })
+        : feedback?.kind === 'wrong'
+          ? (mode === 'study' ? t('openings_wrongStudy') : t('openings_wrongDrill'))
+          : opening.side === 'w' ? t('openings_yourTurnWhite') : t('openings_yourTurnBlack');
+
+  return (
+    <main className="container opening-trainer">
+      <div className="opening-trainer-top">
+        <div className="opening-trainer-head">
+          <button type="button" className="link-btn opening-back" onClick={onBack}>
+            ← {t('openings_back')}
+          </button>
+          <div className="segmented opening-mode-toggle" role="group" aria-label={t('openings_modeLabel')}>
+            <button type="button" className={mode === 'study' ? 'active' : ''} onClick={() => setMode('study')} aria-pressed={mode === 'study'}>
+              {t('openings_modeStudy')}
+            </button>
+            <button type="button" className={mode === 'drill' ? 'active' : ''} onClick={() => setMode('drill')} aria-pressed={mode === 'drill'}>
+              {t('openings_modeDrill')}
+            </button>
+          </div>
+        </div>
+
+        <h1 className="opening-trainer-title">
+          {opening.title[lang]}
+          <span className={`side-pill ${opening.side === 'w' ? 'side-w' : 'side-b'}`}>
+            {opening.side === 'w' ? t('openings_sideWhite') : t('openings_sideBlack')}
+          </span>
+        </h1>
+
+        {opening.lines.length > 1 && (
+          <div className="opening-line-tabs" role="tablist" aria-label={t('openings_linesLabel')}>
+            {opening.lines.map((l, idx) => {
+              const isDone = completedSet.has(l.id);
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === lineIdx}
+                  className={`chip opening-line-tab ${idx === lineIdx ? 'active' : ''} ${isDone ? 'is-done' : ''}`}
+                  onClick={() => setLineIdx(idx)}
+                >
+                  {l.title[lang]} {isDone ? '✓' : ''}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="opening-sub-meta">
+          <span>{t('openings_lineOf', { n: lineIdx + 1, total: opening.lines.length })} · {line.title[lang]}</span>
+          <span>{t('openings_moveOf', { n: donePlayerMoves, total: totalPlayerMoves })}</span>
+        </div>
+        <div className="progress opening-trainer-progress">
+          <div className={`progress-bar ${phase === 'done' ? 'is-done' : ''}`} style={{ width: `${pct}%` }} />
+        </div>
+      </div>
+
+      <div className="opening-trainer-grid">
+        <div className="opening-board-col">
+          <div className="board-wrap">
+            <Board
+              fen={fen}
+              orientation={opening.side}
+              interactive={phase === 'player'}
+              lastMove={lastMove}
+              highlights={highlights}
+              arrows={arrows}
+              onMove={onMove}
+            />
+          </div>
+        </div>
+
+        <div className="opening-side-panel">
+          <div className={`turn-banner opening-status ${
+            phase === 'done' ? 'is-good'
+            : feedback?.kind === 'wrong' ? 'is-bad'
+            : feedback?.kind === 'ok' ? 'is-good'
+            : ''
+          }`}>
+            {statusText}
+          </div>
+
+          {mode === 'study' && (
+            <div className="why-box">
+              <div className="why-box-label">
+                {activeWhyText ? `${t('openings_whyTitle')} · ${activeWhyText.moveNum}` : t('openings_whyTitle')}
+              </div>
+              <p className="why-box-text">
+                {activeWhyText ? activeWhyText.text : t('openings_whyPrompt')}
+              </p>
+            </div>
+          )}
+
+          {mode === 'study' && (
+            <div className="moves-box">
+              <div className="moves-box-label">{t('openings_lineMoves')}</div>
+              <div className="moves-strip">
+                {line.moves.map((mv, i) => {
+                  const numPrefix = i % 2 === 0 ? `${Math.floor(i / 2) + 1}. ` : '';
+                  const cls = i < ply - 1 ? 'mv played' : i === ply - 1 ? 'mv cur' : i === ply ? 'mv next-target' : 'mv upcoming';
+                  return (
+                    <span key={i} className={cls}>
+                      {numPrefix}{mv.san}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {mode === 'drill' && phase !== 'done' && (
+            <div className="why-box drill-info-box">
+              <div className="why-box-label">{t('openings_modeDrill')}</div>
+              <p className="why-box-text">{t('openings_drillHint')}</p>
+              {mistakes > 0 && (
+                <div className="drill-mistakes">{t('openings_mistakesCount', { n: mistakes })}</div>
+              )}
+            </div>
+          )}
+
+          <div className="opening-controls">
+            {phase === 'done' ? (
+              <>
+                {mode === 'study' && (
+                  <button type="button" className="btn btn-primary" onClick={() => setMode('drill')}>
+                    {t('openings_tryDrill')}
+                  </button>
+                )}
+                {mode === 'drill' && !cleanDrillDone && (
+                  <button type="button" className="btn btn-primary" onClick={() => resetLine('drill')}>
+                    {mistakes === 0 && usedHint ? t('openings_retryNoHint') : t('openings_retryClean')}
+                  </button>
+                )}
+                {opening.lines.length > 1 && (
+                  <button type="button" className={cleanDrillDone ? 'btn btn-primary' : 'btn btn-secondary'} onClick={goNextLine}>
+                    {hasNextLine ? t('openings_nextLine') : t('openings_firstLine')}
+                  </button>
+                )}
+                <button type="button" className="btn btn-secondary" onClick={() => resetLine(mode)}>
+                  {t('openings_restartLine')}
+                </button>
+                <button type="button" className="btn btn-ghost" onClick={onBack}>
+                  {t('openings_back')}
+                </button>
+              </>
+            ) : (
+              <>
+                <div className="opening-controls-row">
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    disabled={phase !== 'player'}
+                    onClick={() => { setShowHint(true); setUsedHint(true); }}
+                  >
+                    {t('openings_hint')}
+                  </button>
+                  <button type="button" className="btn btn-secondary" onClick={() => resetLine(mode)}>
+                    {t('openings_restartLine')}
+                  </button>
+                </div>
+                {opening.lines.length > 1 && (
+                  <button type="button" className="btn btn-ghost" onClick={goNextLine}>
+                    {hasNextLine ? t('openings_nextLine') : t('openings_firstLine')} →
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
