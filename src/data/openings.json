@@ -871,6 +871,149 @@
           ]
         },
         {
+          "id": "spanish-w-chigorin",
+          "title": {
+            "nl": "Gesloten Spaans: pionnencentrum (Tsjigorin)",
+            "en": "Closed Spanish: pawn center (Chigorin)",
+            "de": "Geschlossenes Spanisch: Bauernzentrum (Tschigorin)",
+            "ru": "Закрытая испанка: пешечный центр (Чигорин)"
+          },
+          "moves": [
+            {
+              "san": "e4",
+              "why": {
+                "nl": "Neemt het centrum.",
+                "en": "Claims the center.",
+                "de": "Besetzt das Zentrum.",
+                "ru": "Занимает центр."
+              }
+            },
+            {
+              "san": "e5"
+            },
+            {
+              "san": "Nf3",
+              "why": {
+                "nl": "Ontwikkelt het paard en valt e5 aan.",
+                "en": "Develops the knight and attacks e5.",
+                "de": "Entwickelt den Springer und greift e5 an.",
+                "ru": "Развивает коня и нападает на e5."
+              }
+            },
+            {
+              "san": "Nc6"
+            },
+            {
+              "san": "Bb5",
+              "why": {
+                "nl": "Ontwikkelt de loper en zet druk op Pc6, dat e5 verdedigt.",
+                "en": "Develops the bishop and pressures the c6-knight, which defends e5.",
+                "de": "Entwickelt den Läufer und setzt Sc6 unter Druck, der e5 deckt.",
+                "ru": "Развивает слона и давит на коня c6, защищающего e5."
+              }
+            },
+            {
+              "san": "a6"
+            },
+            {
+              "san": "Ba4",
+              "why": {
+                "nl": "Behoudt de loper en de druk op c6.",
+                "en": "Keeps the bishop and its pressure on c6.",
+                "de": "Behält den Läufer und den Druck auf c6.",
+                "ru": "Сохраняет слона и давление на c6."
+              }
+            },
+            {
+              "san": "Nf6"
+            },
+            {
+              "san": "O-O",
+              "why": {
+                "nl": "Brengt de koning in veiligheid.",
+                "en": "Brings the king to safety.",
+                "de": "Bringt den König in Sicherheit.",
+                "ru": "Уводит короля в безопасность."
+              }
+            },
+            {
+              "san": "Be7"
+            },
+            {
+              "san": "Re1",
+              "why": {
+                "nl": "Verdedigt e4 met de toren.",
+                "en": "Protects e4 with the rook.",
+                "de": "Deckt e4 mit dem Turm.",
+                "ru": "Защищает пешку e4 ладьёй."
+              }
+            },
+            {
+              "san": "b5"
+            },
+            {
+              "san": "Bb3",
+              "why": {
+                "nl": "Behoudt de loper op een actieve diagonaal.",
+                "en": "Preserves the bishop on an active diagonal.",
+                "de": "Behält den Läufer auf einer aktiven Diagonale.",
+                "ru": "Сохраняет слона на активной диагонали."
+              }
+            },
+            {
+              "san": "d6"
+            },
+            {
+              "san": "c3",
+              "why": {
+                "nl": "Bereidt d4 voor om een sterk pionnencentrum te bouwen.",
+                "en": "Prepares d4 to build a strong pawn center.",
+                "de": "Bereitet d4 für ein starkes Bauernzentrum vor.",
+                "ru": "Готовит d4, чтобы построить сильный пешечный центр."
+              }
+            },
+            {
+              "san": "O-O"
+            },
+            {
+              "san": "h3",
+              "why": {
+                "nl": "Voorkomt ...Lg4 met penning van het paard en bereidt het centrum voor.",
+                "en": "Prevents ...Bg4 pinning the knight and prepares the center.",
+                "de": "Verhindert ...Lg4 mit Fesselung des Springers und bereitet das Zentrum vor.",
+                "ru": "Предотвращает ...Сg4 со связкой коня и готовит игру в центре."
+              }
+            },
+            {
+              "san": "Na5"
+            },
+            {
+              "san": "Bc2",
+              "why": {
+                "nl": "Behoudt de loper voor spel op de koningsvleugel.",
+                "en": "Preserves the bishop for play toward the kingside.",
+                "de": "Behält den Läufer für das Spiel am Königsflügel.",
+                "ru": "Сохраняет слона для игры на королевском фланге."
+              }
+            },
+            {
+              "san": "c5"
+            },
+            {
+              "san": "d4",
+              "why": {
+                "nl": "De belangrijke centrumzet: c3 steunt d4 en bouwt het pionnencentrum e4–d4.",
+                "en": "The key central advance: c3 supports d4, building the e4–d4 pawn center.",
+                "de": "Der zentrale Vorstoß: c3 stützt d4 und bildet das Bauernzentrum e4–d4.",
+                "ru": "Главный удар в центре: c3 поддерживает d4, образуя пешечный центр e4–d4."
+              }
+            },
+            {
+              "san": "Qc7"
+            }
+          ]
+        },
+        {
           "id": "spanish-w-berlin",
           "title": {
             "nl": "Berlijnse verdediging (4.d3)",
@@ -1079,6 +1222,149 @@
                 "en": "Brings the king to safety.",
                 "de": "Rochiert und sichert den König.",
                 "ru": "Рокирует и обеспечивает безопасность короля."
+              }
+            }
+          ]
+        },
+        {
+          "id": "spanish-b-chigorin",
+          "title": {
+            "nl": "Gesloten Spaans: pionnencentrum (Tsjigorin)",
+            "en": "Closed Spanish: pawn center (Chigorin)",
+            "de": "Geschlossenes Spanisch: Bauernzentrum (Tschigorin)",
+            "ru": "Закрытая испанка: пешечный центр (Чигорин)"
+          },
+          "moves": [
+            {
+              "san": "e4"
+            },
+            {
+              "san": "e5",
+              "why": {
+                "nl": "Betwist het centrum.",
+                "en": "Contests the center.",
+                "de": "Kämpft um das Zentrum.",
+                "ru": "Борется за центр."
+              }
+            },
+            {
+              "san": "Nf3"
+            },
+            {
+              "san": "Nc6",
+              "why": {
+                "nl": "Ontwikkelt en verdedigt de e5-pion.",
+                "en": "Develops and defends the e5-pawn.",
+                "de": "Entwickelt und schützt den Bauern e5.",
+                "ru": "Развивает коня и защищает пешку e5."
+              }
+            },
+            {
+              "san": "Bb5"
+            },
+            {
+              "san": "a6",
+              "why": {
+                "nl": "Dwingt de loper tot een keuze.",
+                "en": "Asks the bishop to choose its square.",
+                "de": "Zwingt den Läufer zur Entscheidung.",
+                "ru": "Заставляет слона определиться."
+              }
+            },
+            {
+              "san": "Ba4"
+            },
+            {
+              "san": "Nf6",
+              "why": {
+                "nl": "Ontwikkelt en valt e4 aan.",
+                "en": "Develops and attacks e4.",
+                "de": "Entwickelt und greift e4 an.",
+                "ru": "Развивает коня и нападает на e4."
+              }
+            },
+            {
+              "san": "O-O"
+            },
+            {
+              "san": "Be7",
+              "why": {
+                "nl": "Ontwikkelt de loper en bereidt de rokade voor.",
+                "en": "Develops the bishop and prepares castling.",
+                "de": "Entwickelt den Läufer und bereitet die Rochade vor.",
+                "ru": "Развивает слона и готовит рокировку."
+              }
+            },
+            {
+              "san": "Re1"
+            },
+            {
+              "san": "b5",
+              "why": {
+                "nl": "Wint ruimte en verdrijft de loper.",
+                "en": "Gains space and drives the bishop back.",
+                "de": "Gewinnt Raum und vertreibt den Läufer.",
+                "ru": "Захватывает пространство и оттесняет слона."
+              }
+            },
+            {
+              "san": "Bb3"
+            },
+            {
+              "san": "d6",
+              "why": {
+                "nl": "Steunt e5 en opent de loper c8.",
+                "en": "Supports e5 and opens the c8-bishop.",
+                "de": "Stützt e5 und öffnet dem Läufer c8 die Diagonale.",
+                "ru": "Укрепляет e5 и открывает слона c8."
+              }
+            },
+            {
+              "san": "c3"
+            },
+            {
+              "san": "O-O",
+              "why": {
+                "nl": "Rokeert veilig en brengt de koningsvleugel in veiligheid.",
+                "en": "Brings the king to safety.",
+                "de": "Rochiert und sichert den König.",
+                "ru": "Рокирует и обеспечивает безопасность короля."
+              }
+            },
+            {
+              "san": "h3"
+            },
+            {
+              "san": "Na5",
+              "why": {
+                "nl": "Valt de loper op b3 aan en maakt de c-pion vrij.",
+                "en": "Attacks the bishop on b3 and frees the c-pawn.",
+                "de": "Greift den Läufer b3 an und macht den c-Bauern frei.",
+                "ru": "Нападает на слона b3 и освобождает путь пешке c."
+              }
+            },
+            {
+              "san": "Bc2"
+            },
+            {
+              "san": "c5",
+              "why": {
+                "nl": "Wint ruimte en bestrijdt het geplande d4 van wit.",
+                "en": "Gains space and challenges White’s planned d4.",
+                "de": "Gewinnt Raum und bekämpft den geplanten Vorstoß d4.",
+                "ru": "Захватывает пространство и противодействует продвижению d4."
+              }
+            },
+            {
+              "san": "d4"
+            },
+            {
+              "san": "Qc7",
+              "why": {
+                "nl": "Steunt d6 en houdt de reactie op de centrumspanning flexibel.",
+                "en": "Supports d6 and prepares a flexible response to the central tension.",
+                "de": "Deckt d6 und lässt die Reaktion auf die Spannung im Zentrum offen.",
+                "ru": "Поддерживает d6 и сохраняет гибкость в борьбе за центр."
               }
             }
           ]
