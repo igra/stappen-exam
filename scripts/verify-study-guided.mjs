@@ -187,7 +187,7 @@ try {
         const wantTurn = T[lang][op.side === 'w' ? 'openings_yourTurnWhite' : 'openings_yourTurnBlack'];
         if (s.status !== wantTurn) fail('drill ' + op.id + ' ' + lang + ': status "' + s.status + '" != "' + wantTurn + '"');
         // explicit Hint reveals the arrow
-        await ev("Array.from(document.querySelectorAll('.opening-controls button')).find(b => b.textContent.trim() === " + JSON.stringify(T[lang].openings_hint) + ")?.click()");
+        await ev("Array.from(document.querySelectorAll('.drill-hint-btn')).find(b => b.textContent.trim() === " + JSON.stringify(T[lang].openings_hint) + ")?.click()");
         await sleep(120);
         s = await state();
         if (s.arrows.length !== 1 || s.arrows[0] !== exp.from + exp.to) fail('drill ' + op.id + ' ' + lang + ': Hint did not reveal arrow ' + exp.from + exp.to + ' (' + JSON.stringify(s.arrows) + ')');

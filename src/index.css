@@ -593,7 +593,7 @@ h1{font-weight:600;letter-spacing:-.01em}
 @media (max-width: 840px) and (orientation: portrait) {
   .opening-trainer.is-study .opening-trainer-grid { display: flex; flex-direction: column; }
   .opening-trainer.is-study .opening-side-panel { display: contents; }
-  .opening-trainer.is-study .opening-status { order: 1; }
+  .opening-trainer.is-study .opening-status-row { order: 1; }
   .opening-trainer.is-study .why-box { order: 2; }
   .opening-trainer.is-study .opening-board-col { order: 3; }
   .opening-trainer.is-study .moves-box { order: 4; }
@@ -638,4 +638,68 @@ h1{font-weight:600;letter-spacing:-.01em}
   .header-right .lang-switch { grid-area: language; justify-self: end; margin: 0; flex-shrink: 0; }
   .brand .brand-text { overflow-wrap: anywhere; }
   .brand .brand-icon { flex-shrink: 0; }
+}
+
+/* Study move navigation (Issue #18): compact Start / Previous / Next row directly under the board. Study only. */
+.opening-board-col { flex-direction: column; align-items: center; }
+.study-nav { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 480px; margin: 6px auto 0; }
+.study-nav-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 34px; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--text); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+}
+.study-nav-btn:disabled { opacity: 0.4; cursor: default; }
+.study-nav-start { padding: 4px 10px; }
+.study-nav-count { min-width: 44px; text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.moves-strip .mv-btn { border: 0; background: none; font: inherit; cursor: pointer; line-height: inherit; }
+.moves-strip .mv-btn.cur { background: var(--primary); color: #fff; }
+.moves-strip .mv-btn.next-target { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.moves-strip .mv-btn:hover { text-decoration: underline; }
+.moves-strip .mv-btn:focus-visible, .study-nav-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .study-nav { margin-top: 5px; gap: 5px; }
+  .study-nav-btn { min-height: 32px; padding: 3px 10px; font-size: 0.84rem; }
+}
+
+/* Short 320x568-class phones: tighten vertical spacing above the Study board so every opening
+   (including long two-line Russian titles) keeps the whole board on the first screen. */
+@media (max-width: 360px) and (max-height: 600px) and (orientation: portrait) {
+  .opening-trainer { padding-top: 2px; }
+  .opening-trainer-top { gap: 3px; margin-bottom: 4px; }
+  .opening-trainer.is-study .opening-trainer-grid { gap: 4px; }
+  .opening-trainer.is-study .opening-status { padding: 5px 10px; }
+  .opening-trainer.is-study .why-box { padding: 5px 10px; }
+  .opening-trainer.is-study .opening-board-col .board-wrap {
+    max-width: min(100%, max(200px, calc(100dvh - 384px))) !important;
+  }
+  .study-nav { margin-top: 4px; }
+  .study-nav-btn { min-height: 30px; }
+}
+
+/* Drill Hint (Issue #18 follow-up): one compact Hint button beside the turn prompt. */
+.opening-status-row { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.opening-status-row:has(.drill-hint-btn) { flex-direction: row; align-items: stretch; gap: 8px; }
+.opening-status-row .opening-status { flex: 1; min-width: 0; display: flex; align-items: center; }
+.drill-hint-btn { flex: 0 0 auto; align-self: stretch; padding: 6px 14px; white-space: nowrap; }
+
+/* Phones (portrait): Drill prompt + Hint sit directly above the board, reachable without scrolling. */
+@media (max-width: 840px) and (orientation: portrait) {
+  .opening-trainer.is-drill .opening-trainer-grid { display: flex; flex-direction: column; }
+  .opening-trainer.is-drill .opening-side-panel { display: contents; }
+  .opening-trainer.is-drill .opening-status-row { order: 1; width: 100%; }
+  .opening-trainer.is-drill .opening-board-col { order: 2; }
+  .opening-trainer.is-drill .drill-info-box { order: 3; width: 100%; }
+  .opening-trainer.is-drill .opening-controls { order: 4; width: 100%; }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .opening-trainer.is-drill .opening-trainer-grid { gap: 6px; }
+  .opening-trainer.is-drill .opening-status { padding: 6px 10px; font-size: 0.92rem; }
+  .drill-hint-btn { padding: 4px 12px; font-size: 0.88rem; }
+}
+@media (max-width: 360px) and (max-height: 600px) and (orientation: portrait) {
+  .opening-trainer.is-drill .opening-trainer-grid { gap: 4px; }
+  .opening-trainer.is-drill .opening-board-col .board-wrap {
+    max-width: min(100%, max(220px, calc(100dvh - 300px))) !important;
+  }
 }
