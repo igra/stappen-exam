@@ -65,7 +65,8 @@ for (const l of ['nl', 'en', 'de', 'ru']) {
 }
 
 // ---------- browser ----------
-const chromeBin = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
+const chromeBin = [process.env.CHROME_BIN, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => p && fs.existsSync(p));
+const extraChromeFlags = process.env.CHROME_FLAGS ? JSON.parse(process.env.CHROME_FLAGS) : [];
 if (!chromeBin) { fail('Chrome/Chromium not found for browser regression tests'); }
 if (!fs.existsSync(path.join(rootDir, 'dist/index.html'))) fail('dist/ missing — run npm run build before npm run verify');
 
@@ -123,7 +124,7 @@ try {
   if (chromeBin && fs.existsSync(path.join(rootDir, 'dist/index.html'))) {
     const PORT = 4193, CDP = 9243;
     const srv = serve(path.join(rootDir, 'dist'), PORT); procs.push(srv);
-    const chrome = spawn(chromeBin, ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', `--remote-debugging-port=${CDP}`, `--user-data-dir=${fs.mkdtempSync(path.join(os.tmpdir(), 'chrome-openings-'))}`, 'about:blank'], { stdio: 'ignore' });
+    const chrome = spawn(chromeBin, ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', ...extraChromeFlags, `--remote-debugging-port=${CDP}`, `--user-data-dir=${fs.mkdtempSync(path.join(os.tmpdir(), 'chrome-openings-'))}`, 'about:blank'], { stdio: 'ignore' });
     procs.push(chrome);
     await waitUrl(`http://127.0.0.1:${PORT}/`);
     await waitUrl(`http://127.0.0.1:${CDP}/json/list`);
@@ -280,6 +281,13 @@ try {
 
     // baseline: origin/main built in a temp git worktree
     let baseline = null;
+    const baselineDir = process.env.OPENINGS_BASELINE_DIR;
+    if (baselineDir) {
+      const bsrv = serve(path.resolve(baselineDir), 4194);
+      procs.push(bsrv);
+      await waitUrl('http://127.0.0.1:4194/');
+      baseline = await measurePlay(page, 'http://127.0.0.1:4194/');
+    } else {
     const wt = fs.mkdtempSync(path.join(os.tmpdir(), 'stappen-main-'));
     fs.rmSync(wt, { recursive: true, force: true });
     const g1 = spawnSync('git', ['worktree', 'add', '--detach', wt, BASELINE_REF], { cwd: rootDir, encoding: 'utf8' });
@@ -287,7 +295,7 @@ try {
       try {
         fs.symlinkSync(path.join(rootDir, 'node_modules'), path.join(wt, 'node_modules'), 'dir');
         const bld = spawnSync('npx', ['vite', 'build'], { cwd: wt, encoding: 'utf8' });
-        if (bld.status !== 0) fail('baseline ${BASELINE_REF} build failed');
+        if (bld.status !== 0) fail(`baseline ${BASELINE_REF} build failed`);
         else {
           const BPORT = 4194;
           const bsrv = serve(path.join(wt, 'dist'), BPORT);
@@ -299,7 +307,8 @@ try {
         spawnSync('git', ['worktree', 'remove', '--force', wt], { cwd: rootDir });
       }
     } else {
-      console.log('  note: ${BASELINE_REF} baseline unavailable, comparing exam/practice against stored reference');
+      console.log(`  note: ${BASELINE_REF} baseline unavailable; checking exam/practice board presence and overflow`);
+    }
     }
     let layoutSame = true;
     if (baseline) {
@@ -315,7 +324,7 @@ try {
     } else {
       for (const vp of Object.keys(current)) for (const kind of ['exam', 'practice']) {
         if (!current[vp][kind]) fail(`${kind} board not found at ${vp}`);
-        else if (current[vp][kind][3]) fail(`${kind} horizontal overflow at ${vp}`);
+        else if (current[vp][kind][5]) fail(`${kind} horizontal overflow at ${vp}`);
       }
     }
 
