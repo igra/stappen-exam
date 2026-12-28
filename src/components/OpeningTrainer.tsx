@@ -5,6 +5,7 @@ import type { Arrow, BoardMove } from './Board';
 import { useI18n } from '../i18n/I18nContext';
 import type { Opening, OpeningMode } from '../lib/openingsTypes';
 import type { OpeningsProgress } from '../lib/openingsStorage';
+import { drillMarksCompleted, drillResult, drillResultKey } from '../lib/openingsDrill';
 
 interface Props {
   opening: Opening;
@@ -73,7 +74,7 @@ export default function OpeningTrainer({
     setShowHint(false);
     if (curMode === 'study') {
       onLineStudiedRef.current(lineId);
-    } else if (curMistakes === 0 && !curUsedHint) {
+    } else if (drillMarksCompleted(curMistakes, curUsedHint)) {
       onLineCompletedRef.current(lineId);
     }
   }, []);
@@ -207,10 +208,11 @@ export default function OpeningTrainer({
     else setLineIdx(0);
   };
 
-  const cleanDrillDone = phase === 'done' && mode === 'drill' && mistakes === 0 && !usedHint;
+  const drillOutcome = drillResult(mistakes, usedHint);
+  const cleanDrillDone = phase === 'done' && mode === 'drill' && drillOutcome === 'clean';
 
   const statusText = phase === 'done'
-    ? (cleanDrillDone ? t('openings_doneClean') : mode === 'study' ? t('openings_doneStudy') : t('openings_doneWithMistakes', { n: mistakes }))
+    ? (mode === 'study' ? t('openings_doneStudy') : t(drillResultKey(drillOutcome), { n: mistakes }))
     : phase === 'opponent'
       ? t('play_opponentMoving')
       : feedback?.kind === 'ok'
@@ -345,7 +347,7 @@ export default function OpeningTrainer({
                 )}
                 {mode === 'drill' && !cleanDrillDone && (
                   <button type="button" className="btn btn-primary" onClick={() => resetLine('drill')}>
-                    {t('openings_retryClean')}
+                    {mistakes === 0 && usedHint ? t('openings_retryNoHint') : t('openings_retryClean')}
                   </button>
                 )}
                 {opening.lines.length > 1 && (

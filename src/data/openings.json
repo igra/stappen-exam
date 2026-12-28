@@ -176,10 +176,10 @@
           {
             "san": "c3",
             "why": {
-              "nl": "Houdt d4 onder controle en geeft de loper een terugtrekveld op b3.",
-              "en": "Controls d4 and gives the bishop a retreat square on b3.",
-              "de": "Kontrolliert d4 und schafft dem Läufer ein Rückzugsfeld auf b3.",
-              "ru": "Контролирует d4 и готовит слону уютное поле b3."
+              "nl": "Houdt d4 onder controle en maakt c2 vrij als terugtrekveld voor de loper.",
+              "en": "Controls d4 and frees c2 as a retreat square for the bishop.",
+              "de": "Kontrolliert d4 und macht c2 als Rückzugsfeld für den Läufer frei.",
+              "ru": "Контролирует d4 и освобождает поле c2 для отхода слона."
             }
           },
           {
@@ -188,10 +188,10 @@
           {
             "san": "Bb3",
             "why": {
-              "nl": "Haalt de loper uit de buurt van ...Na5 en behoudt druk op f7.",
-              "en": "Tucks the bishop away from ...Na5 while keeping pressure on f7.",
-              "de": "Zieht den Läufer vor ...Sa5 in Sicherheit und hält den Druck auf f7.",
-              "ru": "Заранее уводит слона от ...Кa5, сохраняя давление на f7."
+              "nl": "Houdt de loper op de diagonaal naar f7; vanaf b3 kan hij later terug naar c2.",
+              "en": "Keeps the bishop on the diagonal toward f7; from b3 it can later drop back to c2.",
+              "de": "Hält den Läufer auf der Diagonale nach f7; von b3 kann er später nach c2 zurück.",
+              "ru": "Оставляет слона на диагонали к f7; с b3 он при необходимости отойдёт на c2."
             }
           }
         ]
@@ -2292,10 +2292,10 @@
           {
             "san": "Qf3+",
             "why": {
-              "nl": "Geeft schaak en valt tegelijk het gepend paard op d5 aan.",
-              "en": "Gives check while double-attacking the pinned knight on d5.",
-              "de": "Gibt Schach und greift gleichzeitig den gefesselten Springer d5 an.",
-              "ru": "Даёт шах и одновременно атакует связанного коня d5."
+              "nl": "Geeft schaak en valt tegelijk het paard op d5 aan.",
+              "en": "Gives check and attacks the knight on d5 at the same time.",
+              "de": "Gibt Schach und greift gleichzeitig den Springer auf d5 an.",
+              "ru": "Даёт шах и одновременно атакует коня на d5."
             }
           }
         ]
@@ -2470,10 +2470,10 @@
           {
             "san": "d5",
             "why": {
-              "nl": "De enige zet! Blokkeert de c4-loper richting f7.",
-              "en": "The only move! Cuts off the c4 bishop’s diagonal to f7.",
-              "de": "Der einzige Zug! Unterbricht die Diagonale des Läufers c4 nach f7.",
-              "ru": "Единственный ход! Перекрывает диагональ слона c4 к полю f7."
+              "nl": "De hoofdverdediging: blokkeert de diagonaal van de loper op c4 naar f7.",
+              "en": "The main theoretical defense: blocks the c4 bishop’s diagonal to f7.",
+              "de": "Die theoretische Hauptverteidigung: unterbricht die Diagonale des Läufers c4 nach f7.",
+              "ru": "Главная теоретическая защита: перекрывает диагональ слона c4 к полю f7."
             }
           },
           {
