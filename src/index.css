@@ -313,6 +313,10 @@ h1{font-weight:600;letter-spacing:-.01em}
   .header-right .nav-btn{padding:4px 8px!important;font-size:.8rem!important}
   .header-right .lang-btn{padding:3px 6px}
 }
+/* Four languages (NL EN DE RU): keep the header row inside 320–350px screens */
+@media (max-width:350px){
+  .header-right .lang-btn{padding:3px 3px}
+}
 
 /* Compact play screen: inline quit link, tight mobile budget */
 .play-title{display:flex;align-items:center;justify-content:space-between;gap:8px}

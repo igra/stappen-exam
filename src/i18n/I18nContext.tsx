@@ -13,6 +13,7 @@ function detectLang(): Lang {
   const nav = (typeof navigator !== 'undefined' ? navigator.language : 'nl').slice(0, 2).toLowerCase();
   if (nav === 'ru' || nav === 'uk') return 'ru';
   if (nav === 'en') return 'en';
+  if (nav === 'de') return 'de';
   return 'nl';
 }
 
