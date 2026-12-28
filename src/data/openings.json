@@ -2472,6 +2472,110 @@
               }
             }
           ]
+        },
+        {
+          "id": "petrov-w-queen-trade",
+          "title": {
+            "nl": "Dameruil (5.De2)",
+            "en": "Queen Trade (5.Qe2)",
+            "de": "Damentausch (5.De2)",
+            "ru": "Размен ферзей (5.Фe2)"
+          },
+          "moves": [
+            {
+              "san": "e4",
+              "why": {
+                "nl": "Neemt het centrum.",
+                "en": "Claims the center.",
+                "de": "Besetzt das Zentrum.",
+                "ru": "Занимает центр."
+              }
+            },
+            {
+              "san": "e5"
+            },
+            {
+              "san": "Nf3",
+              "why": {
+                "nl": "Ontwikkelt en valt e5 aan.",
+                "en": "Develops and attacks e5.",
+                "de": "Entwickelt und greift e5 an.",
+                "ru": "Развивает коня и атакует e5."
+              }
+            },
+            {
+              "san": "Nf6"
+            },
+            {
+              "san": "Nxe5",
+              "why": {
+                "en": "Captures the undefended e5-pawn.",
+                "nl": "Slaat de ongedekte pion op e5.",
+                "de": "Schlägt den ungedeckten Bauern e5.",
+                "ru": "Забирает незащищённую пешку e5."
+              }
+            },
+            {
+              "san": "d6"
+            },
+            {
+              "san": "Nf3",
+              "why": {
+                "nl": "Trekt het paard veilig terug.",
+                "en": "Retreats the knight safely.",
+                "de": "Zieht den Springer sicher zurück.",
+                "ru": "Спокойно отводит коня."
+              }
+            },
+            {
+              "san": "Nxe4"
+            },
+            {
+              "san": "Qe2",
+              "why": {
+                "nl": "Pent het paard e4 op de e-lijn; een rustige poging.",
+                "en": "Pins the e4-knight on the e-file; a quiet try.",
+                "de": "Fesselt Se4 auf der e-Linie; ein ruhiger Versuch.",
+                "ru": "Связывает коня e4 по линии e; спокойная попытка."
+              }
+            },
+            {
+              "san": "Qe7"
+            },
+            {
+              "san": "d3",
+              "why": {
+                "en": "Attacks the e4-knight and opens the c1-bishop.",
+                "nl": "Valt het paard e4 aan en opent de loper c1.",
+                "de": "Greift Se4 an und öffnet den Läufer c1.",
+                "ru": "Нападает на коня e4 и открывает слона c1."
+              }
+            },
+            {
+              "san": "Nf6"
+            },
+            {
+              "san": "Bg5",
+              "why": {
+                "nl": "Ontwikkelt met druk op f6 voor de dameruil.",
+                "en": "Develops with pressure on f6 before the queens come off.",
+                "de": "Entwickelt mit Druck auf f6 vor dem Damentausch.",
+                "ru": "Развивается с давлением на f6 перед разменом."
+              }
+            },
+            {
+              "san": "Qxe2+"
+            },
+            {
+              "san": "Bxe2",
+              "why": {
+                "nl": "Slaat terug; gelijk dameloos middenspel met iets vrijer spel voor wit.",
+                "en": "Recaptures; a slightly freer, equal queenless middlegame for White.",
+                "de": "Schlägt zurück; ausgeglichenes damenloses Mittelspiel, Weiß etwas freier.",
+                "ru": "Берёт обратно; равный миттельшпиль без ферзей, у белых чуть свободнее."
+              }
+            }
+          ]
         }
       ],
       "b": [
@@ -2638,6 +2742,104 @@
                 "de": "Schlägt mit Entwicklung zurück und steht solide.",
                 "ru": "Отбирает с развитием и получает надёжную позицию."
               }
+            }
+          ]
+        },
+        {
+          "id": "petrov-b-queen-trade",
+          "title": {
+            "nl": "Dameruil (5.De2)",
+            "en": "Queen Trade (5.Qe2)",
+            "de": "Damentausch (5.De2)",
+            "ru": "Размен ферзей (5.Фe2)"
+          },
+          "moves": [
+            {
+              "san": "e4"
+            },
+            {
+              "san": "e5",
+              "why": {
+                "nl": "Antwoordt symmetrisch in het centrum.",
+                "en": "Mirrors in the center.",
+                "de": "Antwortet symmetrisch im Zentrum.",
+                "ru": "Симметрично отвечает в центре."
+              }
+            },
+            {
+              "san": "Nf3"
+            },
+            {
+              "san": "Nf6",
+              "why": {
+                "nl": "Valt e4 aan — Petrov.",
+                "en": "Counterattacks e4 — the Petrov.",
+                "de": "Greift e4 an — Russisch.",
+                "ru": "Контратакует e4 — Защита Петрова."
+              }
+            },
+            {
+              "san": "Nxe5"
+            },
+            {
+              "san": "d6",
+              "why": {
+                "nl": "Verdrijft eerst het paard (niet 3...Pxe4? 4.De2!).",
+                "en": "Kicks the knight first (not 3...Nxe4? 4.Qe2!).",
+                "de": "Vertreibt zuerst den Springer (nicht 3...Sxe4? 4.De2!).",
+                "ru": "Сначала прогоняет коня (не 3...Кxe4? 4.Фe2!)."
+              }
+            },
+            {
+              "san": "Nf3"
+            },
+            {
+              "san": "Nxe4",
+              "why": {
+                "nl": "Wint de pion terug.",
+                "en": "Regains the pawn.",
+                "de": "Gewinnt den Bauern zurück.",
+                "ru": "Отыгрывает пешку."
+              }
+            },
+            {
+              "san": "Qe2"
+            },
+            {
+              "san": "Qe7",
+              "why": {
+                "en": "Breaks the pin on the e-file by interposing the queen on e7.",
+                "nl": "Heft de penning op de e-lijn op door de dame op e7 tussen te plaatsen.",
+                "de": "Hebt die Fesselung auf der e-Linie auf, indem die Dame auf e7 dazwischengeht.",
+                "ru": "Снимает связку по линии e, ставя ферзя на e7."
+              }
+            },
+            {
+              "san": "d3"
+            },
+            {
+              "san": "Nf6",
+              "why": {
+                "nl": "Brengt het paard in veiligheid.",
+                "en": "Retreats the knight to safety.",
+                "de": "Bringt den Springer in Sicherheit.",
+                "ru": "Уводит коня в безопасность."
+              }
+            },
+            {
+              "san": "Bg5"
+            },
+            {
+              "san": "Qxe2+",
+              "why": {
+                "nl": "Ruilt de dames met schaak; solide, gelijk dameloos middenspel.",
+                "en": "Trades queens with check; a solid, equal queenless middlegame.",
+                "de": "Tauscht die Damen mit Schach; solides, ausgeglichenes damenloses Mittelspiel.",
+                "ru": "Меняет ферзей с шахом; надёжный равный миттельшпиль без ферзей."
+              }
+            },
+            {
+              "san": "Bxe2"
             }
           ]
         }
