@@ -59,8 +59,6 @@ export default function OpeningTrainer({
   const [ply, setPly] = useState<number>(0);
   const [phase, setPhase] = useState<Phase>('player');
   const [lastMove, setLastMove] = useState<{ from: string; to: string } | null>(null);
-  const [showHint, setShowHint] = useState<boolean>(false);
-  const [usedHint, setUsedHint] = useState<boolean>(false);
   const [mistakes, setMistakes] = useState<number>(0);
   const [feedback, setFeedback] = useState<Feedback>(null);
   // Study move navigation: true while the learner is parked on an opponent-to-move position via Prev/Next/strip.
@@ -75,19 +73,19 @@ export default function OpeningTrainer({
     timers.current.push(window.setTimeout(fn, ms));
   };
 
-  const finishLine = useCallback((curMode: OpeningMode, curMistakes: number, curUsedHint: boolean, lineId: string) => {
+  const finishLine = useCallback((curMode: OpeningMode, curMistakes: number, lineId: string) => {
     setPhase('done');
-    setShowHint(false);
+
     if (curMode === 'study') {
       onLineStudiedRef.current(lineId);
-    } else if (drillMarksCompleted(curMistakes, curUsedHint)) {
+    } else if (drillMarksCompleted(curMistakes, false)) {
       onLineCompletedRef.current(lineId);
     }
   }, []);
 
-  const playOpponentIfNeeded = useCallback((chess: Chess, nextPly: number, curMode: OpeningMode, curMistakes: number, curUsedHint: boolean) => {
+  const playOpponentIfNeeded = useCallback((chess: Chess, nextPly: number, curMode: OpeningMode, curMistakes: number) => {
     if (nextPly >= line.moves.length) {
-      finishLine(curMode, curMistakes, curUsedHint, line.id);
+      finishLine(curMode, curMistakes, line.id);
       return;
     }
     if (chess.turn() !== side) {
@@ -101,7 +99,7 @@ export default function OpeningTrainer({
         const afterPly = nextPly + 1;
         setPly(afterPly);
         if (afterPly >= line.moves.length) {
-          finishLine(curMode, curMistakes, curUsedHint, line.id);
+          finishLine(curMode, curMistakes, line.id);
         } else {
           setPhase('player');
         }
@@ -118,12 +116,12 @@ export default function OpeningTrainer({
     setFen(c.fen());
     setPly(0);
     setLastMove(null);
-    setShowHint(false);
-    setUsedHint(false);
+
+
     setMistakes(0);
     setFeedback(null);
     setManualBrowse(false);
-    playOpponentIfNeeded(c, 0, targetMode, 0, false);
+    playOpponentIfNeeded(c, 0, targetMode, 0);
   }, [mode, playOpponentIfNeeded]);
 
   useEffect(() => {
@@ -147,11 +145,11 @@ export default function OpeningTrainer({
     setFen(c.fen());
     setPly(target_);
     setLastMove(last);
-    setShowHint(false);
+
     setFeedback(null);
     if (target_ >= line.moves.length) {
       setManualBrowse(false);
-      finishLine('study', mistakes, usedHint, line.id);
+      finishLine('study', mistakes, line.id);
     } else if (c.turn() !== side) {
       // Stay on the opponent-to-move position; no auto-reply until the learner plays or restarts.
       setPhase('opponent');
@@ -160,7 +158,7 @@ export default function OpeningTrainer({
       setManualBrowse(false);
       setPhase('player');
     }
-  }, [mode, line, side, finishLine, mistakes, usedHint]);
+  }, [mode, line, side, finishLine, mistakes]);
 
   const expectedMoveDetail = useMemo(() => {
     if (phase !== 'player' || ply >= line.moves.length) return null;
@@ -201,12 +199,12 @@ export default function OpeningTrainer({
     if (!mv) return;
     setFen(c.fen());
     setLastMove({ from: mv.from, to: mv.to });
-    setShowHint(false);
+
     setFeedback({ kind: 'ok', moveLabel: formatMoveLabel(ply, mv.san) });
 
     const nextPly = ply + 1;
     setPly(nextPly);
-    playOpponentIfNeeded(c, nextPly, mode, mistakes, usedHint);
+    playOpponentIfNeeded(c, nextPly, mode, mistakes);
   };
 
   // Always derive active "Why this move" from the last played player move so language switches update immediately
@@ -246,8 +244,8 @@ export default function OpeningTrainer({
   }, [lang, line.moves, side, ply]);
 
   // Study teaches: whenever it is the learner's turn, show the expected move on the board.
-  // Drill stays unguided unless the learner explicitly asks for a Hint.
-  const guideOnBoard = mode === 'study' || showHint;
+  // Drill is a memory test: never reveal the expected move.
+  const guideOnBoard = mode === 'study';
   const arrows: Arrow[] = [];
   const highlights: Record<string, string> = {};
   if (guideOnBoard && expectedMoveDetail) {
@@ -271,7 +269,7 @@ export default function OpeningTrainer({
     else setLineIdx(0);
   };
 
-  const drillOutcome = drillResult(mistakes, usedHint);
+  const drillOutcome = drillResult(mistakes, false);
   const cleanDrillDone = phase === 'done' && mode === 'drill' && drillOutcome === 'clean';
 
   const guidedMoveLabel = expectedMoveDetail ? formatMoveLabel(ply, expectedMoveDetail.san) : '';
@@ -409,16 +407,7 @@ export default function OpeningTrainer({
           }`}>
             {statusText}
           </div>
-          {mode === 'drill' && phase !== 'done' && (
-            <button
-              type="button"
-              className="btn btn-secondary drill-hint-btn"
-              disabled={phase !== 'player'}
-              onClick={() => { setShowHint(true); setUsedHint(true); }}
-            >
-              {t('openings_hint')}
-            </button>
-          )}
+
           </div>
 
           {mode === 'study' && (() => {
@@ -481,7 +470,7 @@ export default function OpeningTrainer({
                 )}
                 {mode === 'drill' && !cleanDrillDone && (
                   <button type="button" className="btn btn-primary" onClick={() => resetLine('drill')}>
-                    {mistakes === 0 && usedHint ? t('openings_retryNoHint') : t('openings_retryClean')}
+                    {t('openings_retryClean')}
                   </button>
                 )}
                 {lines.length > 1 && (
@@ -499,16 +488,7 @@ export default function OpeningTrainer({
             ) : (
               <>
                 <div className="opening-controls-row">
-                  {mode === 'study' && (
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      disabled={phase !== 'player'}
-                      onClick={() => { setShowHint(true); setUsedHint(true); }}
-                    >
-                      {t('openings_hint')}
-                    </button>
-                  )}
+
                   <button type="button" className="btn btn-secondary" onClick={() => resetLine(mode)}>
                     {t('openings_restartLine')}
                   </button>

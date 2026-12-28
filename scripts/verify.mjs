@@ -834,7 +834,7 @@ console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6, d
 
 
 // ---------- 8) Openings dataset validation (unified catalog #19) ----------
-console.log('8) Openings dataset (unified sides, popularity order, legacy IDs, 4-language parity)');
+console.log('8) Openings dataset (unified sides, beginner learning order, legacy IDs, 4-language parity)');
 {
   const openings = JSON.parse(fs.readFileSync(new URL('src/data/openings.json', root), 'utf8'));
   const requiredLangs = ['nl', 'en', 'de', 'ru'];
@@ -845,18 +845,8 @@ console.log('8) Openings dataset (unified sides, popularity order, legacy IDs, 4
 
   if (!Array.isArray(openings) || openings.length === 0) fail('openings.json is empty');
 
-  // Verify exact Dot-approved popularity order (Lichess CC0 37,521-game 1000-1600 sample)
-  const expectedOrder = [
-    'sicilian',      // 2959
-    'italian',       // 2216 (includes Fried Liver / Fegatello)
-    'caro-kann',     // 2104
-    'french',        // 2042
-    'london',        // 1660
-    'queens-gambit', // 1222
-    'scotch',        // 1023
-    'petrov',        // 609
-    'slav',          // 247
-  ];
+  // Beginner-oriented learning sequence, approved for #23.
+  const expectedOrder = ['italian', 'scotch', 'london', 'queens-gambit', 'petrov', 'caro-kann', 'french', 'sicilian', 'slav'];
   const mainOpenings = openings.filter((o) => o.category === 'opening');
   const gotOrder = mainOpenings.map((o) => o.id);
   if (JSON.stringify(gotOrder) !== JSON.stringify(expectedOrder)) {

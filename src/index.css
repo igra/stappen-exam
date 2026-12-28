@@ -438,7 +438,6 @@ h1{font-weight:600;letter-spacing:-.01em}
 
 /* Catalog */
 .openings-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-.openings-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .openings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
 .opening-card { gap: 14px; }
 .opening-card-top { display: flex; align-items: flex-start; gap: 12px; }
@@ -471,13 +470,6 @@ h1{font-weight:600;letter-spacing:-.01em}
 .btn-side-b .side-done-check { color: #86efac; }
 
 /* Trap Strip */
-.trap-strip { margin-top: 20px; background: var(--panel); border: 1px dashed var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; }
-.trap-strip-title { font-weight: 700; font-size: 0.92rem; color: var(--text); display: flex; align-items: center; gap: 6px; }
-.trap-strip-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.trap-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); background: color-mix(in srgb, var(--primary) 8%, var(--panel)); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
-.trap-tag:hover { background: color-mix(in srgb, var(--primary) 14%, var(--panel)); border-color: var(--primary); }
-.trap-tag.is-done { border-color: #86c7a5; color: var(--good); }
-.trap-tag-side { display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 700; border-radius: 999px; padding: 1px 7px; }
 
 /* Opening Trainer */
 .opening-trainer { max-width: 980px; }
@@ -691,9 +683,7 @@ h1{font-weight:600;letter-spacing:-.01em}
 
 /* Drill Hint (Issue #18 follow-up): one compact Hint button beside the turn prompt. */
 .opening-status-row { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.opening-status-row:has(.drill-hint-btn) { flex-direction: row; align-items: stretch; gap: 8px; }
 .opening-status-row .opening-status { flex: 1; min-width: 0; display: flex; align-items: center; }
-.drill-hint-btn { flex: 0 0 auto; align-self: stretch; padding: 6px 14px; white-space: nowrap; }
 
 /* Phones (portrait): Drill prompt + Hint sit directly above the board, reachable without scrolling. */
 @media (max-width: 840px) and (orientation: portrait) {
@@ -707,7 +697,6 @@ h1{font-weight:600;letter-spacing:-.01em}
 @media (max-width: 640px) and (orientation: portrait) {
   .opening-trainer.is-drill .opening-trainer-grid { gap: 6px; }
   .opening-trainer.is-drill .opening-status { padding: 6px 10px; font-size: 0.92rem; }
-  .drill-hint-btn { padding: 4px 12px; font-size: 0.88rem; }
 }
 @media (max-width: 360px) and (max-height: 600px) and (orientation: portrait) {
   .opening-trainer.is-drill .opening-trainer-grid { gap: 4px; }
@@ -720,3 +709,7 @@ h1{font-weight:600;letter-spacing:-.01em}
 @media (max-width: 840px) and (orientation: portrait) {
   .opening-trainer .opening-board-col { align-self: center; }
 }
+
+/* #23: traps use regular catalog cards and no filter or tag controls. */
+.openings-traps { margin-top: 24px; }
+.openings-traps > h2 { margin: 0 0 12px; font-size: 1.25rem; }

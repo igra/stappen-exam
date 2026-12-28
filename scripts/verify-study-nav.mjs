@@ -107,7 +107,6 @@ try {
       await ev("document.querySelectorAll('.header-nav button')[1].click()"); await sleep(200);
     };
     const openCard = async (opening, lang, mode) => {
-      if (opening.category === 'trap') { await ev("document.querySelectorAll('.openings-filters button')[3].click()"); await sleep(200); }
       const ok = await ev(`(() => { const c = document.querySelector('[data-opening-id="${opening.id}"]'); const b = c?.querySelector('[data-side="${opening.side}"]'); if (!b) return false; b.click(); return true; })()`);
       if (!ok) throw new Error('card not found ' + opening.id + ' ' + lang);
       await sleep(500);
@@ -228,9 +227,9 @@ try {
       if (s.nav) fail(dtag + ': move navigation visible in Drill');
       if (s.moveList || s.pills) fail(dtag + ': move strip visible in Drill');
       if (s.arrows.length || s.hl.length) fail(dtag + ': arrow/highlight spoiler in Drill');
-      if (s.hintButtons !== 1) fail(dtag + ': expected exactly one Drill Hint button, found ' + s.hintButtons);
+      if (s.hintButtons !== 0) fail(dtag + ': Drill Hint must not exist, found ' + s.hintButtons);
       if ((s.progress.completedLines || []).length) fail(dtag + ': Drill completed via Study navigation');
-      console.log('  ' + dtag + ': fresh line at ply ' + first + ', no navigation/strip/arrows, single Hint button, no Drill completion');
+      console.log('  ' + dtag + ': fresh line at ply ' + first + ', no navigation/strip/arrows, no Hint button, no Drill completion');
     }
 
     // ---------- 3) geometry: all 21 color repertoires x 4 langs, Study + Drill ----------
@@ -256,12 +255,7 @@ try {
               if (s.navBox && (s.navBox.left < -0.5 || s.navBox.right > w + 0.5)) fail(tag + ': study nav overflows horizontally');
             } else {
               if (s.nav) fail(tag + ': nav in Drill');
-              if (!s.hint) fail(tag + ': Drill Hint button missing');
-              else {
-                if (s.hint.bottom > h + 0.5) fail(tag + ': Drill Hint bottom ' + Math.round(s.hint.bottom) + ' > ' + h);
-                if (w <= 840 && h > w && s.hint.bottom > s.board.top + 0.5) fail(tag + ': Drill Hint not above the board');
-                if (s.hintButtons !== 1) fail(tag + ': Drill Hint duplicated (' + s.hintButtons + ')');
-              }
+              if (s.hint || s.hintButtons) fail(tag + ': Drill Hint must not exist');
               if (s.arrows.length) fail(tag + ': Drill arrow without Hint');
             }
             const key = w + 'x' + h + ' ' + mode;
@@ -270,7 +264,7 @@ try {
         }
       }
     }
-    console.log('  geometry: ' + checks + ' checks (21 color repertoires x 4 langs x Study/Drill x 7 viewports): board bottom within viewport, 0 overflow, Study nav present, Drill Hint above board and within viewport');
+    console.log('  geometry: ' + checks + ' checks (21 color repertoires x 4 langs x Study/Drill x 7 viewports): board bottom within viewport, 0 overflow, Study nav present, no Drill Hint');
     console.log('  worst board bottom: ' + Object.entries(worst).map(([k, v]) => k + '=' + v).join(', '));
     if (errors.length) fail('console/page errors: ' + errors.join(' | ')); else console.log('  0 console/page errors');
   }
