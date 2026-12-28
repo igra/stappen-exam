@@ -19,6 +19,7 @@ let failures = 0;
 const fail = (msg) => { failures++; console.log('  FAIL ' + msg); };
 
 const openings = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/openings.json'), 'utf8'));
+const puzzles = new Map(JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/puzzles.json'), 'utf8')).map(p => [p.id, p]));
 const { Chess } = await import(path.join(rootDir, 'node_modules/chess.js/dist/esm/chess.js'));
 
 // ---------- 1a) pure drill scoring logic ----------
@@ -94,7 +95,7 @@ function serve(dir, port) {
 }
 
 class Page {
-  constructor(ws) { this.ws = ws; this.id = 0; this.pending = new Map(); this.errors = []; }
+  constructor(ws) { this.ws = ws; this.id = 0; this.pending = new Map(); this.errors = []; this.dialogs = []; this.acceptDialog = false; }
   send(method, params = {}) {
     const id = ++this.id;
     return new Promise((resolve, reject) => { this.pending.set(id, { resolve, reject }); this.ws.send(JSON.stringify({ id, method, params })); });
@@ -135,6 +136,7 @@ try {
     ws.onmessage = (ev) => {
       const m = JSON.parse(ev.data);
       if (m.id && page.pending.has(m.id)) { const p = page.pending.get(m.id); page.pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); }
+      else if (m.method === 'Page.javascriptDialogOpening') { page.dialogs.push(m.params.message); void page.send('Page.handleJavaScriptDialog', { accept: page.acceptDialog }).catch(e => fail('dialog handling: ' + e.message)); }
       else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') page.errors.push(m.params.args.map((a) => a.value || a.description).join(' '));
       else if (m.method === 'Runtime.exceptionThrown') page.errors.push(m.params.exceptionDetails?.exception?.description || 'exception');
     };
@@ -225,6 +227,47 @@ try {
       if (clean.status !== T[lang].openings_doneClean) fail(`${lang}: clean drill result "${clean.status}" != "${T[lang].openings_doneClean}"`);
       if (!clean.completed.includes(line.id)) fail(`${lang}: clean drill did not mark ${line.id} completed`);
       console.log(`  ${lang}: hint-used -> "${h.status}" (not completed); mistakes -> not completed; clean -> completed; wrong move -> "${hintRun.wrongText}"`);
+    }
+
+    // ---------- exam exit guard (Issue #14) ----------
+    const examSnapshot = () => page.ev(`(() => {const r=document.querySelector('.runner'); return r ? [r.getAttribute('data-puzzle-id'),document.querySelector('.play-meta>span')?.textContent,document.querySelector('svg.board')?.innerHTML] : null;})()`);
+    for (const lang of ['nl', 'en', 'de', 'ru']) for (const timed of [false, true]) {
+      await openCatalog(lang);
+      await page.ev(`document.querySelectorAll('.header-nav button')[0].click(); document.querySelector('.step-card[data-step="1"] .btn-primary')?.click()`);
+      await sleep(150);
+      // React may batch the two DOM actions; ensure setup is present before proceeding.
+      if (!await page.ev(`!!document.querySelector('button[role=radio]')`)) { await page.ev(`document.querySelector('.step-card[data-step="1"] .btn-primary').click()`); await sleep(120); }
+      await page.ev(`document.querySelectorAll('button[role=radio]')[${timed ? 1 : 0}].click()`); await sleep(60);
+      await page.ev(`document.querySelector('main .row .btn-primary').click()`); await sleep(600);
+      const pid = await page.ev(`document.querySelector('.runner')?.getAttribute('data-puzzle-id')`);
+      const puzzle = puzzles.get(pid);
+      if (!puzzle) { fail(`${lang} exam guard: missing first puzzle`); continue; }
+      const uci = puzzle.moves[1]; await page.clickSquare(uci.slice(0,2)); await page.clickSquare(uci.slice(2,4)); await sleep(250);
+      await page.ev(`document.querySelector('.play-bottom button.btn-primary').click()`); await sleep(600);
+      const before = await examSnapshot();
+      if (!before) { fail(`${lang} exam guard: no active second puzzle`); continue; }
+      page.acceptDialog = false;
+      for (const expr of ["document.querySelectorAll('.header-nav button')[1].click()", "document.querySelectorAll('.header-nav button')[0].click()", "document.querySelectorAll('.header-nav button')[2].click()", "document.querySelector('.brand').click()", "document.querySelector('.play-title>.link-btn').click()"]) {
+        page.dialogs = [];
+        await page.ev(expr); await sleep(70);
+        if (page.dialogs.length !== 1 || page.dialogs[0] !== T[lang].play_quitConfirm) fail(`${lang} timed=${timed}: missing localized exit confirmation`);
+        if (JSON.stringify(await examSnapshot()) !== JSON.stringify(before)) fail(`${lang} timed=${timed}: cancel changed active exam`);
+      }
+      page.dialogs = []; await page.setLang(lang === 'ru' ? 'en' : 'ru');
+      const switched = await examSnapshot();
+      if (page.dialogs.length || !switched || switched[0] !== before[0] || switched[2] !== before[2]) fail(`${lang}: language switch disturbed exam`);
+      await page.setLang(lang);
+      if (timed) {
+        const timer = await page.ev(`document.querySelector('.timer')?.textContent`); await sleep(1100);
+        if (!timer || timer === await page.ev(`document.querySelector('.timer')?.textContent`)) fail(`${lang}: timer stopped after cancel`);
+      }
+      page.acceptDialog = true; page.dialogs = [];
+      await page.ev(`document.querySelectorAll('.header-nav button')[1].click()`); await sleep(120);
+      if (page.dialogs.length !== 1 || !await page.ev(`!!document.querySelector('.opening-card')`)) fail(`${lang}: confirmed navigation did not exit`);
+      const saved = await page.ev(`JSON.parse(localStorage.getItem('stappen-exam:progress:v1') || '{"exams":[]}').exams.length`);
+      if (saved !== 0) fail(`${lang}: abandoned exam written to history`);
+      page.acceptDialog = false;
+      console.log(`  exam exit ${lang} timed=${timed}: cancel preserved position, confirmation exited, no false history`);
     }
 
     // ---------- 3) mobile geometry ----------

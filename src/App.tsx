@@ -223,14 +223,12 @@ function Exam({ step, puzzles, timed, go, onDone }: {
   useEffect(() => {
     if (!timed) return;
     const id = window.setInterval(() => {
-      setRemaining((r) => {
-        if (r <= 1) {
-          clearInterval(id);
-          setTimeUp(true);
-          return 0;
-        }
-        return r - 1;
-      });
+      const secondsLeft = Math.max(0, EXAM_SECONDS - Math.floor((Date.now() - startedAt.current) / 1000));
+      setRemaining(secondsLeft);
+      if (secondsLeft === 0) {
+        clearInterval(id);
+        setTimeUp(true);
+      }
     }, 1000);
     return () => clearInterval(id);
   }, [timed]);
@@ -521,6 +519,7 @@ function Footer() {
 }
 
 function Shell() {
+  const { t } = useI18n();
   const [view, setView] = useState<View>({ name: 'home' });
   const [progress, setProgress] = useState<Progress>(loadProgress);
   const [openingsProgress, setOpeningsProgress] = useState<OpeningsProgress>(loadOpeningsProgress);
@@ -530,6 +529,10 @@ function Shell() {
     setOpeningsProgress((p) => { const n = fn(p); saveOpeningsProgress(n); return n; });
 
   const go = (v: View) => {
+    // All exam exit paths (header, brand and Quit) share one confirmation.
+    // Normal completion goes to result without asking. A canceled exit leaves
+    // the mounted Exam, current position, progress, and timer intact.
+    if (view.name === 'exam' && v.name !== 'result' && !window.confirm(t('play_quitConfirm'))) return;
     setView(v);
     window.scrollTo({ top: 0 });
   };
