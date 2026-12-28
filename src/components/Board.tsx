@@ -197,7 +197,7 @@ export default function Board({ fen, orientation, interactive, lastMove, highlig
         squares.push(<rect key={'chk' + sq} x={col} y={row} width={1} height={1} className="sq-check" pointerEvents="none" />);
       }
       if (highlights && highlights[sq]) {
-        squares.push(<rect key={'hl' + sq} x={col} y={row} width={1} height={1} fill={highlights[sq]} pointerEvents="none" />);
+        squares.push(<rect key={'hl' + sq} x={col} y={row} width={1} height={1} fill={highlights[sq]} pointerEvents="none" data-highlight={sq} />);
       }
       // coordinates
       if (col === 0) {
@@ -237,7 +237,7 @@ export default function Board({ fen, orientation, interactive, lastMove, highlig
     const hx2 = ex - headLen * Math.cos(ang + 0.45), hy2 = ey - headLen * Math.sin(ang + 0.45);
     const color = a.color ?? 'rgba(21, 128, 61, 0.8)';
     return (
-      <g key={'a' + i} pointerEvents="none">
+      <g key={'a' + i} pointerEvents="none" data-arrow-from={a.from} data-arrow-to={a.to}>
         <line x1={x1} y1={y1} x2={ex} y2={ey} stroke={color} strokeWidth={0.14} strokeLinecap="round" />
         <polygon points={`${x2 - Math.cos(ang) * 0.05},${y2 - Math.sin(ang) * 0.05} ${hx1},${hy1} ${hx2},${hy2}`} fill={color} />
       </g>

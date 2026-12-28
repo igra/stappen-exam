@@ -587,6 +587,41 @@ h1{font-weight:600;letter-spacing:-.01em}
   .opening-trainer-top { gap: 5px; margin-bottom: 8px; }
 }
 
+/* Study guidance on phones (portrait): the next-move prompt and the idea of the move
+   sit above the board so they are visible without scrolling; the line and controls stay below.
+   Drill keeps its original order. Scoped to .opening-trainer.is-study. */
+@media (max-width: 840px) and (orientation: portrait) {
+  .opening-trainer.is-study .opening-trainer-grid { display: flex; flex-direction: column; }
+  .opening-trainer.is-study .opening-side-panel { display: contents; }
+  .opening-trainer.is-study .opening-status { order: 1; }
+  .opening-trainer.is-study .why-box { order: 2; }
+  .opening-trainer.is-study .opening-board-col { order: 3; }
+  .opening-trainer.is-study .moves-box { order: 4; }
+  .opening-trainer.is-study .opening-controls { order: 5; }
+  .opening-trainer.is-study .opening-side-panel > * { width: 100%; }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .opening-trainer.is-study .opening-trainer-grid { gap: 6px; }
+  .opening-trainer.is-study .opening-status { padding: 6px 10px; font-size: 0.92rem; }
+  .opening-trainer.is-study .why-box { padding: 6px 10px; }
+  .opening-trainer.is-study .why-box-label { margin-bottom: 2px; }
+  .opening-trainer.is-study .why-box-text { font-size: 0.86rem; line-height: 1.35; }
+  .opening-trainer.is-study .opening-board-col .board-wrap {
+    max-width: min(100%, 440px, max(220px, calc(100dvh - 392px))) !important;
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .opening-trainer.is-study .opening-board-col .board-wrap {
+    max-width: min(100%, max(210px, calc(100dvh - 372px))) !important;
+  }
+}
+
+/* Compact laptop 1280x720: keep the whole Openings board inside the viewport. */
+@media (min-width: 1000px) and (max-height: 740px) {
+  .opening-trainer { padding-top: 12px; }
+  .opening-board-col .board-wrap { max-width: 468px; }
+}
+
 /* Compact mobile header: language chooser stays on the right, with navigation below.
    Explicit placement avoids the third, left-aligned language row after adding Openings. */
 @media (max-width: 640px) {

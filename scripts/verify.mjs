@@ -902,6 +902,13 @@ console.log('8) Openings dataset (legality, previewFen, 4-language parity)');
   if (code !== 0) fail('openings UI regression tests failed');
 }
 
+// ---------- 10) Study guided board vs unguided Drill (browser, Issue #15) ----------
+{
+  const r = spawn(process.execPath, [new URL('scripts/verify-study-guided.mjs', root).pathname], { stdio: 'inherit' });
+  const code = await new Promise((res) => r.on('exit', res));
+  if (code !== 0) fail('study guided regression tests failed');
+}
+
 console.log(`elapsed: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

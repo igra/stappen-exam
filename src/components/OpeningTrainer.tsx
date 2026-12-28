@@ -172,6 +172,13 @@ export default function OpeningTrainer({
   };
 
   // Always derive active "Why this move" from the last played player move so language switches update immediately
+  // Study: the idea of the upcoming learner move, shown before/while making it.
+  const upcomingWhyText = useMemo(() => {
+    if (phase !== 'player' || ply >= line.moves.length) return null;
+    const why = line.moves[ply]?.why;
+    return why ? { moveNum: formatMoveLabel(ply, line.moves[ply].san), text: why[lang] } : null;
+  }, [lang, line.moves, phase, ply]);
+
   const activeWhyText = useMemo(() => {
     for (let i = ply - 1; i >= 0; i--) {
       const isPlayerPly = (opening.side === 'w' && i % 2 === 0) || (opening.side === 'b' && i % 2 === 1);
@@ -185,9 +192,12 @@ export default function OpeningTrainer({
     return null;
   }, [lang, line.moves, opening.side, ply]);
 
+  // Study teaches: whenever it is the learner's turn, show the expected move on the board.
+  // Drill stays unguided unless the learner explicitly asks for a Hint.
+  const guideOnBoard = mode === 'study' || showHint;
   const arrows: Arrow[] = [];
   const highlights: Record<string, string> = {};
-  if (showHint && expectedMoveDetail) {
+  if (guideOnBoard && expectedMoveDetail) {
     arrows.push({ from: expectedMoveDetail.from, to: expectedMoveDetail.to, color: 'rgba(21,128,61,0.85)' });
     highlights[expectedMoveDetail.from] = 'rgba(21,128,61,0.28)';
   }
@@ -211,18 +221,28 @@ export default function OpeningTrainer({
   const drillOutcome = drillResult(mistakes, usedHint);
   const cleanDrillDone = phase === 'done' && mode === 'drill' && drillOutcome === 'clean';
 
+  const guidedMoveLabel = expectedMoveDetail ? formatMoveLabel(ply, expectedMoveDetail.san) : '';
+  const studyTurnText = guidedMoveLabel
+    ? t(opening.side === 'w' ? 'openings_studyNextWhite' : 'openings_studyNextBlack', { move: guidedMoveLabel })
+      + (feedback?.kind === 'wrong' ? ' · ' + t('openings_wrongStudyShort') : '')
+    : '';
+
   const statusText = phase === 'done'
     ? (mode === 'study' ? t('openings_doneStudy') : t(drillResultKey(drillOutcome), { n: mistakes }))
     : phase === 'opponent'
       ? t('play_opponentMoving')
+      : mode === 'study' && phase === 'player' && studyTurnText
+        ? studyTurnText
       : feedback?.kind === 'ok'
         ? t('openings_goodMove', { move: feedback.moveLabel })
         : feedback?.kind === 'wrong'
           ? (mode === 'study' ? t('openings_wrongStudy') : t('openings_wrongDrill'))
-          : opening.side === 'w' ? t('openings_yourTurnWhite') : t('openings_yourTurnBlack');
+          : mode === 'study' && studyTurnText
+            ? studyTurnText
+            : opening.side === 'w' ? t('openings_yourTurnWhite') : t('openings_yourTurnBlack');
 
   return (
-    <main className="container opening-trainer">
+    <main className={'container opening-trainer ' + (mode === 'study' ? 'is-study' : 'is-drill')} data-mode={mode}>
       <div className="opening-trainer-top">
         <div className="opening-trainer-head">
           <button type="button" className="link-btn opening-back" onClick={onBack}>
@@ -290,7 +310,7 @@ export default function OpeningTrainer({
         </div>
 
         <div className="opening-side-panel">
-          <div className={`turn-banner opening-status ${
+          <div data-guided={mode === 'study' && phase === 'player' && guidedMoveLabel ? 'true' : undefined} className={`turn-banner opening-status ${
             phase === 'done' ? 'is-good'
             : feedback?.kind === 'wrong' ? 'is-bad'
             : feedback?.kind === 'ok' ? 'is-good'
@@ -299,16 +319,19 @@ export default function OpeningTrainer({
             {statusText}
           </div>
 
-          {mode === 'study' && (
-            <div className="why-box">
+          {mode === 'study' && (() => {
+            const shownWhy = upcomingWhyText ?? activeWhyText;
+            return (
+            <div className="why-box" data-why={upcomingWhyText ? 'upcoming' : activeWhyText ? 'played' : 'none'}>
               <div className="why-box-label">
-                {activeWhyText ? `${t('openings_whyTitle')} · ${activeWhyText.moveNum}` : t('openings_whyTitle')}
+                {shownWhy ? `${t('openings_whyTitle')} · ${shownWhy.moveNum}` : t('openings_whyTitle')}
               </div>
               <p className="why-box-text">
-                {activeWhyText ? activeWhyText.text : t('openings_whyPrompt')}
+                {shownWhy ? shownWhy.text : t('openings_whyPrompt')}
               </p>
             </div>
-          )}
+            );
+          })()}
 
           {mode === 'study' && (
             <div className="moves-box">
