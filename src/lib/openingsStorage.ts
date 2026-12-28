@@ -10,16 +10,45 @@ const KEY = 'stappen-exam:openings:v1';
 
 const EMPTY: OpeningsProgress = { version: 1, completedLines: [], studiedLines: [] };
 
+/**
+ * Legacy line ID remap table. All existing line IDs (including Fried Liver / Polerio
+ * lines moved into Italian Game and former defense-vs-* lines) were retained verbatim,
+ * so this map is currently identity-preserving and idempotent.
+ */
+const LINE_ID_MIGRATIONS: Record<string, string> = {};
+
+function normalizeLineIds(ids: unknown): string[] {
+  if (!Array.isArray(ids)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of ids) {
+    if (typeof item !== 'string' || !item) continue;
+    const mapped = LINE_ID_MIGRATIONS[item] ?? item;
+    if (!seen.has(mapped)) {
+      seen.add(mapped);
+      out.push(mapped);
+    }
+  }
+  return out;
+}
+
+export function migrateOpeningsProgress(raw: unknown): OpeningsProgress {
+  if (!raw || typeof raw !== 'object') {
+    return { ...EMPTY, completedLines: [], studiedLines: [] };
+  }
+  const parsed = raw as Partial<OpeningsProgress>;
+  return {
+    version: 1,
+    completedLines: normalizeLineIds(parsed.completedLines),
+    studiedLines: normalizeLineIds(parsed.studiedLines),
+  };
+}
+
 export function loadOpeningsProgress(): OpeningsProgress {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return { ...EMPTY, completedLines: [], studiedLines: [] };
-    const parsed = JSON.parse(raw) as Partial<OpeningsProgress>;
-    return {
-      version: 1,
-      completedLines: Array.isArray(parsed.completedLines) ? parsed.completedLines.filter((x): x is string => typeof x === 'string') : [],
-      studiedLines: Array.isArray(parsed.studiedLines) ? parsed.studiedLines.filter((x): x is string => typeof x === 'string') : [],
-    };
+    return migrateOpeningsProgress(JSON.parse(raw));
   } catch {
     return { ...EMPTY, completedLines: [], studiedLines: [] };
   }
