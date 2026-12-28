@@ -938,6 +938,9 @@ console.log('8) Openings dataset (unified sides, beginner learning order, legacy
   // Classical expansion: preserve all published repertoire IDs.
   for (const id of ["italian-w-evans", "italian-b-evans", "italian-b-classical-center", "spanish-w-exchange", "spanish-b-exchange", "spanish-w-open", "spanish-b-open", "scotch-w-gambit", "scotch-b-gambit", "london-w-indian", "london-b-indian", "queens-gambit-b-accepted", "queens-gambit-w-exchange", "queens-gambit-b-exchange", "petrov-w-steinitz"]) if (!seenLineIds.has(id)) fail(`classical line ID lost: ${id}`);
 
+  // Four-family classical expansion: retain stable progress IDs.
+  for (const id of ["caro-b-exchange", "caro-b-panov", "caro-w-classical", "caro-w-panov", "french-b-classical", "french-b-tarrasch", "french-b-winawer", "french-w-exchange", "french-w-tarrasch", "french-w-winawer", "sicilian-b-alapin", "sicilian-b-dragon", "sicilian-w-closed", "sicilian-w-dragon", "slav-b-exchange", "slav-b-semi-slav", "slav-w-quiet", "slav-w-semi-slav"]) if (!seenLineIds.has(id)) fail(`classical line ID lost: ${id}`);
+
   // Verify Fried Liver / Polerio lines live inside Italian Game
   const italian = openings.find((o) => o.id === 'italian');
   const itWhiteIds = new Set((italian?.sides?.w ?? []).map((l) => l.id));
