@@ -299,6 +299,22 @@ try {
       await waitPlayerReady();
     }
 
+    // Explicit regression for long RU Step 3 pawnEndgame3 label at 320x568.
+    await setLang('ru');
+    await goHome();
+    await ev("document.querySelector('.step-card[data-step=\"3\"] .step-actions .btn-secondary')?.click()");
+    for (let i = 0; i < 30; i++) { if (await ev("!!document.querySelector('.topic-select')")) break; await sleep(30); }
+    const found = await ev("(() => { const chip = [...document.querySelectorAll('.topic-select .chip')].find(x => x.textContent.includes('правило квадрата и ключевые поля')); if (!chip) return false; chip.click(); return true; })()");
+    if (!found) fail('RU Step 3 pawnEndgame3 regression: topic missing');
+    await ev("document.querySelector('.panel .row .btn-primary')?.click()");
+    await waitPlayerReady();
+    await setViewport(320, 568);
+    assertFits(await measure(), 'RU pawnEndgame3 initial 320x568', false);
+    for (const stage of [1,2]) {
+      await ev("document.querySelector('.practice-hint-btn')?.click()"); await sleep(30);
+      assertFits(await measure(), `RU pawnEndgame3 hint${stage} 320x568`, false);
+    }
+
     // 3) Exam isolation check: Exam must NEVER have Hint or practice controls
     await setViewport(1280, 720);
     await goHome();
@@ -332,7 +348,7 @@ try {
     }
 
     if (errors.length) fail('browser console/page errors: ' + errors.join(' | '));
-    console.log(`  ${checks} viewport/state checks passed across Steps 1-5 x nl/en/de/ru x 6 viewports x 6 states (+ long-prompt + Exam isolation), ${errors.length} console errors`);
+    console.log(`  ${checks} viewport/state checks (${failures} failures) across Steps 1-5 x nl/en/de/ru x 6 viewports x 6 states (+ long-prompt + Exam isolation), ${errors.length} console errors`);
     ws.close();
   }
 } finally {

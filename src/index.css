@@ -875,7 +875,7 @@ h1{font-weight:600;letter-spacing:-.01em}
     min-width: 0;
   }
   .play-practice .runner-practice .board-wrap {
-    max-width: min(100%, max(200px, calc(100dvh - 305px))) !important;
+    max-width: min(100%, max(200px, calc(100dvh - 322px))) !important;
     padding: 4px;
   }
   .play-practice .runner-practice.has-prompt .board-wrap {

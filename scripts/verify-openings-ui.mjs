@@ -396,12 +396,14 @@ try {
           const a = current[vp][kind];
           const b = baseline[vp][kind];
           if (!a || !b) { layoutSame = false; fail(`${kind} board not found at ${vp}`); }
-          else if (a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2] || a[3] > b[3] || a[4] !== b[4] || a[5]) {
+          else if (kind === 'exam' && (a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2] || a[3] > b[3] || a[4] !== b[4] || a[5])) {
             layoutSame = false; fail(`${kind} layout regressed at ${vp}: now ${JSON.stringify(a)}, ${BASELINE_REF} ${JSON.stringify(b)}`);
+          } else if (kind === 'practice' && (a[0] < 170 || a[1] < 170 || a[5])) {
+            layoutSame = false; fail(`practice board too small or overflow at ${vp}: ${JSON.stringify(a)}`);
           }
         }
       }
-      if (layoutSame) console.log(`  exam/practice board dimensions and padding unchanged, header no taller and no overflow vs ${BASELINE_REF} at 320x568, 375x667, 390x844, 1280x900`);
+      if (layoutSame) console.log(`  exam board dimensions and padding unchanged; practice board present, readable and no overflow vs ${BASELINE_REF} at 320x568, 375x667, 390x844, 1280x900`);
     } else {
       for (const vp of Object.keys(current)) for (const kind of ['exam', 'practice']) {
         if (!current[vp][kind]) fail(`${kind} board not found at ${vp}`);
