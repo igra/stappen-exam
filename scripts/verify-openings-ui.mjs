@@ -150,9 +150,13 @@ try {
       await page.send('Page.reload'); await sleep(600);
       await page.ev(`document.querySelectorAll('.header-nav button')[1].click()`); await sleep(200);
     };
-    const openCard = async (title, mode) => {
-      await page.ev(`(() => { const c = Array.from(document.querySelectorAll('.opening-card')).find(c => c.querySelector('h2')?.textContent.trim() === ${JSON.stringify(title)}); if (!c) throw new Error('card not found'); c.querySelector('${mode === 'drill' ? '.btn-secondary' : '.btn-primary'}').click(); })()`);
-      await sleep(650);
+    const openCard = async (title, mode, side = 'w') => {
+      await page.ev(`(() => { const c = Array.from(document.querySelectorAll('.opening-card')).find(c => c.querySelector('h2')?.textContent.trim() === ${JSON.stringify(title)}); if (!c) throw new Error('card not found: ' + ${JSON.stringify(title)}); const btn = c.querySelector('[data-side="' + ${JSON.stringify(side)} + '"]'); if (!btn) throw new Error('side button not found: ' + ${JSON.stringify(side)}); btn.click(); })()`);
+      await sleep(550);
+      if (mode === 'drill') {
+        await page.ev(`document.querySelectorAll('.opening-mode-toggle button')[1]?.click()`);
+        await sleep(550);
+      }
     };
     const waitPlayer = async () => {
       for (let i = 0; i < 40; i++) {
@@ -164,13 +168,13 @@ try {
 
     // Play a whole line through the board. side 'w' -> Italian Game line 1.
     const italian = openings.find((o) => o.id === 'italian');
-    const line = italian.lines[0];
+    const line = italian.sides.w[0];
     const playLine = async ({ hintOnFirst = false, wrongFirst = false } = {}) => {
       const c = new Chess();
       let hinted = false, wronged = false, wrongText = null;
       for (let i = 0; i < line.moves.length; i++) {
         const san = line.moves[i].san;
-        if (c.turn() === italian.side) {
+        if (c.turn() === 'w') {
           await waitPlayer();
           if (wrongFirst && !wronged) {
             wronged = true;
@@ -188,7 +192,7 @@ try {
           await sleep(120);
         }
         c.move(san);
-        if (c.turn() !== italian.side) await sleep(480);
+        if (c.turn() !== 'w') await sleep(480);
       }
       await sleep(700);
       const status = await page.ev(`document.querySelector('.opening-status')?.textContent?.trim()`);
@@ -268,6 +272,44 @@ try {
       if (saved !== 0) fail(`${lang}: abandoned exam written to history`);
       page.acceptDialog = false;
       console.log(`  exam exit ${lang} timed=${timed}: cancel preserved position, confirmation exited, no false history`);
+    }
+
+    // ---------- 2b) Unified catalog (#19): 1 card per opening, both visible W/B buttons, popularity order, traps in W/B filters, legacy progress ----------
+    {
+      await openCatalog('en');
+      const expectedMain = ['sicilian', 'italian', 'caro-kann', 'french', 'london', 'queens-gambit', 'scotch', 'petrov', 'slav'];
+      const allCards = await page.ev(`Array.from(document.querySelectorAll('.opening-card')).map(c => ({ id: c.getAttribute('data-opening-id'), hasW: !!c.querySelector('[data-side="w"]'), hasB: !!c.querySelector('[data-side="b"]') }))`);
+      if (JSON.stringify(allCards.map(c => c.id)) !== JSON.stringify(expectedMain)) {
+        fail('catalog All order mismatch: ' + JSON.stringify(allCards.map(c => c.id)));
+      }
+      if (allCards.some(c => !c.hasW || !c.hasB)) {
+        fail('main opening card missing visible Play as White or Play as Black button');
+      }
+      const trapTags = await page.ev(`Array.from(document.querySelectorAll('.trap-tag')).map(t => t.getAttribute('data-trap-id') + ':' + t.getAttribute('data-side'))`);
+      if (!trapTags.includes('trap-scholars-mate:b') || !trapTags.includes('trap-legals-mate:w') || !trapTags.includes('trap-legals-mate:b') || trapTags.length !== 3) {
+        fail('expected Scholar(b) + Legal(w,b) in separate traps section, got: ' + JSON.stringify(trapTags));
+      }
+      // White filter must include White traps (Legal's Mate) and NOT Black-only traps (Scholar's Mate)
+      await page.ev(`document.querySelectorAll('.openings-filters button')[1].click()`); await sleep(150);
+      const whiteIds = await page.ev(`Array.from(document.querySelectorAll('.opening-card')).map(c => c.getAttribute('data-opening-id'))`);
+      if (!whiteIds.includes('trap-legals-mate') || whiteIds.includes('trap-scholars-mate') || whiteIds.length !== 10) {
+        fail('White filter traps mismatch: ' + JSON.stringify(whiteIds));
+      }
+      // Black filter must include Black traps (Scholar's Mate AND Legal's Mate Black defense)
+      await page.ev(`document.querySelectorAll('.openings-filters button')[2].click()`); await sleep(150);
+      const blackIds = await page.ev(`Array.from(document.querySelectorAll('.opening-card')).map(c => c.getAttribute('data-opening-id'))`);
+      if (!blackIds.includes('trap-scholars-mate') || !blackIds.includes('trap-legals-mate') || blackIds.length !== 11) {
+        fail('Black filter traps mismatch: ' + JSON.stringify(blackIds));
+      }
+      // Legacy progress preservation: seed trap-fl-sac + def-italian-bc5 in localStorage and verify Italian card reflects 2 / 8 completed
+      await page.ev(`localStorage.setItem('stappen-exam:openings:v1', JSON.stringify({ version: 1, completedLines: ['trap-fl-sac', 'def-italian-bc5'], studiedLines: ['trap-fld-polerio'] }))`);
+      await page.send('Page.reload'); await sleep(500);
+      await page.ev(`document.querySelectorAll('.header-nav button')[1].click()`); await sleep(200);
+      const itProg = await page.ev(`document.querySelector('.opening-card[data-opening-id="italian"] .opening-prog-row')?.textContent?.trim()`);
+      if (!itProg || !itProg.includes('2 / 8')) {
+        fail('legacy progress not reflected on unified Italian card: ' + itProg);
+      }
+      console.log('  unified catalog (#19): 9 main cards in exact popularity order with visible W/B buttons, traps shown in W/B filters, legacy progress preserved (' + itProg + ')');
     }
 
     // ---------- 3) mobile geometry ----------

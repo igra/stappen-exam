@@ -11,6 +11,7 @@ import type { PuzzleOutcome } from './components/PuzzleRunner';
 import ReviewBoard from './components/ReviewBoard';
 import OpeningsCatalog from './components/OpeningsCatalog';
 import OpeningTrainer from './components/OpeningTrainer';
+import type { Color } from 'chess.js';
 import type { Opening, OpeningMode } from './lib/openingsTypes';
 import { loadOpeningsProgress, markLineCompleted, markLineStudied, saveOpeningsProgress } from './lib/openingsStorage';
 import type { OpeningsProgress } from './lib/openingsStorage';
@@ -45,7 +46,7 @@ type View =
   | { name: 'practiceSetup'; step: Step; topics?: string[]; weak?: boolean }
   | { name: 'practice'; step: Step; topics: string[] }
   | { name: 'openings' }
-  | { name: 'openingTrainer'; opening: Opening; mode: OpeningMode; lineIndex: number };
+  | { name: 'openingTrainer'; opening: Opening; side: Color; mode: OpeningMode; lineIndex: number };
 
 function resultFromRecord(record: ExamRecord): ExamResult {
   return { record, missed: resolveMissedFromRecord(record, PUZZLES, RETIRED_PUZZLES) };
@@ -550,8 +551,8 @@ function Shell() {
     case 'review': content = <Review result={view.result} go={go} fromHistory={view.fromHistory} />; break;
     case 'practiceSetup': content = <PracticeSetup step={view.step} topics={view.topics} weak={view.weak} progress={progress} go={go} />; break;
     case 'practice': content = <Practice step={view.step} topics={view.topics} go={go} onResult={(topic, correct) => update((p) => recordTopicResult(p, view.step, topic, correct))} />; break;
-    case 'openings': content = <OpeningsCatalog progress={openingsProgress} onStart={(opening, mode, lineIndex = 0) => go({ name: 'openingTrainer', opening, mode, lineIndex })} />; break;
-    case 'openingTrainer': content = <OpeningTrainer key={`${view.opening.id}-${view.mode}-${view.lineIndex}`} opening={view.opening} initialMode={view.mode} initialLineIndex={view.lineIndex} progress={openingsProgress} onBack={() => go({ name: 'openings' })} onLineCompleted={(id) => updateOpenings((p) => markLineCompleted(p, id))} onLineStudied={(id) => updateOpenings((p) => markLineStudied(p, id))} />; break;
+    case 'openings': content = <OpeningsCatalog progress={openingsProgress} onStart={(opening, side, mode, lineIndex = 0) => go({ name: 'openingTrainer', opening, side, mode, lineIndex })} />; break;
+    case 'openingTrainer': content = <OpeningTrainer key={`${view.opening.id}-${view.side}-${view.mode}-${view.lineIndex}`} opening={view.opening} side={view.side} initialMode={view.mode} initialLineIndex={view.lineIndex} progress={openingsProgress} onBack={() => go({ name: 'openings' })} onLineCompleted={(id) => updateOpenings((p) => markLineCompleted(p, id))} onLineStudied={(id) => updateOpenings((p) => markLineStudied(p, id))} />; break;
   }
 
   return (

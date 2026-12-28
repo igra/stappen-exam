@@ -98,8 +98,12 @@ try {
       await ev("document.querySelectorAll('.header-nav button')[1].click()"); await sleep(200);
     };
     const openCard = async (opening, lang, mode) => {
-      await ev("(() => { const c = Array.from(document.querySelectorAll('.opening-card')).find(c => c.querySelector('h2')?.textContent.trim() === " + JSON.stringify(opening.title[lang]) + "); if (!c) throw new Error('card not found'); c.querySelector('" + (mode === 'drill' ? '.btn-secondary' : '.btn-primary') + "').click(); })()");
+      await ev("(() => { const c = Array.from(document.querySelectorAll('.opening-card')).find(c => c.querySelector('h2')?.textContent.trim() === " + JSON.stringify(opening.title[lang]) + "); if (!c) throw new Error('card not found'); c.querySelector('[data-side=\"" + opening.side + "\"]').click(); })()");
       await sleep(400);
+      if (mode === 'drill') {
+        await ev("document.querySelectorAll('.opening-mode-toggle button')[1].click()");
+        await sleep(400);
+      }
       await waitPlayer();
     };
     const waitPlayer = async () => {
@@ -118,8 +122,10 @@ try {
       " board: R('.opening-trainer .board-wrap'), statusBox: R('.opening-status'), whyBox: R('.why-box'), vh: innerHeight, ov: document.documentElement.scrollWidth > innerWidth," +
       " orientTopLeft: first?.getAttribute('data-square') }; })()");
 
-    const italian = openings.find((o) => o.id === 'italian');
-    const sicilian = openings.find((o) => o.id === 'sicilian');
+    const italianRaw = openings.find((o) => o.id === 'italian');
+    const sicilianRaw = openings.find((o) => o.id === 'sicilian');
+    const italian = { ...italianRaw, side: 'w', lines: italianRaw.sides.w };
+    const sicilian = { ...sicilianRaw, side: 'b', lines: sicilianRaw.sides.b };
 
     // ---------- 1) Study guidance ----------
     for (const op of [italian, sicilian]) {
