@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
+import type { Color } from 'chess.js';
 import { useI18n } from '../i18n/I18nContext';
-import { OPENINGS } from '../lib/openingsTypes';
+import { OPENINGS, getAllOpeningLines, getOpeningSides } from '../lib/openingsTypes';
 import type { Opening, OpeningMode } from '../lib/openingsTypes';
 import type { OpeningsProgress } from '../lib/openingsStorage';
 import MiniBoard from './MiniBoard';
@@ -9,7 +10,7 @@ type Filter = 'all' | 'w' | 'b' | 'trap';
 
 interface Props {
   progress: OpeningsProgress;
-  onStart: (opening: Opening, mode: OpeningMode, lineIndex?: number) => void;
+  onStart: (opening: Opening, side: Color, mode: OpeningMode, lineIndex?: number) => void;
 }
 
 export default function OpeningsCatalog({ progress, onStart }: Props) {
@@ -20,8 +21,8 @@ export default function OpeningsCatalog({ progress, onStart }: Props) {
 
   const counts = useMemo(() => ({
     all: OPENINGS.length,
-    w: OPENINGS.filter((o) => o.category === 'opening' && o.side === 'w').length,
-    b: OPENINGS.filter((o) => o.category === 'opening' && o.side === 'b').length,
+    w: OPENINGS.filter((o) => Boolean(o.sides.w?.length)).length,
+    b: OPENINGS.filter((o) => Boolean(o.sides.b?.length)).length,
     trap: OPENINGS.filter((o) => o.category === 'trap').length,
   }), []);
 
@@ -29,8 +30,8 @@ export default function OpeningsCatalog({ progress, onStart }: Props) {
 
   const visible = useMemo(() => {
     switch (filter) {
-      case 'w': return OPENINGS.filter((o) => o.category === 'opening' && o.side === 'w');
-      case 'b': return OPENINGS.filter((o) => o.category === 'opening' && o.side === 'b');
+      case 'w': return OPENINGS.filter((o) => Boolean(o.sides.w?.length));
+      case 'b': return OPENINGS.filter((o) => Boolean(o.sides.b?.length));
       case 'trap': return traps;
       default: return OPENINGS.filter((o) => o.category === 'opening');
     }
@@ -58,24 +59,43 @@ export default function OpeningsCatalog({ progress, onStart }: Props) {
 
       <div className="openings-grid">
         {visible.map((opening) => {
-          const total = opening.lines.length;
-          const done = opening.lines.filter((l) => completedSet.has(l.id)).length;
+          const sides = getOpeningSides(opening);
+          const allLines = getAllOpeningLines(opening);
+          const total = allLines.length;
+          const done = allLines.filter((l) => completedSet.has(l.id)).length;
           const allDone = total > 0 && done === total;
           const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
+          const whiteLines = opening.sides.w ?? [];
+          const blackLines = opening.sides.b ?? [];
+          const whiteDone = whiteLines.length > 0 && whiteLines.every((l) => completedSet.has(l.id));
+          const blackDone = blackLines.length > 0 && blackLines.every((l) => completedSet.has(l.id));
+
+          const previewOrientation: Color =
+            sides.length === 1 ? sides[0] : filter === 'b' ? 'b' : 'w';
+
           return (
-            <section key={opening.id} className={`step-card opening-card ${allDone ? 'is-passed' : ''}`}>
+            <section
+              key={opening.id}
+              data-opening-id={opening.id}
+              className={`step-card opening-card ${allDone ? 'is-passed' : ''}`}
+            >
               <div className="opening-card-top">
-                <MiniBoard fen={opening.previewFen} orientation={opening.side} />
+                <MiniBoard fen={opening.previewFen} orientation={previewOrientation} />
                 <div className="opening-card-meta">
                   <h2>{opening.title[lang]}</h2>
                   <div className="opening-moves-preview">{opening.previewMoves}</div>
                   <div className="opening-badges">
-                    <span className={`side-pill ${opening.side === 'w' ? 'side-w' : 'side-b'}`}>
-                      {opening.side === 'w' ? t('openings_sideWhite') : t('openings_sideBlack')}
-                    </span>
                     {opening.category === 'trap' && (
-                      <span className="side-pill side-trap">{t('openings_badgeTrap')}</span>
+                      <>
+                        {sides.map((s) => (
+                          <span key={s} className={`side-pill ${s === 'w' ? 'side-w' : 'side-b'}`}>
+                            <span aria-hidden="true">{s === 'w' ? '♔' : '♚'}</span>{' '}
+                            {s === 'w' ? t('openings_sideWhite') : t('openings_sideBlack')}
+                          </span>
+                        ))}
+                        <span className="side-pill side-trap">{t('openings_badgeTrap')}</span>
+                      </>
                     )}
                     {allDone && (
                       <span className="badge badge-pass">{t('openings_completed')}</span>
@@ -94,13 +114,31 @@ export default function OpeningsCatalog({ progress, onStart }: Props) {
                 </div>
               </div>
 
-              <div className="opening-actions">
-                <button type="button" className="btn btn-primary" onClick={() => onStart(opening, 'study', 0)}>
-                  {t('openings_modeStudy')}
-                </button>
-                <button type="button" className="btn btn-secondary" onClick={() => onStart(opening, 'drill', 0)}>
-                  {t('openings_modeDrill')}
-                </button>
+              <div className={`opening-actions ${sides.length === 1 ? 'opening-actions-single' : ''}`}>
+                {whiteLines.length > 0 && (
+                  <button
+                    type="button"
+                    data-side="w"
+                    className={`btn btn-side-w ${filter === 'w' ? 'is-focused' : ''}`}
+                    onClick={() => onStart(opening, 'w', 'study', 0)}
+                  >
+                    <span className="side-icon" aria-hidden="true">♔</span>
+                    <span>{t('openings_playWhite')}</span>
+                    {whiteDone && <span className="side-done-check" aria-hidden="true">✓</span>}
+                  </button>
+                )}
+                {blackLines.length > 0 && (
+                  <button
+                    type="button"
+                    data-side="b"
+                    className={`btn btn-side-b ${filter === 'b' ? 'is-focused' : ''}`}
+                    onClick={() => onStart(opening, 'b', 'study', 0)}
+                  >
+                    <span className="side-icon" aria-hidden="true">♚</span>
+                    <span>{t('openings_playBlack')}</span>
+                    {blackDone && <span className="side-done-check" aria-hidden="true">✓</span>}
+                  </button>
+                )}
               </div>
             </section>
           );
@@ -113,22 +151,29 @@ export default function OpeningsCatalog({ progress, onStart }: Props) {
             <span aria-hidden="true">⚡</span> {t('openings_trapsStripTitle')}
           </div>
           <div className="trap-strip-tags">
-            {traps.map((trap) => {
-              const allDone = trap.lines.every((l) => completedSet.has(l.id));
-              return (
-                <button
-                  key={trap.id}
-                  type="button"
-                  className={`trap-tag ${allDone ? 'is-done' : ''}`}
-                  onClick={() => onStart(trap, 'study', 0)}
-                >
-                  <span>{trap.title[lang]}</span>
-                  <span className="trap-tag-side">
-                    {trap.side === 'w' ? t('openings_sideWhiteShort') : t('openings_sideBlackShort')}
-                  </span>
-                  {allDone && <span aria-hidden="true">✓</span>}
-                </button>
-              );
+            {traps.flatMap((trap) => {
+              const trapSides = getOpeningSides(trap);
+              return trapSides.map((s) => {
+                const sideLines = trap.sides[s] ?? [];
+                const sideDone = sideLines.length > 0 && sideLines.every((l) => completedSet.has(l.id));
+                return (
+                  <button
+                    key={`${trap.id}-${s}`}
+                    type="button"
+                    data-trap-id={trap.id}
+                    data-side={s}
+                    className={`trap-tag ${sideDone ? 'is-done' : ''}`}
+                    onClick={() => onStart(trap, s, 'study', 0)}
+                  >
+                    <span>{trap.title[lang]}</span>
+                    <span className={`trap-tag-side ${s === 'w' ? 'side-w' : 'side-b'}`}>
+                      <span aria-hidden="true">{s === 'w' ? '♔' : '♚'}</span>{' '}
+                      {s === 'w' ? t('openings_sideWhite') : t('openings_sideBlack')}
+                    </span>
+                    {sideDone && <span aria-hidden="true">✓</span>}
+                  </button>
+                );
+              });
             })}
           </div>
         </section>

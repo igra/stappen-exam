@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
+import type { Color } from 'chess.js';
 import Board from './Board';
 import type { Arrow, BoardMove } from './Board';
 import { useI18n } from '../i18n/I18nContext';
@@ -9,6 +10,7 @@ import { drillMarksCompleted, drillResult, drillResultKey } from '../lib/opening
 
 interface Props {
   opening: Opening;
+  side: Color;
   initialMode: OpeningMode;
   initialLineIndex: number;
   progress: OpeningsProgress;
@@ -29,6 +31,7 @@ function formatMoveLabel(index: number, san: string): string {
 
 export default function OpeningTrainer({
   opening,
+  side,
   initialMode,
   initialLineIndex,
   progress,
@@ -38,11 +41,12 @@ export default function OpeningTrainer({
 }: Props) {
   const { lang, t } = useI18n();
   const [mode, setMode] = useState<OpeningMode>(initialMode);
+  const lines = opening.sides[side] ?? [];
   const [lineIdx, setLineIdx] = useState<number>(() =>
-    Math.min(Math.max(0, initialLineIndex), opening.lines.length - 1),
+    Math.min(Math.max(0, initialLineIndex), Math.max(0, lines.length - 1)),
   );
 
-  const line = opening.lines[lineIdx] ?? opening.lines[0];
+  const line = lines[lineIdx] ?? lines[0];
   const completedSet = useMemo(() => new Set(progress.completedLines), [progress.completedLines]);
 
   const onLineCompletedRef = useRef(onLineCompleted);
@@ -86,7 +90,7 @@ export default function OpeningTrainer({
       finishLine(curMode, curMistakes, curUsedHint, line.id);
       return;
     }
-    if (chess.turn() !== opening.side) {
+    if (chess.turn() !== side) {
       setPhase('opponent');
       later(() => {
         const expected = line.moves[nextPly];
@@ -105,7 +109,7 @@ export default function OpeningTrainer({
     } else {
       setPhase('player');
     }
-  }, [finishLine, line, opening.side]);
+  }, [finishLine, line, side]);
 
   const resetLine = useCallback((targetMode: OpeningMode = mode) => {
     clearTimers();
@@ -148,7 +152,7 @@ export default function OpeningTrainer({
     if (target_ >= line.moves.length) {
       setManualBrowse(false);
       finishLine('study', mistakes, usedHint, line.id);
-    } else if (c.turn() !== opening.side) {
+    } else if (c.turn() !== side) {
       // Stay on the opponent-to-move position; no auto-reply until the learner plays or restarts.
       setPhase('opponent');
       setManualBrowse(true);
@@ -156,7 +160,7 @@ export default function OpeningTrainer({
       setManualBrowse(false);
       setPhase('player');
     }
-  }, [mode, line, opening.side, finishLine, mistakes, usedHint]);
+  }, [mode, line, side, finishLine, mistakes, usedHint]);
 
   const expectedMoveDetail = useMemo(() => {
     if (phase !== 'player' || ply >= line.moves.length) return null;
@@ -223,14 +227,14 @@ export default function OpeningTrainer({
 
   const startWhyText = useMemo(() => {
     // Black openings at ply 0 (reached with Start/Prev): preview the idea of Black's first move.
-    if (mode !== 'study' || ply !== 0 || opening.side !== 'b') return null;
+    if (mode !== 'study' || ply !== 0 || side !== 'b') return null;
     const why = line.moves[1]?.why;
     return why ? { moveNum: formatMoveLabel(1, line.moves[1].san), text: why[lang] } : null;
-  }, [lang, line.moves, mode, opening.side, ply]);
+  }, [lang, line.moves, mode, side, ply]);
 
   const activeWhyText = useMemo(() => {
     for (let i = ply - 1; i >= 0; i--) {
-      const isPlayerPly = (opening.side === 'w' && i % 2 === 0) || (opening.side === 'b' && i % 2 === 1);
+      const isPlayerPly = (side === 'w' && i % 2 === 0) || (side === 'b' && i % 2 === 1);
       if (isPlayerPly && line.moves[i]?.why) {
         return {
           moveNum: formatMoveLabel(i, line.moves[i].san),
@@ -239,7 +243,7 @@ export default function OpeningTrainer({
       }
     }
     return null;
-  }, [lang, line.moves, opening.side, ply]);
+  }, [lang, line.moves, side, ply]);
 
   // Study teaches: whenever it is the learner's turn, show the expected move on the board.
   // Drill stays unguided unless the learner explicitly asks for a Hint.
@@ -252,16 +256,16 @@ export default function OpeningTrainer({
   }
 
   const totalPlayerMoves = useMemo(
-    () => line.moves.filter((_, i) => (opening.side === 'w' ? i % 2 === 0 : i % 2 === 1)).length,
-    [line.moves, opening.side],
+    () => line.moves.filter((_, i) => (side === 'w' ? i % 2 === 0 : i % 2 === 1)).length,
+    [line.moves, side],
   );
   const donePlayerMoves = useMemo(
-    () => line.moves.slice(0, ply).filter((_, i) => (opening.side === 'w' ? i % 2 === 0 : i % 2 === 1)).length,
-    [line.moves, opening.side, ply],
+    () => line.moves.slice(0, ply).filter((_, i) => (side === 'w' ? i % 2 === 0 : i % 2 === 1)).length,
+    [line.moves, side, ply],
   );
   const pct = totalPlayerMoves > 0 ? Math.round((donePlayerMoves / totalPlayerMoves) * 100) : 0;
 
-  const hasNextLine = lineIdx < opening.lines.length - 1;
+  const hasNextLine = lineIdx < lines.length - 1;
   const goNextLine = () => {
     if (hasNextLine) setLineIdx(lineIdx + 1);
     else setLineIdx(0);
@@ -272,7 +276,7 @@ export default function OpeningTrainer({
 
   const guidedMoveLabel = expectedMoveDetail ? formatMoveLabel(ply, expectedMoveDetail.san) : '';
   const studyTurnText = guidedMoveLabel
-    ? t(opening.side === 'w' ? 'openings_studyNextWhite' : 'openings_studyNextBlack', { move: guidedMoveLabel })
+    ? t(side === 'w' ? 'openings_studyNextWhite' : 'openings_studyNextBlack', { move: guidedMoveLabel })
       + (feedback?.kind === 'wrong' ? ' · ' + t('openings_wrongStudyShort') : '')
     : '';
 
@@ -290,7 +294,7 @@ export default function OpeningTrainer({
           ? (mode === 'study' ? t('openings_wrongStudy') : t('openings_wrongDrill'))
           : mode === 'study' && studyTurnText
             ? studyTurnText
-            : opening.side === 'w' ? t('openings_yourTurnWhite') : t('openings_yourTurnBlack');
+            : side === 'w' ? t('openings_yourTurnWhite') : t('openings_yourTurnBlack');
 
   return (
     <main className={'container opening-trainer ' + (mode === 'study' ? 'is-study' : 'is-drill')} data-mode={mode}>
@@ -311,14 +315,14 @@ export default function OpeningTrainer({
 
         <h1 className="opening-trainer-title">
           {opening.title[lang]}
-          <span className={`side-pill ${opening.side === 'w' ? 'side-w' : 'side-b'}`}>
-            {opening.side === 'w' ? t('openings_sideWhite') : t('openings_sideBlack')}
+          <span className={`side-pill ${side === 'w' ? 'side-w' : 'side-b'}`}>
+            <span aria-hidden="true">{side === 'w' ? '♔' : '♚'}</span> {side === 'w' ? t('openings_sideWhite') : t('openings_sideBlack')}
           </span>
         </h1>
 
-        {opening.lines.length > 1 && (
+        {lines.length > 1 && (
           <div className="opening-line-tabs" role="tablist" aria-label={t('openings_linesLabel')}>
-            {opening.lines.map((l, idx) => {
+            {lines.map((l, idx) => {
               const isDone = completedSet.has(l.id);
               return (
                 <button
@@ -337,7 +341,7 @@ export default function OpeningTrainer({
         )}
 
         <div className="opening-sub-meta">
-          <span>{t('openings_lineOf', { n: lineIdx + 1, total: opening.lines.length })} · {line.title[lang]}</span>
+          <span>{t('openings_lineOf', { n: lineIdx + 1, total: lines.length })} · {line.title[lang]}</span>
           <span>{t('openings_moveOf', { n: donePlayerMoves, total: totalPlayerMoves })}</span>
         </div>
         <div className="progress opening-trainer-progress">
@@ -350,7 +354,7 @@ export default function OpeningTrainer({
           <div className="board-wrap" data-fen={fen} data-ply={ply}>
             <Board
               fen={fen}
-              orientation={opening.side}
+              orientation={side}
               interactive={phase === 'player'}
               lastMove={lastMove}
               highlights={highlights}
@@ -480,7 +484,7 @@ export default function OpeningTrainer({
                     {mistakes === 0 && usedHint ? t('openings_retryNoHint') : t('openings_retryClean')}
                   </button>
                 )}
-                {opening.lines.length > 1 && (
+                {lines.length > 1 && (
                   <button type="button" className={cleanDrillDone ? 'btn btn-primary' : 'btn btn-secondary'} onClick={goNextLine}>
                     {hasNextLine ? t('openings_nextLine') : t('openings_firstLine')}
                   </button>
@@ -509,7 +513,7 @@ export default function OpeningTrainer({
                     {t('openings_restartLine')}
                   </button>
                 </div>
-                {opening.lines.length > 1 && (
+                {lines.length > 1 && (
                   <button type="button" className="btn btn-ghost" onClick={goNextLine}>
                     {hasNextLine ? t('openings_nextLine') : t('openings_firstLine')} →
                   </button>

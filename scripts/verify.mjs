@@ -833,8 +833,8 @@ console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6, d
 }
 
 
-// ---------- 8) Openings dataset validation ----------
-console.log('8) Openings dataset (legality, previewFen, 4-language parity)');
+// ---------- 8) Openings dataset validation (unified catalog #19) ----------
+console.log('8) Openings dataset (unified sides, popularity order, legacy IDs, 4-language parity)');
 {
   const openings = JSON.parse(fs.readFileSync(new URL('src/data/openings.json', root), 'utf8'));
   const requiredLangs = ['nl', 'en', 'de', 'ru'];
@@ -845,10 +845,27 @@ console.log('8) Openings dataset (legality, previewFen, 4-language parity)');
 
   if (!Array.isArray(openings) || openings.length === 0) fail('openings.json is empty');
 
+  // Verify exact Dot-approved popularity order (Lichess CC0 37,521-game 1000-1600 sample)
+  const expectedOrder = [
+    'sicilian',      // 2959
+    'italian',       // 2216 (includes Fried Liver / Fegatello)
+    'caro-kann',     // 2104
+    'french',        // 2042
+    'london',        // 1660
+    'queens-gambit', // 1222
+    'scotch',        // 1023
+    'petrov',        // 609
+    'slav',          // 247
+  ];
+  const mainOpenings = openings.filter((o) => o.category === 'opening');
+  const gotOrder = mainOpenings.map((o) => o.id);
+  if (JSON.stringify(gotOrder) !== JSON.stringify(expectedOrder)) {
+    fail(`main openings order mismatch: got ${JSON.stringify(gotOrder)}, expected ${JSON.stringify(expectedOrder)}`);
+  }
+
   for (const op of openings) {
     if (!op.id || seenOpeningIds.has(op.id)) fail(`duplicate/missing opening id: ${op.id}`);
     seenOpeningIds.add(op.id);
-    if (op.side !== 'w' && op.side !== 'b') fail(`opening ${op.id}: invalid side ${op.side}`);
     if (op.category !== 'opening' && op.category !== 'trap') fail(`opening ${op.id}: invalid category ${op.category}`);
     for (const l of requiredLangs) {
       if (!op.title || typeof op.title[l] !== 'string' || !op.title[l].trim()) {
@@ -860,39 +877,86 @@ console.log('8) Openings dataset (legality, previewFen, 4-language parity)');
     } catch {
       fail(`opening ${op.id}: invalid previewFen`);
     }
-    if (!Array.isArray(op.lines) || op.lines.length === 0) fail(`opening ${op.id}: no lines`);
+    if (!op.sides || typeof op.sides !== 'object') {
+      fail(`opening ${op.id}: missing sides object`);
+      continue;
+    }
+    if (op.category === 'opening') {
+      if (!Array.isArray(op.sides.w) || op.sides.w.length === 0) fail(`opening ${op.id}: missing White lines`);
+      if (!Array.isArray(op.sides.b) || op.sides.b.length === 0) fail(`opening ${op.id}: missing Black lines`);
+    } else {
+      const hasAny = (Array.isArray(op.sides.w) && op.sides.w.length > 0) || (Array.isArray(op.sides.b) && op.sides.b.length > 0);
+      if (!hasAny) fail(`trap ${op.id}: no lines for either side`);
+    }
 
-    for (const line of op.lines) {
-      if (!line.id || seenLineIds.has(line.id)) fail(`duplicate/missing line id: ${line.id}`);
-      seenLineIds.add(line.id);
-      for (const l of requiredLangs) {
-        if (!line.title || typeof line.title[l] !== 'string' || !line.title[l].trim()) {
-          fail(`line ${line.id}: missing title[${l}]`);
-        }
-      }
-      const c = new Chess();
-      if (!Array.isArray(line.moves) || line.moves.length < 8) fail(`line ${line.id}: too few moves`);
-      for (let i = 0; i < line.moves.length; i++) {
-        const turn = c.turn();
-        const mv = line.moves[i];
-        const applied = c.move(mv.san);
-        if (!applied) {
-          fail(`line ${line.id}: illegal move #${i + 1} (${mv.san})`);
-          break;
-        }
-        if (turn === op.side) {
-          for (const l of requiredLangs) {
-            if (!mv.why || typeof mv.why[l] !== 'string' || !mv.why[l].trim()) {
-              fail(`line ${line.id}: move #${i + 1} (${mv.san}) missing why[${l}]`);
-            }
+    for (const side of ['w', 'b']) {
+      const lines = op.sides[side];
+      if (!lines) continue;
+      if (!Array.isArray(lines) || lines.length === 0) fail(`opening ${op.id}: empty lines for side ${side}`);
+      for (const line of lines) {
+        if (!line.id || seenLineIds.has(line.id)) fail(`duplicate/missing line id: ${line.id}`);
+        seenLineIds.add(line.id);
+        for (const l of requiredLangs) {
+          if (!line.title || typeof line.title[l] !== 'string' || !line.title[l].trim()) {
+            fail(`line ${line.id}: missing title[${l}]`);
           }
         }
-        plyCount++;
+        const c = new Chess();
+        if (!Array.isArray(line.moves) || line.moves.length < 8) fail(`line ${line.id}: too few moves`);
+        for (let i = 0; i < line.moves.length; i++) {
+          const turn = c.turn();
+          const mv = line.moves[i];
+          const applied = c.move(mv.san);
+          if (!applied) {
+            fail(`line ${line.id}: illegal move #${i + 1} (${mv.san})`);
+            break;
+          }
+          if (turn === side) {
+            for (const l of requiredLangs) {
+              if (!mv.why || typeof mv.why[l] !== 'string' || !mv.why[l].trim()) {
+                fail(`line ${line.id}: move #${i + 1} (${mv.san}) missing why[${l}]`);
+              }
+            }
+          }
+          plyCount++;
+        }
+        lineCount++;
       }
-      lineCount++;
     }
   }
-  console.log(`  ${openings.length} openings/traps, ${lineCount} lines, ${plyCount} plies validated across nl/en/de/ru`);
+
+  // Verify ALL 28 legacy line IDs are preserved verbatim (including Fried Liver / Polerio under Italian)
+  const legacyLineIds = [
+    'italian-giuoco-piano', 'italian-pianissimo', 'italian-two-knights',
+    'london-classical', 'london-vs-bf5',
+    'qg-declined', 'qg-accepted',
+    'sicilian-open', 'sicilian-bowdler', 'sicilian-closed',
+    'caro-classical', 'caro-advance',
+    'french-advance', 'french-exchange',
+    'slav-main', 'slav-quiet',
+    'def-italian-bc5', 'def-italian-nf6',
+    'def-london-c5', 'def-london-qb6',
+    'def-qg-qgd', 'def-qg-c5-break',
+    'trap-scholar-qh5', 'trap-scholar-bc4',
+    'trap-fl-sac', 'trap-fl-na5', 'trap-fld-polerio',
+    'trap-legal-main',
+  ];
+  for (const id of legacyLineIds) {
+    if (!seenLineIds.has(id)) fail(`legacy line ID lost (breaks progress): ${id}`);
+  }
+
+  // Verify Fried Liver / Polerio lines live inside Italian Game
+  const italian = openings.find((o) => o.id === 'italian');
+  const itWhiteIds = new Set((italian?.sides?.w ?? []).map((l) => l.id));
+  const itBlackIds = new Set((italian?.sides?.b ?? []).map((l) => l.id));
+  if (!itWhiteIds.has('trap-fl-sac') || !itWhiteIds.has('trap-fl-na5')) {
+    fail('Fried Liver White lines must be inside Italian Game sides.w');
+  }
+  if (!itBlackIds.has('trap-fld-polerio')) {
+    fail('Fried Liver Polerio Black line must be inside Italian Game sides.b');
+  }
+
+  console.log(`  ${openings.length} openings/traps (${mainOpenings.length} unified main + ${openings.length - mainOpenings.length} traps), ${lineCount} lines, ${plyCount} plies validated across nl/en/de/ru; all ${legacyLineIds.length} legacy line IDs preserved`);
 }
 
 // ---------- 9) Openings UI regression (browser) ----------

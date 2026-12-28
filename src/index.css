@@ -459,7 +459,16 @@ h1{font-weight:600;letter-spacing:-.01em}
 .progress-bar.is-done { background: var(--good); }
 
 .opening-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
-.opening-actions .btn { padding: 8px 12px; font-size: 0.92rem; }
+.opening-actions.opening-actions-single { grid-template-columns: 1fr; }
+.opening-actions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 10px; font-size: 0.88rem; line-height: 1.2; text-align: center; min-width: 0; }
+.btn-side-w { background: #fbf8f1; color: var(--text); border: 1.5px solid #c9beab; font-weight: 700; }
+.btn-side-w:hover { background: #f3ecde; border-color: var(--primary); }
+.btn-side-b { background: #262930; color: #ffffff; border: 1.5px solid #262930; font-weight: 700; }
+.btn-side-b:hover { background: #16181d; border-color: #16181d; }
+.btn-side-w.is-focused, .btn-side-b.is-focused { box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 35%, transparent); }
+.side-icon { font-size: 1.05em; line-height: 1; flex-shrink: 0; }
+.side-done-check { font-size: 0.9em; color: var(--good); flex-shrink: 0; }
+.btn-side-b .side-done-check { color: #86efac; }
 
 /* Trap Strip */
 .trap-strip { margin-top: 20px; background: var(--panel); border: 1px dashed var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; }
@@ -468,7 +477,7 @@ h1{font-weight:600;letter-spacing:-.01em}
 .trap-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); background: color-mix(in srgb, var(--primary) 8%, var(--panel)); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
 .trap-tag:hover { background: color-mix(in srgb, var(--primary) 14%, var(--panel)); border-color: var(--primary); }
 .trap-tag.is-done { border-color: #86c7a5; color: var(--good); }
-.trap-tag-side { font-size: 0.72rem; font-weight: 700; opacity: 0.75; }
+.trap-tag-side { display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 700; border-radius: 999px; padding: 1px 7px; }
 
 /* Opening Trainer */
 .opening-trainer { max-width: 980px; }
@@ -582,9 +591,12 @@ h1{font-weight:600;letter-spacing:-.01em}
   .opening-controls .btn { padding: 6px 10px; font-size: 0.86rem; }
 }
 
-/* Keep the full Openings board visible on standard short laptop displays. */
-@media (min-width: 1000px) and (max-height: 740px) {
+/* Keep the full Openings board visible on standard short laptop displays (even with 5 Italian line tabs). */
+@media (min-width: 841px) and (max-height: 800px) {
+  .opening-trainer { padding-top: 10px; padding-bottom: 14px; }
   .opening-trainer-top { gap: 5px; margin-bottom: 8px; }
+  .opening-line-tab { font-size: 0.8rem; padding: 3px 9px; }
+  .opening-board-col .board-wrap { max-width: min(480px, calc(100dvh - 305px)) !important; }
 }
 
 /* Study guidance on phones (portrait): the next-move prompt and the idea of the move

@@ -13,7 +13,7 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 let failures = 0;
 const fail = (msg) => { failures++; console.log('  FAIL ' + msg); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const openings = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/openings.json'), 'utf8'));
+const openings = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/openings.json'), 'utf8')).flatMap(o => Object.entries(o.sides).map(([side, lines]) => ({ ...o, side, lines }))); 
 const { Chess } = await import(path.join(rootDir, 'node_modules/chess.js/dist/esm/chess.js'));
 const LANGS = ['nl', 'en', 'de', 'ru'];
 
@@ -101,9 +101,10 @@ try {
     };
     const openCard = async (opening, lang, mode) => {
       if (opening.category === 'trap') { await ev("document.querySelectorAll('.openings-filters button')[3].click()"); await sleep(200); }
-      const ok = await ev("(() => { const c = Array.from(document.querySelectorAll('.opening-card')).find(c => c.querySelector('h2')?.textContent.trim() === " + JSON.stringify(opening.title[lang]) + "); if (!c) return false; c.querySelector('" + (mode === 'drill' ? '.btn-secondary' : '.btn-primary') + "').click(); return true; })()");
+      const ok = await ev(`(() => { const c = document.querySelector('[data-opening-id="${opening.id}"]'); const b = c?.querySelector('[data-side="${opening.side}"]'); if (!b) return false; b.click(); return true; })()`);
       if (!ok) throw new Error('card not found ' + opening.id + ' ' + lang);
-      await sleep(400);
+      await sleep(500);
+      if (mode === 'drill') { await ev("document.querySelectorAll('.opening-mode-toggle button')[1].click()"); await sleep(500); }
       await waitPlayer();
     };
     const waitPlayer = async () => {
@@ -157,7 +158,7 @@ try {
 
     // ---------- 1) stepping through the whole line, both sides ----------
     for (const opId of ['italian', 'sicilian']) {
-      const op = openings.find((o) => o.id === opId);
+      const op = openings.find((o) => o.id === opId && o.side === (opId === 'italian' ? 'w' : 'b'));
       const line = op.lines[0];
       const n = line.moves.length;
       const lang = 'ru';
@@ -261,7 +262,7 @@ try {
         }
       }
     }
-    console.log('  geometry: ' + checks + ' checks (14 cards x 4 langs x Study/Drill x 7 viewports): board bottom within viewport, 0 overflow, Study nav present, Drill Hint above board and within viewport');
+    console.log('  geometry: ' + checks + ' checks (21 color repertoires x 4 langs x Study/Drill x 7 viewports): board bottom within viewport, 0 overflow, Study nav present, Drill Hint above board and within viewport');
     console.log('  worst board bottom: ' + Object.entries(worst).map(([k, v]) => k + '=' + v).join(', '));
     if (errors.length) fail('console/page errors: ' + errors.join(' | ')); else console.log('  0 console/page errors');
   }
