@@ -192,14 +192,9 @@ try {
         if (await ev("!!document.querySelector('.moves-box')")) fail('drill ' + op.id + ' ' + lang + ': move list visible');
         const wantTurn = T[lang][op.side === 'w' ? 'openings_yourTurnWhite' : 'openings_yourTurnBlack'];
         if (s.status !== wantTurn) fail('drill ' + op.id + ' ' + lang + ': status "' + s.status + '" != "' + wantTurn + '"');
-        // explicit Hint reveals the arrow
-        await ev("Array.from(document.querySelectorAll('.drill-hint-btn')).find(b => b.textContent.trim() === " + JSON.stringify(T[lang].openings_hint) + ")?.click()");
-        await sleep(120);
-        s = await state();
-        if (s.arrows.length !== 1 || s.arrows[0] !== exp.from + exp.to) fail('drill ' + op.id + ' ' + lang + ': Hint did not reveal arrow ' + exp.from + exp.to + ' (' + JSON.stringify(s.arrows) + ')');
-        if (!s.hl.includes(exp.from)) fail('drill ' + op.id + ' ' + lang + ': Hint did not highlight ' + exp.from);
+        if (await ev("!!document.querySelector('.drill-hint-btn')")) fail('drill ' + op.id + ' ' + lang + ': Hint button exists');
       }
-      console.log('  drill ' + lang + ': no arrow/highlight/SAN/why before Hint (Italian, Sicilian); Hint reveals the arrow');
+      console.log('  drill ' + lang + ': no arrow/highlight/SAN/why (Italian, Sicilian); no Hint button');
     }
     // switching Study -> Drill removes guidance
     await openCatalog('en');

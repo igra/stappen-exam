@@ -169,9 +169,9 @@ try {
     // Play a whole line through the board. side 'w' -> Italian Game line 1.
     const italian = openings.find((o) => o.id === 'italian');
     const line = italian.sides.w[0];
-    const playLine = async ({ hintOnFirst = false, wrongFirst = false } = {}) => {
+    const playLine = async ({ wrongFirst = false } = {}) => {
       const c = new Chess();
-      let hinted = false, wronged = false, wrongText = null;
+      let wronged = false, wrongText = null;
       for (let i = 0; i < line.moves.length; i++) {
         const san = line.moves[i].san;
         if (c.turn() === 'w') {
@@ -182,11 +182,7 @@ try {
             await page.clickSquare(alt.from); await page.clickSquare(alt.to); await sleep(120);
             wrongText = await page.ev(`document.querySelector('.opening-status')?.textContent?.trim()`);
           }
-          if (hintOnFirst && !hinted) {
-            hinted = true;
-            await page.ev(`Array.from(document.querySelectorAll('.drill-hint-btn'))[0]?.click()`);
-            await sleep(80);
-          }
+
           const mv = new Chess(c.fen()); const m = mv.move(san);
           await page.clickSquare(m.from); await page.clickSquare(m.to);
           await sleep(120);
@@ -201,25 +197,16 @@ try {
     };
 
     for (const lang of ['nl', 'en', 'de', 'ru']) {
-      // hint used, no mistakes
-      await openCatalog(lang);
-      const instr = await (async () => { await openCard(italian.title[lang], 'drill'); return page.ev(`document.querySelector('.drill-info-box .why-box-text')?.textContent?.trim()`); })();
-      if (instr !== T[lang].openings_drillHint) fail(`${lang}: drill instructions mismatch: ${instr}`);
-      const hintRun = await playLine({ hintOnFirst: true, wrongFirst: true });
-      if (hintRun.wrongText !== T[lang].openings_wrongDrill) fail(`${lang}: drill wrong-move feedback "${hintRun.wrongText}" != "${T[lang].openings_wrongDrill}"`);
-      // wrongFirst adds a mistake, so redo hint-only run separately
       await openCatalog(lang);
       await openCard(italian.title[lang], 'drill');
-      const h = await playLine({ hintOnFirst: true });
-      if (h.status !== T[lang].openings_doneWithHint) fail(`${lang}: hint-used drill result "${h.status}" != "${T[lang].openings_doneWithHint}"`);
-      if (h.completed.includes(line.id)) fail(`${lang}: hint-used drill marked ${line.id} completed`);
-      const retry = await page.ev(`Array.from(document.querySelectorAll('.opening-controls button')).map(b => b.textContent.trim()).join(' | ')`);
-      if (!retry.includes(T[lang].openings_retryNoHint)) fail(`${lang}: retry-without-hints button missing (${retry})`);
-
+      const instr = await page.ev(`document.querySelector('.drill-info-box .why-box-text')?.textContent?.trim()`);
+      if (instr !== T[lang].openings_drillHint) fail(`${lang}: drill instructions mismatch: ${instr}`);
+      if (await page.ev(`!!document.querySelector('.drill-hint-btn, .moves-box, .study-nav, .opening-trainer .board [data-arrow-from]')`)) fail(`${lang}: Drill leaked guidance`);
       // mistakes run (no hint)
       await openCatalog(lang);
       await openCard(italian.title[lang], 'drill');
       const mres = await playLine({ wrongFirst: true });
+      if (mres.wrongText !== T[lang].openings_wrongDrill) fail(`${lang}: wrong move feedback mismatch`);
       const expMist = T[lang].openings_doneWithMistakes.replace('{n}', '1');
       if (mres.status !== expMist) fail(`${lang}: mistakes drill result "${mres.status}" != "${expMist}"`);
       if (mres.completed.includes(line.id)) fail(`${lang}: drill with mistakes marked completed`);
@@ -230,7 +217,7 @@ try {
       const clean = await playLine();
       if (clean.status !== T[lang].openings_doneClean) fail(`${lang}: clean drill result "${clean.status}" != "${T[lang].openings_doneClean}"`);
       if (!clean.completed.includes(line.id)) fail(`${lang}: clean drill did not mark ${line.id} completed`);
-      console.log(`  ${lang}: hint-used -> "${h.status}" (not completed); mistakes -> not completed; clean -> completed; wrong move -> "${hintRun.wrongText}"`);
+      console.log(`  ${lang}: no hints; mistakes -> not completed; clean -> completed; wrong move -> "${mres.wrongText}"`);
     }
 
     // ---------- exam exit guard (Issue #14) ----------
@@ -274,33 +261,16 @@ try {
       console.log(`  exam exit ${lang} timed=${timed}: cancel preserved position, confirmation exited, no false history`);
     }
 
-    // ---------- 2b) Unified catalog (#19): 1 card per opening, both visible W/B buttons, popularity order, traps in W/B filters, legacy progress ----------
+    // ---------- 2b) Simplified catalog (#23): learner order, always-visible trap cards ----------
     {
       await openCatalog('en');
-      const expectedMain = ['sicilian', 'italian', 'caro-kann', 'french', 'london', 'queens-gambit', 'scotch', 'petrov', 'slav'];
+      const expectedMain = ['italian', 'scotch', 'london', 'queens-gambit', 'petrov', 'caro-kann', 'french', 'sicilian', 'slav'];
       const allCards = await page.ev(`Array.from(document.querySelectorAll('.opening-card')).map(c => ({ id: c.getAttribute('data-opening-id'), hasW: !!c.querySelector('[data-side="w"]'), hasB: !!c.querySelector('[data-side="b"]') }))`);
-      if (JSON.stringify(allCards.map(c => c.id)) !== JSON.stringify(expectedMain)) {
-        fail('catalog All order mismatch: ' + JSON.stringify(allCards.map(c => c.id)));
-      }
-      if (allCards.some(c => !c.hasW || !c.hasB)) {
-        fail('main opening card missing visible Play as White or Play as Black button');
-      }
-      const trapTags = await page.ev(`Array.from(document.querySelectorAll('.trap-tag')).map(t => t.getAttribute('data-trap-id') + ':' + t.getAttribute('data-side'))`);
-      if (!trapTags.includes('trap-scholars-mate:b') || !trapTags.includes('trap-legals-mate:w') || !trapTags.includes('trap-legals-mate:b') || trapTags.length !== 3) {
-        fail('expected Scholar(b) + Legal(w,b) in separate traps section, got: ' + JSON.stringify(trapTags));
-      }
-      // White filter must include White traps (Legal's Mate) and NOT Black-only traps (Scholar's Mate)
-      await page.ev(`document.querySelectorAll('.openings-filters button')[1].click()`); await sleep(150);
-      const whiteIds = await page.ev(`Array.from(document.querySelectorAll('.opening-card')).map(c => c.getAttribute('data-opening-id'))`);
-      if (!whiteIds.includes('trap-legals-mate') || whiteIds.includes('trap-scholars-mate') || whiteIds.length !== 10) {
-        fail('White filter traps mismatch: ' + JSON.stringify(whiteIds));
-      }
-      // Black filter must include Black traps (Scholar's Mate AND Legal's Mate Black defense)
-      await page.ev(`document.querySelectorAll('.openings-filters button')[2].click()`); await sleep(150);
-      const blackIds = await page.ev(`Array.from(document.querySelectorAll('.opening-card')).map(c => c.getAttribute('data-opening-id'))`);
-      if (!blackIds.includes('trap-scholars-mate') || !blackIds.includes('trap-legals-mate') || blackIds.length !== 11) {
-        fail('Black filter traps mismatch: ' + JSON.stringify(blackIds));
-      }
+      if (JSON.stringify(allCards.slice(0, 9).map(c => c.id)) !== JSON.stringify(expectedMain) || allCards.length !== 11) fail('catalog order/card count mismatch: ' + JSON.stringify(allCards));
+      if (allCards.slice(0, 9).some(c => !c.hasW || !c.hasB)) fail('main card missing either side');
+      const traps = allCards.slice(9);
+      if (JSON.stringify(traps) !== JSON.stringify([{id:'trap-scholars-mate',hasW:false,hasB:true},{id:'trap-legals-mate',hasW:true,hasB:true}])) fail('trap card sides mismatch: '+JSON.stringify(traps));
+      if (await page.ev(`!!document.querySelector('.openings-filters, .trap-strip, .trap-tag') || !document.querySelector('.openings-traps h2')`)) fail('redundant filters or missing Traps section');
       // Legacy progress preservation: seed trap-fl-sac + def-italian-bc5 in localStorage and verify Italian card reflects 2 / 8 completed
       await page.ev(`localStorage.setItem('stappen-exam:openings:v1', JSON.stringify({ version: 1, completedLines: ['trap-fl-sac', 'def-italian-bc5'], studiedLines: ['trap-fld-polerio'] }))`);
       await page.send('Page.reload'); await sleep(500);
@@ -309,7 +279,7 @@ try {
       if (!itProg || !itProg.includes('2 / 8')) {
         fail('legacy progress not reflected on unified Italian card: ' + itProg);
       }
-      console.log('  unified catalog (#19): 9 main cards in exact popularity order with visible W/B buttons, traps shown in W/B filters, legacy progress preserved (' + itProg + ')');
+      console.log('  unified catalog (#19): 9 main cards in learner order, visible W/B buttons, regular traps without filters, legacy progress preserved (' + itProg + ')');
     }
 
     // ---------- 3) mobile geometry ----------
@@ -354,18 +324,14 @@ try {
           const m = await page.ev(`(() => { const hs = Array.from(document.querySelectorAll('.drill-hint-btn')); const b = document.querySelector('.opening-trainer .board-wrap').getBoundingClientRect(); const r = hs[0]?.getBoundingClientRect(); return { n: hs.length, top: r ? r.top + scrollY : null, bottom: r ? r.bottom + scrollY : null, boardTop: b.top + scrollY, nav: !!document.querySelector('.study-nav'), arrows: document.querySelectorAll('.opening-trainer .board [data-arrow-from]').length, vh: innerHeight, sy: scrollY, ov: document.documentElement.scrollWidth > innerWidth }; })()`);
           hintChecks++;
           const tag = `drill hint ${lang} ${card.id} ${w}x${h}`;
-          if (m.n !== 1) fail(`${tag}: expected exactly one Hint button, found ${m.n}`);
-          else {
-            if (m.bottom > m.vh + 0.5 || m.top < -0.5) fail(`${tag}: Hint button ${Math.round(m.top)}-${Math.round(m.bottom)} not fully within viewport ${m.vh}`);
-            if (m.bottom > m.boardTop + 0.5) fail(`${tag}: Hint button is not above the board`);
-          }
+          if (m.n !== 0) fail(`${tag}: no Hint button allowed, found ${m.n}`);
           if (m.nav) fail(`${tag}: Study navigation visible in Drill`);
           if (m.arrows) fail(`${tag}: Drill arrow shown without Hint`);
           if (m.ov) fail(`${tag}: horizontal overflow`);
         }
       }
     }
-    console.log(`  drill Hint placement: ${hintChecks} checks (4 langs × 3 cards × 390x844/320x568/402x874), single Hint above the board and fully visible without scrolling`);
+    console.log(`  drill Hint placement: ${hintChecks} checks (4 langs × 3 cards × 390x844/320x568/402x874), no Hint or spoilers`);
 
     // ---------- 4) exam / practice layout vs origin/main ----------
     const measurePlay = async (p, url) => {
