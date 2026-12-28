@@ -471,6 +471,110 @@
               }
             }
           ]
+        },
+        {
+          "id": "italian-w-evans",
+          "title": {
+            "nl": "Evansgambiet (4.b4)",
+            "en": "Evans Gambit (4.b4)",
+            "de": "Evans-Gambit (4.b4)",
+            "ru": "Гамбит Эванса (4.b4)"
+          },
+          "moves": [
+            {
+              "san": "e4",
+              "why": {
+                "nl": "Neemt het centrum in en opent lijnen voor loper en dame.",
+                "en": "Claims the center and opens lines for the bishop and queen.",
+                "de": "Besetzt das Zentrum und öffnet Linien für Läufer und Dame.",
+                "ru": "Захватывает центр и открывает диагонали слону и ферзю."
+              }
+            },
+            {
+              "san": "e5"
+            },
+            {
+              "san": "Nf3",
+              "why": {
+                "nl": "Ontwikkelt het paard naar een actief veld en valt e5 aan.",
+                "en": "Develops the knight actively and attacks the e5 pawn.",
+                "de": "Entwickelt den Springer aktiv und greift den Bauern auf e5 an.",
+                "ru": "Выводит коня на активное поле и сразу атакует пешку e5."
+              }
+            },
+            {
+              "san": "Nc6"
+            },
+            {
+              "san": "Bc4",
+              "why": {
+                "nl": "Richt de loper op het zwakke veld f7 en bereidt rokade voor.",
+                "en": "Aims the bishop at the weak f7 square and prepares castling.",
+                "de": "Zielt mit dem Läufer auf das schwache Feld f7 und bereitet die Rochade vor.",
+                "ru": "Нацеливает слона на самое слабое поле f7 и готовит рокировку."
+              }
+            },
+            {
+              "san": "Bc5"
+            },
+            {
+              "san": "b4",
+              "why": {
+                "nl": "Offert de b-pion om ontwikkelingstempo te winnen.",
+                "en": "Offers the b-pawn to gain development time.",
+                "de": "Opfert den b-Bauern, um Entwicklungstempi zu gewinnen.",
+                "ru": "Жертвует пешку b ради темпов развития."
+              }
+            },
+            {
+              "san": "Bxb4"
+            },
+            {
+              "san": "c3",
+              "why": {
+                "nl": "Valt de loper aan en wint een tempo.",
+                "en": "Attacks the bishop and gains time.",
+                "de": "Greift den Läufer an und gewinnt ein Tempo.",
+                "ru": "Нападает на слона с темпом."
+              }
+            },
+            {
+              "san": "Ba5"
+            },
+            {
+              "san": "d4",
+              "why": {
+                "nl": "Bezet of bestrijdt het centrum.",
+                "en": "Occupies or challenges the center.",
+                "de": "Besetzt oder bekämpft das Zentrum.",
+                "ru": "Захватывает пространство в центре."
+              }
+            },
+            {
+              "san": "exd4"
+            },
+            {
+              "san": "O-O",
+              "why": {
+                "nl": "Brengt de koning in veiligheid.",
+                "en": "Brings the king to safety.",
+                "de": "Bringt den König in Sicherheit.",
+                "ru": "Уводит короля в безопасность."
+              }
+            },
+            {
+              "san": "Nf6"
+            },
+            {
+              "san": "cxd4",
+              "why": {
+                "nl": "Slaat terug op d4.",
+                "en": "Recaptures on d4.",
+                "de": "Schlägt auf d4 zurück.",
+                "ru": "Отбивает на d4."
+              }
+            }
+          ]
         }
       ],
       "b": [
@@ -744,6 +848,190 @@
                 "de": "Vertreibt den Springer auf g5 und übernimmt die Initiative.",
                 "ru": "Прогоняет коня с g5 и перехватывает инициативу."
               }
+            }
+          ]
+        },
+        {
+          "id": "italian-b-evans",
+          "title": {
+            "nl": "Evansgambiet (4.b4)",
+            "en": "Evans Gambit (4.b4)",
+            "de": "Evans-Gambit (4.b4)",
+            "ru": "Гамбит Эванса (4.b4)"
+          },
+          "moves": [
+            {
+              "san": "e4"
+            },
+            {
+              "san": "e5",
+              "why": {
+                "nl": "Pakt gelijke ruimte in het centrum.",
+                "en": "Claims an equal share of the center.",
+                "de": "Beansprucht gleichen Raum im Zentrum.",
+                "ru": "Занимает равную долю центра."
+              }
+            },
+            {
+              "san": "Nf3"
+            },
+            {
+              "san": "Nc6",
+              "why": {
+                "nl": "Verdedigt e5 terwijl een stuk naar het centrum gaat.",
+                "en": "Defends e5 while developing a piece toward the center.",
+                "de": "Deckt e5 und entwickelt dabei eine Figur ins Zentrum.",
+                "ru": "Защищает пешку e5 с одновременным развитием коня."
+              }
+            },
+            {
+              "san": "Bc4"
+            },
+            {
+              "san": "Bc5",
+              "why": {
+                "nl": "Ontwikkelt de loper actief en kijkt alvast naar f2.",
+                "en": "Develops the bishop actively, eyeing f2.",
+                "de": "Entwickelt den Läufer aktiv mit Blick auf f2.",
+                "ru": "Активно выводит слона, прицеливаясь к полю f2."
+              }
+            },
+            {
+              "san": "b4"
+            },
+            {
+              "san": "Bxb4",
+              "why": {
+                "nl": "Neemt de aangeboden gambietpion.",
+                "en": "Accepts the gambit pawn.",
+                "de": "Nimmt den angebotenen Gambitbauern an.",
+                "ru": "Принимает жертву пешки."
+              }
+            },
+            {
+              "san": "c3"
+            },
+            {
+              "san": "Ba5",
+              "why": {
+                "nl": "Behoudt de loper op een nuttig veld.",
+                "en": "Keeps the bishop on a useful square.",
+                "de": "Behält den Läufer auf einem nützlichen Feld.",
+                "ru": "Сохраняет слона на полезном поле."
+              }
+            },
+            {
+              "san": "d4"
+            },
+            {
+              "san": "exd4",
+              "why": {
+                "nl": "Slaat in het centrum.",
+                "en": "Captures in the center.",
+                "de": "Schlägt im Zentrum.",
+                "ru": "Берёт в центре."
+              }
+            },
+            {
+              "san": "O-O"
+            },
+            {
+              "san": "Nf6",
+              "why": {
+                "nl": "Ontwikkelt het paard naar het centrum.",
+                "en": "Develops the knight toward the center.",
+                "de": "Entwickelt den Springer in Richtung Zentrum.",
+                "ru": "Развивает коня к центру."
+              }
+            },
+            {
+              "san": "cxd4"
+            }
+          ]
+        },
+        {
+          "id": "italian-b-classical-center",
+          "title": {
+            "nl": "Klassiek Giuoco Piano (c3/d4)",
+            "en": "Classical Giuoco Piano (c3/d4)",
+            "de": "Klassisches Giuoco Piano (c3/d4)",
+            "ru": "Классическая итальянка (c3/d4)"
+          },
+          "moves": [
+            {
+              "san": "e4"
+            },
+            {
+              "san": "e5",
+              "why": {
+                "nl": "Pakt gelijke ruimte in het centrum.",
+                "en": "Claims an equal share of the center.",
+                "de": "Beansprucht gleichen Raum im Zentrum.",
+                "ru": "Занимает равную долю центра."
+              }
+            },
+            {
+              "san": "Nf3"
+            },
+            {
+              "san": "Nc6",
+              "why": {
+                "nl": "Verdedigt e5 terwijl een stuk naar het centrum gaat.",
+                "en": "Defends e5 while developing a piece toward the center.",
+                "de": "Deckt e5 und entwickelt dabei eine Figur ins Zentrum.",
+                "ru": "Защищает пешку e5 с одновременным развитием коня."
+              }
+            },
+            {
+              "san": "Bc4"
+            },
+            {
+              "san": "Bc5",
+              "why": {
+                "nl": "Ontwikkelt de loper actief en kijkt alvast naar f2.",
+                "en": "Develops the bishop actively, eyeing f2.",
+                "de": "Entwickelt den Läufer aktiv mit Blick auf f2.",
+                "ru": "Активно выводит слона, прицеливаясь к полю f2."
+              }
+            },
+            {
+              "san": "c3"
+            },
+            {
+              "san": "Nf6",
+              "why": {
+                "nl": "Valt e4 aan en bereidt korte rokade voor.",
+                "en": "Counterattacks e4 and prepares kingside castling.",
+                "de": "Greift e4 an und bereitet die kurze Rochade vor.",
+                "ru": "Контратакует пешку e4 и готовит короткую рокировку."
+              }
+            },
+            {
+              "san": "d4"
+            },
+            {
+              "san": "exd4",
+              "why": {
+                "nl": "Slaat in het centrum.",
+                "en": "Captures in the center.",
+                "de": "Schlägt im Zentrum.",
+                "ru": "Берёт в центре."
+              }
+            },
+            {
+              "san": "cxd4"
+            },
+            {
+              "san": "Bb4+",
+              "why": {
+                "nl": "Ontwikkelt de loper met schaak.",
+                "en": "Develops the bishop with check.",
+                "de": "Entwickelt den Läufer mit Schach.",
+                "ru": "Развивает слона с шахом."
+              }
+            },
+            {
+              "san": "Bd2"
             }
           ]
         }
@@ -1116,6 +1404,217 @@
               }
             }
           ]
+        },
+        {
+          "id": "spanish-w-exchange",
+          "title": {
+            "nl": "Ruilvariant (4.Lxc6)",
+            "en": "Exchange Variation (4.Bxc6)",
+            "de": "Abtauschvariante (4.Lxc6)",
+            "ru": "Разменный вариант (4.Сxc6)"
+          },
+          "moves": [
+            {
+              "san": "e4",
+              "why": {
+                "nl": "Neemt het centrum in en opent lijnen voor loper en dame.",
+                "en": "Claims the center and opens lines for the bishop and queen.",
+                "de": "Besetzt das Zentrum und öffnet Linien für Läufer und Dame.",
+                "ru": "Захватывает центр и открывает диагонали слону и ферзю."
+              }
+            },
+            {
+              "san": "e5"
+            },
+            {
+              "san": "Nf3",
+              "why": {
+                "nl": "Ontwikkelt het paard naar een actief veld en valt e5 aan.",
+                "en": "Develops the knight actively and attacks the e5 pawn.",
+                "de": "Entwickelt den Springer aktiv und greift den Bauern auf e5 an.",
+                "ru": "Выводит коня на активное поле и сразу атакует пешку e5."
+              }
+            },
+            {
+              "san": "Nc6"
+            },
+            {
+              "san": "Bb5",
+              "why": {
+                "nl": "Ontwikkelt de loper en zet druk op Pc6, dat e5 verdedigt.",
+                "en": "Develops the bishop and pressures the c6-knight, which defends e5.",
+                "de": "Entwickelt den Läufer und setzt Sc6 unter Druck, der e5 deckt.",
+                "ru": "Развивает слона и давит на коня c6, защищающего e5."
+              }
+            },
+            {
+              "san": "a6"
+            },
+            {
+              "san": "Bxc6",
+              "why": {
+                "nl": "Ruilt de loper tegen het paard en verandert zwarts pionnenstructuur.",
+                "en": "Trades the bishop for the knight, changing Black’s pawn structure.",
+                "de": "Tauscht den Läufer gegen den Springer und verändert Schwarz’ Bauernstruktur.",
+                "ru": "Разменивает слона на коня, меняя структуру пешек чёрных."
+              }
+            },
+            {
+              "san": "dxc6"
+            },
+            {
+              "san": "O-O",
+              "why": {
+                "nl": "Brengt de koning in veiligheid.",
+                "en": "Brings the king to safety.",
+                "de": "Bringt den König in Sicherheit.",
+                "ru": "Уводит короля в безопасность."
+              }
+            },
+            {
+              "san": "f6"
+            },
+            {
+              "san": "d4",
+              "why": {
+                "nl": "Bezet of bestrijdt het centrum.",
+                "en": "Occupies or challenges the center.",
+                "de": "Besetzt oder bekämpft das Zentrum.",
+                "ru": "Захватывает пространство в центре."
+              }
+            },
+            {
+              "san": "exd4"
+            },
+            {
+              "san": "Qxd4",
+              "why": {
+                "nl": "Slaat terug op d4.",
+                "en": "Recaptures on d4.",
+                "de": "Schlägt auf d4 zurück.",
+                "ru": "Отбивает на d4."
+              }
+            },
+            {
+              "san": "Qxd4"
+            },
+            {
+              "san": "Nxd4",
+              "why": {
+                "nl": "Slaat terug op d4.",
+                "en": "Recaptures on d4.",
+                "de": "Schlägt auf d4 zurück.",
+                "ru": "Отбивает на d4."
+              }
+            }
+          ]
+        },
+        {
+          "id": "spanish-w-open",
+          "title": {
+            "nl": "Open Spaans (5...Pxe4)",
+            "en": "Open Spanish (5...Nxe4)",
+            "de": "Offenes Spanisch (5...Sxe4)",
+            "ru": "Открытая испанка (5...Кxe4)"
+          },
+          "moves": [
+            {
+              "san": "e4",
+              "why": {
+                "nl": "Neemt het centrum in en opent lijnen voor loper en dame.",
+                "en": "Claims the center and opens lines for the bishop and queen.",
+                "de": "Besetzt das Zentrum und öffnet Linien für Läufer und Dame.",
+                "ru": "Захватывает центр и открывает диагонали слону и ферзю."
+              }
+            },
+            {
+              "san": "e5"
+            },
+            {
+              "san": "Nf3",
+              "why": {
+                "nl": "Ontwikkelt het paard naar een actief veld en valt e5 aan.",
+                "en": "Develops the knight actively and attacks the e5 pawn.",
+                "de": "Entwickelt den Springer aktiv und greift den Bauern auf e5 an.",
+                "ru": "Выводит коня на активное поле и сразу атакует пешку e5."
+              }
+            },
+            {
+              "san": "Nc6"
+            },
+            {
+              "san": "Bb5",
+              "why": {
+                "nl": "Ontwikkelt de loper en zet druk op Pc6, dat e5 verdedigt.",
+                "en": "Develops the bishop and pressures the c6-knight, which defends e5.",
+                "de": "Entwickelt den Läufer und setzt Sc6 unter Druck, der e5 deckt.",
+                "ru": "Развивает слона и давит на коня c6, защищающего e5."
+              }
+            },
+            {
+              "san": "a6"
+            },
+            {
+              "san": "Ba4",
+              "why": {
+                "nl": "Behoudt de loper en de druk op c6.",
+                "en": "Keeps the bishop and its pressure on c6.",
+                "de": "Behält den Läufer und den Druck auf c6.",
+                "ru": "Сохраняет слона и давление на c6."
+              }
+            },
+            {
+              "san": "Nf6"
+            },
+            {
+              "san": "O-O",
+              "why": {
+                "nl": "Brengt de koning in veiligheid.",
+                "en": "Brings the king to safety.",
+                "de": "Bringt den König in Sicherheit.",
+                "ru": "Уводит короля в безопасность."
+              }
+            },
+            {
+              "san": "Nxe4"
+            },
+            {
+              "san": "d4",
+              "why": {
+                "nl": "Bezet of bestrijdt het centrum.",
+                "en": "Occupies or challenges the center.",
+                "de": "Besetzt oder bekämpft das Zentrum.",
+                "ru": "Захватывает пространство в центре."
+              }
+            },
+            {
+              "san": "b5"
+            },
+            {
+              "san": "Bb3",
+              "why": {
+                "nl": "Behoudt de loper op een nuttig veld.",
+                "en": "Keeps the bishop on a useful square.",
+                "de": "Behält den Läufer auf einem nützlichen Feld.",
+                "ru": "Сохраняет слона на полезном поле."
+              }
+            },
+            {
+              "san": "d5"
+            },
+            {
+              "san": "dxe5",
+              "why": {
+                "nl": "Slaat in het centrum.",
+                "en": "Captures in the center.",
+                "de": "Schlägt im Zentrum.",
+                "ru": "Берёт в центре."
+              }
+            },
+            {
+              "san": "Be6"
+            }
+          ]
         }
       ],
       "b": [
@@ -1466,6 +1965,211 @@
               "san": "Ba4"
             }
           ]
+        },
+        {
+          "id": "spanish-b-exchange",
+          "title": {
+            "nl": "Ruilvariant (4.Lxc6)",
+            "en": "Exchange Variation (4.Bxc6)",
+            "de": "Abtauschvariante (4.Lxc6)",
+            "ru": "Разменный вариант (4.Сxc6)"
+          },
+          "moves": [
+            {
+              "san": "e4"
+            },
+            {
+              "san": "e5",
+              "why": {
+                "nl": "Pakt gelijke ruimte in het centrum.",
+                "en": "Claims an equal share of the center.",
+                "de": "Beansprucht gleichen Raum im Zentrum.",
+                "ru": "Занимает равную долю центра."
+              }
+            },
+            {
+              "san": "Nf3"
+            },
+            {
+              "san": "Nc6",
+              "why": {
+                "nl": "Verdedigt e5 terwijl een stuk naar het centrum gaat.",
+                "en": "Defends e5 while developing a piece toward the center.",
+                "de": "Deckt e5 und entwickelt dabei eine Figur ins Zentrum.",
+                "ru": "Защищает пешку e5 с одновременным развитием коня."
+              }
+            },
+            {
+              "san": "Bb5"
+            },
+            {
+              "san": "a6",
+              "why": {
+                "nl": "Dwingt de loper tot een keuze.",
+                "en": "Asks the bishop to choose its square.",
+                "de": "Zwingt den Läufer zur Entscheidung.",
+                "ru": "Заставляет слона определиться."
+              }
+            },
+            {
+              "san": "Bxc6"
+            },
+            {
+              "san": "dxc6",
+              "why": {
+                "nl": "Slaat terug en opent de d-lijn, met dubbele c-pionnen.",
+                "en": "Recaptures and opens the d-file, accepting doubled c-pawns.",
+                "de": "Schlägt zurück und öffnet die d-Linie; die c-Bauern sind verdoppelt.",
+                "ru": "Отбивает, открывает линию d, получая сдвоенные пешки c."
+              }
+            },
+            {
+              "san": "O-O"
+            },
+            {
+              "san": "f6",
+              "why": {
+                "nl": "Verdedigt de e5-pion.",
+                "en": "Defends the e5-pawn.",
+                "de": "Deckt den Bauern e5.",
+                "ru": "Защищает пешку e5."
+              }
+            },
+            {
+              "san": "d4"
+            },
+            {
+              "san": "exd4",
+              "why": {
+                "nl": "Slaat in het centrum.",
+                "en": "Captures in the center.",
+                "de": "Schlägt im Zentrum.",
+                "ru": "Берёт в центре."
+              }
+            },
+            {
+              "san": "Qxd4"
+            },
+            {
+              "san": "Qxd4",
+              "why": {
+                "nl": "Ruilt de dames en vereenvoudigt de stelling.",
+                "en": "Trades queens and simplifies the position.",
+                "de": "Tauscht die Damen und vereinfacht die Stellung.",
+                "ru": "Разменивает ферзей, упрощая позицию."
+              }
+            },
+            {
+              "san": "Nxd4"
+            }
+          ]
+        },
+        {
+          "id": "spanish-b-open",
+          "title": {
+            "nl": "Open Spaans (5...Pxe4)",
+            "en": "Open Spanish (5...Nxe4)",
+            "de": "Offenes Spanisch (5...Sxe4)",
+            "ru": "Открытая испанка (5...Кxe4)"
+          },
+          "moves": [
+            {
+              "san": "e4"
+            },
+            {
+              "san": "e5",
+              "why": {
+                "nl": "Pakt gelijke ruimte in het centrum.",
+                "en": "Claims an equal share of the center.",
+                "de": "Beansprucht gleichen Raum im Zentrum.",
+                "ru": "Занимает равную долю центра."
+              }
+            },
+            {
+              "san": "Nf3"
+            },
+            {
+              "san": "Nc6",
+              "why": {
+                "nl": "Verdedigt e5 terwijl een stuk naar het centrum gaat.",
+                "en": "Defends e5 while developing a piece toward the center.",
+                "de": "Deckt e5 und entwickelt dabei eine Figur ins Zentrum.",
+                "ru": "Защищает пешку e5 с одновременным развитием коня."
+              }
+            },
+            {
+              "san": "Bb5"
+            },
+            {
+              "san": "a6",
+              "why": {
+                "nl": "Dwingt de loper tot een keuze.",
+                "en": "Asks the bishop to choose its square.",
+                "de": "Zwingt den Läufer zur Entscheidung.",
+                "ru": "Заставляет слона определиться."
+              }
+            },
+            {
+              "san": "Ba4"
+            },
+            {
+              "san": "Nf6",
+              "why": {
+                "nl": "Ontwikkelt en valt e4 aan.",
+                "en": "Develops and attacks e4.",
+                "de": "Entwickelt und greift e4 an.",
+                "ru": "Развивает коня и нападает на e4."
+              }
+            },
+            {
+              "san": "O-O"
+            },
+            {
+              "san": "Nxe4",
+              "why": {
+                "nl": "Slaat e4 en opent bewust het centrum.",
+                "en": "Takes e4 and deliberately opens the center.",
+                "de": "Schlägt e4 und öffnet bewusst das Zentrum.",
+                "ru": "Берёт пешку e4, вступая в открытую игру."
+              }
+            },
+            {
+              "san": "d4"
+            },
+            {
+              "san": "b5",
+              "why": {
+                "nl": "Wint ruimte en verdrijft de loper.",
+                "en": "Gains space and drives the bishop back.",
+                "de": "Gewinnt Raum und vertreibt den Läufer.",
+                "ru": "Захватывает пространство и оттесняет слона."
+              }
+            },
+            {
+              "san": "Bb3"
+            },
+            {
+              "san": "d5",
+              "why": {
+                "nl": "Steunt het paard e4 en bestrijdt het centrum.",
+                "en": "Supports the knight on e4 and challenges the center.",
+                "de": "Stützt den Springer e4 und kämpft um das Zentrum.",
+                "ru": "Поддерживает коня e4 и борется за центр."
+              }
+            },
+            {
+              "san": "dxe5"
+            },
+            {
+              "san": "Be6",
+              "why": {
+                "nl": "Ontwikkelt de loper naar een actief veld.",
+                "en": "Develops the bishop to an active square.",
+                "de": "Entwickelt den Läufer auf ein aktives Feld.",
+                "ru": "Развивает слона на активное поле."
+              }
+            }
+          ]
         }
       ]
     }
@@ -1666,6 +2370,101 @@
               }
             }
           ]
+        },
+        {
+          "id": "scotch-w-gambit",
+          "title": {
+            "nl": "Schots gambiet (4.Lc4)",
+            "en": "Scotch Gambit (4.Bc4)",
+            "de": "Schottisches Gambit (4.Lc4)",
+            "ru": "Шотландский гамбит (4.Сc4)"
+          },
+          "moves": [
+            {
+              "san": "e4",
+              "why": {
+                "nl": "Neemt het centrum in en opent lijnen voor loper en dame.",
+                "en": "Claims the center and opens lines for the bishop and queen.",
+                "de": "Besetzt das Zentrum und öffnet Linien für Läufer und Dame.",
+                "ru": "Захватывает центр и открывает диагонали слону и ферзю."
+              }
+            },
+            {
+              "san": "e5"
+            },
+            {
+              "san": "Nf3",
+              "why": {
+                "nl": "Ontwikkelt het paard naar een actief veld en valt e5 aan.",
+                "en": "Develops the knight actively and attacks the e5 pawn.",
+                "de": "Entwickelt den Springer aktiv und greift den Bauern auf e5 an.",
+                "ru": "Выводит коня на активное поле и сразу атакует пешку e5."
+              }
+            },
+            {
+              "san": "Nc6"
+            },
+            {
+              "san": "d4",
+              "why": {
+                "nl": "De Schotse doorbraak: opent direct het centrum.",
+                "en": "The Scotch break: immediately opens the center.",
+                "de": "Der Schottische Vorstoß: öffnet sofort das Zentrum.",
+                "ru": "Шотландский удар: сразу вскрывает центр."
+              }
+            },
+            {
+              "san": "exd4"
+            },
+            {
+              "san": "Bc4",
+              "why": {
+                "nl": "Ontwikkelt de loper in plaats van de pion direct terug te slaan.",
+                "en": "Develops the bishop instead of immediately recapturing the pawn.",
+                "de": "Entwickelt den Läufer, statt den Bauern sofort zurückzuschlagen.",
+                "ru": "Развивает слона вместо немедленного отыгрыша пешки."
+              }
+            },
+            {
+              "san": "Nf6"
+            },
+            {
+              "san": "e5",
+              "why": {
+                "nl": "Schuift de pion op, wint ruimte en valt het paard aan.",
+                "en": "Advances the pawn, gaining space and attacking the knight.",
+                "de": "Rückt den Bauern vor, gewinnt Raum und greift den Springer an.",
+                "ru": "Продвигает пешку, захватывая пространство и атакуя коня."
+              }
+            },
+            {
+              "san": "d5"
+            },
+            {
+              "san": "Bb5",
+              "why": {
+                "nl": "Pent Pc6 op de koning.",
+                "en": "Pins the c6-knight against the king.",
+                "de": "Fesselt Sc6 an den König.",
+                "ru": "Связывает коня c6 относительно короля."
+              }
+            },
+            {
+              "san": "Ne4"
+            },
+            {
+              "san": "O-O",
+              "why": {
+                "nl": "Brengt de koning in veiligheid.",
+                "en": "Brings the king to safety.",
+                "de": "Bringt den König in Sicherheit.",
+                "ru": "Уводит короля в безопасность."
+              }
+            },
+            {
+              "san": "Bc5"
+            }
+          ]
         }
       ],
       "b": [
@@ -1831,6 +2630,101 @@
                 "en": "Pins the e5-pawn so the knight on f6 stays safe.",
                 "de": "Fesselt den Bauern e5, sodass der Springer f6 sicher steht.",
                 "ru": "Связывает пешку e5, защищая коня f6 активным ходом."
+              }
+            }
+          ]
+        },
+        {
+          "id": "scotch-b-gambit",
+          "title": {
+            "nl": "Schots gambiet (4.Lc4)",
+            "en": "Scotch Gambit (4.Bc4)",
+            "de": "Schottisches Gambit (4.Lc4)",
+            "ru": "Шотландский гамбит (4.Сc4)"
+          },
+          "moves": [
+            {
+              "san": "e4"
+            },
+            {
+              "san": "e5",
+              "why": {
+                "nl": "Pakt gelijke ruimte in het centrum.",
+                "en": "Claims an equal share of the center.",
+                "de": "Beansprucht gleichen Raum im Zentrum.",
+                "ru": "Занимает равную долю центра."
+              }
+            },
+            {
+              "san": "Nf3"
+            },
+            {
+              "san": "Nc6",
+              "why": {
+                "nl": "Verdedigt e5 terwijl een stuk naar het centrum gaat.",
+                "en": "Defends e5 while developing a piece toward the center.",
+                "de": "Deckt e5 und entwickelt dabei eine Figur ins Zentrum.",
+                "ru": "Защищает пешку e5 с одновременным развитием коня."
+              }
+            },
+            {
+              "san": "d4"
+            },
+            {
+              "san": "exd4",
+              "why": {
+                "nl": "Slaat de centrumpion direct; passief houden geeft wit te veel ruimte.",
+                "en": "Captures the central pawn; staying passive gives White too much space.",
+                "de": "Schlägt den Zentrumsbauern; Passivität gibt Weiß zu viel Raum.",
+                "ru": "Забирает центральную пешку, не отдавая белым пространство."
+              }
+            },
+            {
+              "san": "Bc4"
+            },
+            {
+              "san": "Nf6",
+              "why": {
+                "nl": "Ontwikkelt het paard naar het centrum.",
+                "en": "Develops the knight toward the center.",
+                "de": "Entwickelt den Springer in Richtung Zentrum.",
+                "ru": "Развивает коня к центру."
+              }
+            },
+            {
+              "san": "e5"
+            },
+            {
+              "san": "d5",
+              "why": {
+                "nl": "Slaat terug in het centrum.",
+                "en": "Strikes back in the center.",
+                "de": "Schlägt im Zentrum zurück.",
+                "ru": "Контратакует в центре."
+              }
+            },
+            {
+              "san": "Bb5"
+            },
+            {
+              "san": "Ne4",
+              "why": {
+                "nl": "Plaatst het paard op een actief centrumveld.",
+                "en": "Places the knight on an active central square.",
+                "de": "Stellt den Springer auf ein aktives Zentrumsfeld.",
+                "ru": "Ставит коня на активное центральное поле."
+              }
+            },
+            {
+              "san": "O-O"
+            },
+            {
+              "san": "Bc5",
+              "why": {
+                "nl": "Ontwikkelt de loper naar een actief veld.",
+                "en": "Develops the bishop to an active square.",
+                "de": "Entwickelt den Läufer auf ein aktives Feld.",
+                "ru": "Развивает слона на активное поле."
               }
             }
           ]
@@ -2034,6 +2928,98 @@
               }
             }
           ]
+        },
+        {
+          "id": "london-w-indian",
+          "title": {
+            "nl": "Londen tegen het koningsfianchetto",
+            "en": "London against the kingside fianchetto",
+            "de": "London gegen das Königsfianchetto",
+            "ru": "Лондон против фианкетто"
+          },
+          "moves": [
+            {
+              "san": "d4",
+              "why": {
+                "nl": "Neemt het centrum in met stevige dekking van de dame.",
+                "en": "Claims the center with natural queen protection.",
+                "de": "Besetzt das Zentrum mit direkter Deckung durch die Dame.",
+                "ru": "Занимает центр с надёжной защитой ферзём."
+              }
+            },
+            {
+              "san": "Nf6"
+            },
+            {
+              "san": "Bf4",
+              "why": {
+                "nl": "Ontwikkelt de loper naar een actief veld.",
+                "en": "Develops the bishop to an active square.",
+                "de": "Entwickelt den Läufer auf ein aktives Feld.",
+                "ru": "Развивает слона на активное поле."
+              }
+            },
+            {
+              "san": "g6"
+            },
+            {
+              "san": "e3",
+              "why": {
+                "nl": "Steunt d4 en opent de weg voor de loper.",
+                "en": "Supports d4 and opens a path for the bishop.",
+                "de": "Stützt d4 und öffnet dem Läufer den Weg.",
+                "ru": "Укрепляет d4 и открывает путь слону."
+              }
+            },
+            {
+              "san": "Bg7"
+            },
+            {
+              "san": "Nf3",
+              "why": {
+                "nl": "Ontwikkelt het paard naar het centrum.",
+                "en": "Develops the knight toward the center.",
+                "de": "Entwickelt den Springer in Richtung Zentrum.",
+                "ru": "Развивает коня к центру."
+              }
+            },
+            {
+              "san": "O-O"
+            },
+            {
+              "san": "Be2",
+              "why": {
+                "nl": "Ontwikkelt de loper naar een actief veld.",
+                "en": "Develops the bishop to an active square.",
+                "de": "Entwickelt den Läufer auf ein aktives Feld.",
+                "ru": "Развивает слона на активное поле."
+              }
+            },
+            {
+              "san": "d6"
+            },
+            {
+              "san": "O-O",
+              "why": {
+                "nl": "Brengt de koning in veiligheid.",
+                "en": "Brings the king to safety.",
+                "de": "Bringt den König in Sicherheit.",
+                "ru": "Уводит короля в безопасность."
+              }
+            },
+            {
+              "san": "Nbd7"
+            },
+            {
+              "san": "c3",
+              "why": {
+                "nl": "Steunt de d4-pion of bereidt d4 voor.",
+                "en": "Supports the d4-pawn or prepares d4.",
+                "de": "Stützt den Bauern d4 oder bereitet d4 vor.",
+                "ru": "Поддерживает d4 или готовит этот ход."
+              }
+            }
+          ]
         }
       ],
       "b": [
@@ -2200,6 +3186,92 @@
                 "de": "Entwickelt ruhig weiter mit aktiver Stellung.",
                 "ru": "Спокойно продолжает развитие с отличной активной позицией."
               }
+            }
+          ]
+        },
+        {
+          "id": "london-b-indian",
+          "title": {
+            "nl": "Londen tegen het koningsfianchetto",
+            "en": "London against the kingside fianchetto",
+            "de": "London gegen das Königsfianchetto",
+            "ru": "Лондон против фианкетто"
+          },
+          "moves": [
+            {
+              "san": "d4"
+            },
+            {
+              "san": "Nf6",
+              "why": {
+                "nl": "Ontwikkelt het paard naar het centrum.",
+                "en": "Develops the knight toward the center.",
+                "de": "Entwickelt den Springer in Richtung Zentrum.",
+                "ru": "Развивает коня к центру."
+              }
+            },
+            {
+              "san": "Bf4"
+            },
+            {
+              "san": "g6",
+              "why": {
+                "nl": "Bereidt de ontwikkeling van de loper naar g7 voor.",
+                "en": "Prepares to develop the bishop on g7.",
+                "de": "Bereitet die Läuferentwicklung nach g7 vor.",
+                "ru": "Готовит развитие слона на g7."
+              }
+            },
+            {
+              "san": "e3"
+            },
+            {
+              "san": "Bg7",
+              "why": {
+                "nl": "Ontwikkelt de loper langs de lange diagonaal.",
+                "en": "Develops the bishop along the long diagonal.",
+                "de": "Entwickelt den Läufer auf die lange Diagonale.",
+                "ru": "Развивает слона по большой диагонали."
+              }
+            },
+            {
+              "san": "Nf3"
+            },
+            {
+              "san": "O-O",
+              "why": {
+                "nl": "Brengt de koning in veiligheid.",
+                "en": "Brings the king to safety.",
+                "de": "Bringt den König in Sicherheit.",
+                "ru": "Уводит короля в безопасность."
+              }
+            },
+            {
+              "san": "Be2"
+            },
+            {
+              "san": "d6",
+              "why": {
+                "nl": "Steunt de pionnenstructuur in het centrum.",
+                "en": "Supports the central pawn structure.",
+                "de": "Stützt die Bauernstruktur im Zentrum.",
+                "ru": "Укрепляет пешечный центр."
+              }
+            },
+            {
+              "san": "O-O"
+            },
+            {
+              "san": "Nbd7",
+              "why": {
+                "nl": "Ontwikkelt het paard naar het centrum.",
+                "en": "Develops the knight toward the center.",
+                "de": "Entwickelt den Springer in Richtung Zentrum.",
+                "ru": "Развивает коня к центру."
+              }
+            },
+            {
+              "san": "c3"
             }
           ]
         }
@@ -2390,6 +3462,110 @@
               }
             }
           ]
+        },
+        {
+          "id": "queens-gambit-w-exchange",
+          "title": {
+            "nl": "Geweigerd: ruilvariant",
+            "en": "Declined: Exchange Variation",
+            "de": "Abgelehnt: Abtauschvariante",
+            "ru": "Отказанный: разменный вариант"
+          },
+          "moves": [
+            {
+              "san": "d4",
+              "why": {
+                "nl": "Neemt het centrum in met stevige dekking van de dame.",
+                "en": "Claims the center with natural queen protection.",
+                "de": "Besetzt das Zentrum mit direkter Deckung durch die Dame.",
+                "ru": "Занимает центр с надёжной защитой ферзём."
+              }
+            },
+            {
+              "san": "d5"
+            },
+            {
+              "san": "c4",
+              "why": {
+                "nl": "Valt de zwarte centrumpion op d5 aan met een vleugelpion.",
+                "en": "Attacks Black’s central d5 pawn with a flank pawn.",
+                "de": "Greift den schwarzen Zentrumsbauern d5 mit einem Flügelbauern an.",
+                "ru": "Атакует центральную пешку d5 фланговой пешкой."
+              }
+            },
+            {
+              "san": "e6"
+            },
+            {
+              "san": "Nc3",
+              "why": {
+                "nl": "Ontwikkelt het paard en verhoogt de druk op d5.",
+                "en": "Develops the knight and increases pressure on d5.",
+                "de": "Entwickelt den Springer und erhöht den Druck auf d5.",
+                "ru": "Развивает коня и усиливает нажим на поле d5."
+              }
+            },
+            {
+              "san": "Nf6"
+            },
+            {
+              "san": "cxd5",
+              "why": {
+                "nl": "Ruilt op d5 voor de kenmerkende Karlsbadstructuur.",
+                "en": "Exchanges on d5 to create the characteristic Carlsbad structure.",
+                "de": "Tauscht auf d5 für die typische Karlsbader Struktur.",
+                "ru": "Разменивает на d5, создавая карлсбадскую структуру."
+              }
+            },
+            {
+              "san": "exd5"
+            },
+            {
+              "san": "Bg5",
+              "why": {
+                "nl": "Pent het paard op de dame.",
+                "en": "Pins the knight to the queen.",
+                "de": "Fesselt den Springer an die Dame.",
+                "ru": "Связывает коня относительно ферзя."
+              }
+            },
+            {
+              "san": "c6"
+            },
+            {
+              "san": "Qc2",
+              "why": {
+                "nl": "Ontwikkelt de dame en steunt het centrumspel.",
+                "en": "Develops the queen and supports central play.",
+                "de": "Entwickelt die Dame und unterstützt das Zentrumsspiel.",
+                "ru": "Развивает ферзя и поддерживает игру в центре."
+              }
+            },
+            {
+              "san": "Be7"
+            },
+            {
+              "san": "e3",
+              "why": {
+                "nl": "Steunt d4 en opent de weg voor de loper.",
+                "en": "Supports d4 and opens a path for the bishop.",
+                "de": "Stützt d4 und öffnet dem Läufer den Weg.",
+                "ru": "Укрепляет d4 и открывает путь слону."
+              }
+            },
+            {
+              "san": "O-O"
+            },
+            {
+              "san": "Bd3",
+              "why": {
+                "nl": "Ontwikkelt de loper naar een actief veld.",
+                "en": "Develops the bishop to an active square.",
+                "de": "Entwickelt den Läufer auf ein aktives Feld.",
+                "ru": "Развивает слона на активное поле."
+              }
+            }
+          ]
         }
       ],
       "b": [
@@ -2556,6 +3732,178 @@
                 "de": "Greift das weiße Zentrum an und befreit alle schwarzen Figuren.",
                 "ru": "Подрывает центр белых и освобождает все чёрные фигуры."
               }
+            }
+          ]
+        },
+        {
+          "id": "queens-gambit-b-accepted",
+          "title": {
+            "nl": "Aangenomen damegambiet",
+            "en": "Queen’s Gambit Accepted",
+            "de": "Angenommenes Damengambit",
+            "ru": "Принятый ферзевый гамбит"
+          },
+          "moves": [
+            {
+              "san": "d4"
+            },
+            {
+              "san": "d5",
+              "why": {
+                "nl": "Neemt meteen een stevig aandeel in het centrum.",
+                "en": "Claims a solid share of the center right away.",
+                "de": "Nimmt sofort einen stabilen Anteil am Zentrum.",
+                "ru": "Сразу закрепляется в центре."
+              }
+            },
+            {
+              "san": "c4"
+            },
+            {
+              "san": "dxc4",
+              "why": {
+                "nl": "Slaat de c4-pion en geeft tijdelijk centrumcontrole op.",
+                "en": "Takes the c4-pawn, temporarily giving up central control.",
+                "de": "Schlägt den Bauern c4 und gibt vorübergehend Zentrumskontrolle auf.",
+                "ru": "Берёт пешку c4, временно уступая контроль над центром."
+              }
+            },
+            {
+              "san": "Nf3"
+            },
+            {
+              "san": "Nf6",
+              "why": {
+                "nl": "Ontwikkelt het paard naar het centrum.",
+                "en": "Develops the knight toward the center.",
+                "de": "Entwickelt den Springer in Richtung Zentrum.",
+                "ru": "Развивает коня к центру."
+              }
+            },
+            {
+              "san": "e3"
+            },
+            {
+              "san": "e6",
+              "why": {
+                "nl": "Steunt de pionnenstructuur in het centrum.",
+                "en": "Supports the central pawn structure.",
+                "de": "Stützt die Bauernstruktur im Zentrum.",
+                "ru": "Укрепляет пешечный центр."
+              }
+            },
+            {
+              "san": "Bxc4"
+            },
+            {
+              "san": "c5",
+              "why": {
+                "nl": "Bestrijdt het vijandelijke pionnencentrum met ...c5.",
+                "en": "Challenges the opposing pawn center with ...c5.",
+                "de": "Bekämpft das gegnerische Bauernzentrum mit ...c5.",
+                "ru": "Подрывает пешечный центр соперника ходом ...c5."
+              }
+            },
+            {
+              "san": "O-O"
+            }
+          ]
+        },
+        {
+          "id": "queens-gambit-b-exchange",
+          "title": {
+            "nl": "Geweigerd: ruilvariant",
+            "en": "Declined: Exchange Variation",
+            "de": "Abgelehnt: Abtauschvariante",
+            "ru": "Отказанный: разменный вариант"
+          },
+          "moves": [
+            {
+              "san": "d4"
+            },
+            {
+              "san": "d5",
+              "why": {
+                "nl": "Neemt meteen een stevig aandeel in het centrum.",
+                "en": "Claims a solid share of the center right away.",
+                "de": "Nimmt sofort einen stabilen Anteil am Zentrum.",
+                "ru": "Сразу закрепляется в центре."
+              }
+            },
+            {
+              "san": "c4"
+            },
+            {
+              "san": "e6",
+              "why": {
+                "nl": "Verdedigt d5 met een pion en opent de f8-loper.",
+                "en": "Defends d5 with a pawn and opens the f8 bishop.",
+                "de": "Deckt d5 mit einem Bauern und öffnet den Läufer f8.",
+                "ru": "Защищает d5 пешкой и открывает чернопольного слона."
+              }
+            },
+            {
+              "san": "Nc3"
+            },
+            {
+              "san": "Nf6",
+              "why": {
+                "nl": "Ontwikkelt het paard en versterkt d5.",
+                "en": "Develops the knight and reinforces d5.",
+                "de": "Entwickelt den Springer und verstärkt d5.",
+                "ru": "Выводит коня и дополнительно укрепляет d5."
+              }
+            },
+            {
+              "san": "cxd5"
+            },
+            {
+              "san": "exd5",
+              "why": {
+                "nl": "Slaat terug op d5.",
+                "en": "Recaptures on d5.",
+                "de": "Schlägt auf d5 zurück.",
+                "ru": "Отбивает на d5."
+              }
+            },
+            {
+              "san": "Bg5"
+            },
+            {
+              "san": "c6",
+              "why": {
+                "nl": "Steunt de pionnenstructuur in het centrum.",
+                "en": "Supports the central pawn structure.",
+                "de": "Stützt die Bauernstruktur im Zentrum.",
+                "ru": "Укрепляет пешечный центр."
+              }
+            },
+            {
+              "san": "Qc2"
+            },
+            {
+              "san": "Be7",
+              "why": {
+                "nl": "Ontwikkelt de loper naar een actief veld.",
+                "en": "Develops the bishop to an active square.",
+                "de": "Entwickelt den Läufer auf ein aktives Feld.",
+                "ru": "Развивает слона на активное поле."
+              }
+            },
+            {
+              "san": "e3"
+            },
+            {
+              "san": "O-O",
+              "why": {
+                "nl": "Brengt de koning in veiligheid.",
+                "en": "Brings the king to safety.",
+                "de": "Bringt den König in Sicherheit.",
+                "ru": "Уводит короля в безопасность."
+              }
+            },
+            {
+              "san": "Bd3"
             }
           ]
         }
@@ -2755,6 +4103,98 @@
                 "en": "Completes development with a strong pin on f6.",
                 "de": "Schließt die Entwicklung mit einer starken Fesselung auf f6 ab.",
                 "ru": "Завершает развитие неприятной связкой коня f6."
+              }
+            }
+          ]
+        },
+        {
+          "id": "petrov-w-steinitz",
+          "title": {
+            "nl": "Steinitz-variant (3.d4)",
+            "en": "Steinitz Variation (3.d4)",
+            "de": "Steinitz-Variante (3.d4)",
+            "ru": "Вариант Стейница (3.d4)"
+          },
+          "moves": [
+            {
+              "san": "e4",
+              "why": {
+                "nl": "Neemt het centrum in en opent lijnen voor loper en dame.",
+                "en": "Claims the center and opens lines for the bishop and queen.",
+                "de": "Besetzt das Zentrum und öffnet Linien für Läufer und Dame.",
+                "ru": "Захватывает центр и открывает диагонали слону и ферзю."
+              }
+            },
+            {
+              "san": "e5"
+            },
+            {
+              "san": "Nf3",
+              "why": {
+                "nl": "Ontwikkelt het paard naar een actief veld en valt e5 aan.",
+                "en": "Develops the knight actively and attacks the e5 pawn.",
+                "de": "Entwickelt den Springer aktiv und greift den Bauern auf e5 an.",
+                "ru": "Выводит коня на активное поле и сразу атакует пешку e5."
+              }
+            },
+            {
+              "san": "Nf6"
+            },
+            {
+              "san": "d4",
+              "why": {
+                "nl": "Bezet of bestrijdt het centrum.",
+                "en": "Occupies or challenges the center.",
+                "de": "Besetzt oder bekämpft das Zentrum.",
+                "ru": "Захватывает пространство в центре."
+              }
+            },
+            {
+              "san": "Nxe4"
+            },
+            {
+              "san": "Bd3",
+              "why": {
+                "nl": "Ontwikkelt de loper naar een actief veld.",
+                "en": "Develops the bishop to an active square.",
+                "de": "Entwickelt den Läufer auf ein aktives Feld.",
+                "ru": "Развивает слона на активное поле."
+              }
+            },
+            {
+              "san": "d5"
+            },
+            {
+              "san": "Nxe5",
+              "why": {
+                "nl": "Slaat in het centrum.",
+                "en": "Captures in the center.",
+                "de": "Schlägt im Zentrum.",
+                "ru": "Берёт в центре."
+              }
+            },
+            {
+              "san": "Nd7"
+            },
+            {
+              "san": "Nxd7",
+              "why": {
+                "nl": "Ruilt stukken om de druk te verminderen.",
+                "en": "Trades pieces to reduce pressure.",
+                "de": "Tauscht Figuren, um den Druck zu verringern.",
+                "ru": "Разменивает фигуры, уменьшая давление."
+              }
+            },
+            {
+              "san": "Bxd7"
+            },
+            {
+              "san": "O-O",
+              "why": {
+                "nl": "Brengt de koning in veiligheid.",
+                "en": "Brings the king to safety.",
+                "de": "Bringt den König in Sicherheit.",
+                "ru": "Уводит короля в безопасность."
               }
             }
           ]
