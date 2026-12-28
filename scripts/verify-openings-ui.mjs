@@ -271,12 +271,12 @@ try {
       const traps = allCards.slice(10);
       if (JSON.stringify(traps) !== JSON.stringify([{id:'trap-scholars-mate',hasW:false,hasB:true},{id:'trap-legals-mate',hasW:true,hasB:true}])) fail('trap card sides mismatch: '+JSON.stringify(traps));
       if (await page.ev(`!!document.querySelector('.openings-filters, .trap-strip, .trap-tag') || !document.querySelector('.openings-traps h2')`)) fail('redundant filters or missing Traps section');
-      // Legacy progress preservation: seed trap-fl-sac + def-italian-bc5 in localStorage and verify Italian card reflects 2 / 8 completed
+      // Legacy progress preservation: seed trap-fl-sac + def-italian-bc5 in localStorage and verify Italian card reflects 2 completed out of its current total
       await page.ev(`localStorage.setItem('stappen-exam:openings:v1', JSON.stringify({ version: 1, completedLines: ['trap-fl-sac', 'def-italian-bc5'], studiedLines: ['trap-fld-polerio'] }))`);
       await page.send('Page.reload'); await sleep(500);
       await page.ev(`document.querySelectorAll('.header-nav button')[1].click()`); await sleep(200);
       const itProg = await page.ev(`document.querySelector('.opening-card[data-opening-id="italian"] .opening-prog-row')?.textContent?.trim()`);
-      if (!itProg || !itProg.includes('2 / 8')) {
+      if (!itProg || !itProg.includes(`2 / ${italian.sides.w.length + italian.sides.b.length}`)) {
         fail('legacy progress not reflected on unified Italian card: ' + itProg);
       }
       console.log('  unified catalog (#19): 10 main cards in learner order, visible W/B buttons, regular traps without filters, legacy progress preserved (' + itProg + ')');
