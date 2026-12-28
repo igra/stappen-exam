@@ -5687,10 +5687,10 @@
             {
               "san": "a4",
               "why": {
-                "nl": "Voorkomt ...b5 en houdt ruimte op de damevleugel.",
-                "en": "Prevents ...b5 and keeps space on the queenside.",
-                "de": "Verhindert ...b5 und hält Raum am Damenflügel.",
-                "ru": "Предупреждает ...b5 и сохраняет пространство на ферзевом фланге."
+                "en": "Gains queenside space and restrains ...b5.",
+                "nl": "Wint ruimte op de damevleugel en bemoeilijkt ...b5.",
+                "de": "Gewinnt Raum am Damenflügel und erschwert ...b5.",
+                "ru": "Захватывает пространство на ферзевом фланге и затрудняет ...b5."
               }
             },
             {
@@ -6581,10 +6581,10 @@
             {
               "san": "Qd2",
               "why": {
-                "nl": "Verbindt de torens en bereidt Bh6 voor om de draakloper te ruilen.",
-                "en": "Connects the rooks and prepares Bh6 to trade the Dragon bishop.",
-                "de": "Verbindet die Türme und bereitet Lh6 vor, um den Drachenläufer zu tauschen.",
-                "ru": "Соединяет ладьи и готовит Bh6 для размена драконовского слона."
+                "en": "Supports the bishop on e3 and prepares Bh6 and queenside castling.",
+                "nl": "Steunt de loper op e3 en bereidt Lh6 en de lange rokade voor.",
+                "de": "Deckt den Läufer e3 und bereitet Lh6 und die lange Rochade vor.",
+                "ru": "Поддерживает слона e3, готовит Сh6 и длинную рокировку."
               }
             },
             {
@@ -6593,10 +6593,10 @@
             {
               "san": "Bc4",
               "why": {
-                "nl": "Zet de loper actief en voorkomt de bevrijdende zet ...d5.",
-                "en": "Places the bishop actively and prevents the freeing ...d5 break.",
-                "de": "Stellt den Läufer aktiv und verhindert den befreienden Vorstoß ...d5.",
-                "ru": "Активно ставит слона и мешает освобождающему ...d5."
+                "en": "Develops actively and puts pressure on the d5 square.",
+                "nl": "Ontwikkelt actief en zet druk op het veld d5.",
+                "de": "Entwickelt aktiv und übt Druck auf das Feld d5 aus.",
+                "ru": "Активно развивает слона и усиливает контроль над d5."
               }
             }
           ]

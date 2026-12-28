@@ -232,6 +232,25 @@ try {
       console.log('  ' + dtag + ': fresh line at ply ' + first + ', no navigation/strip/arrows, no Hint button, no Drill completion');
     }
 
+    // ---------- #37: position of the board must not change with move explanations ----------
+    let stableChecks = 0;
+    for (const lang of ['ru', 'de', 'nl', 'en']) for (const side of ['w', 'b']) {
+      const op = openings.find(o => o.id === 'spanish' && o.side === side);
+      if (!op) continue;
+      await openCatalog(lang); await openCard(op, lang, 'study');
+      const longest = op.lines.reduce((a, line, idx) => line.moves.length > op.lines[a].moves.length ? idx : a, 0);
+      await ev(`document.querySelectorAll('.opening-line-tab')[${longest}]?.click()`); await sleep(500);
+      for (const [w,h] of [[320,568],[390,844]]) {
+        await viewport(w,h); await clickNav('.study-nav-start');
+        const initial=(await state()).board;
+        for (let i=1;i<=op.lines[longest].moves.length;i++) {
+          await clickNav('.study-nav-next'); const s=await state(); stableChecks++;
+          if (!s.board || !initial || Math.abs(s.board.top-initial.top)>1 || Math.abs(s.board.left-initial.left)>1 || Math.abs(s.board.right-initial.right)>1) fail(`board jumped ${lang}/${side}/${w} ply ${i}`);
+        }
+      }
+    }
+    console.log(`  board stability: ${stableChecks} move steps, fixed board while text changes`);
+
     // ---------- 3) geometry: all 23 color repertoires x 4 langs, Study + Drill ----------
     const vps = [[320, 568], [375, 667], [390, 844], [402, 874], [430, 932], [1280, 720], [1366, 768]];
     let checks = 0; const worst = {};
