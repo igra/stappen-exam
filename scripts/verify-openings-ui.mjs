@@ -264,11 +264,11 @@ try {
     // ---------- 2b) Simplified catalog (#23): learner order, always-visible trap cards ----------
     {
       await openCatalog('en');
-      const expectedMain = ['italian', 'scotch', 'london', 'queens-gambit', 'petrov', 'caro-kann', 'french', 'sicilian', 'slav'];
+      const expectedMain = ['italian', 'spanish', 'scotch', 'london', 'queens-gambit', 'petrov', 'caro-kann', 'french', 'sicilian', 'slav'];
       const allCards = await page.ev(`Array.from(document.querySelectorAll('.opening-card')).map(c => ({ id: c.getAttribute('data-opening-id'), hasW: !!c.querySelector('[data-side="w"]'), hasB: !!c.querySelector('[data-side="b"]') }))`);
-      if (JSON.stringify(allCards.slice(0, 9).map(c => c.id)) !== JSON.stringify(expectedMain) || allCards.length !== 11) fail('catalog order/card count mismatch: ' + JSON.stringify(allCards));
-      if (allCards.slice(0, 9).some(c => !c.hasW || !c.hasB)) fail('main card missing either side');
-      const traps = allCards.slice(9);
+      if (JSON.stringify(allCards.slice(0, 10).map(c => c.id)) !== JSON.stringify(expectedMain) || allCards.length !== 12) fail('catalog order/card count mismatch: ' + JSON.stringify(allCards));
+      if (allCards.slice(0, 10).some(c => !c.hasW || !c.hasB)) fail('main card missing either side');
+      const traps = allCards.slice(10);
       if (JSON.stringify(traps) !== JSON.stringify([{id:'trap-scholars-mate',hasW:false,hasB:true},{id:'trap-legals-mate',hasW:true,hasB:true}])) fail('trap card sides mismatch: '+JSON.stringify(traps));
       if (await page.ev(`!!document.querySelector('.openings-filters, .trap-strip, .trap-tag') || !document.querySelector('.openings-traps h2')`)) fail('redundant filters or missing Traps section');
       // Legacy progress preservation: seed trap-fl-sac + def-italian-bc5 in localStorage and verify Italian card reflects 2 / 8 completed
@@ -279,7 +279,7 @@ try {
       if (!itProg || !itProg.includes('2 / 8')) {
         fail('legacy progress not reflected on unified Italian card: ' + itProg);
       }
-      console.log('  unified catalog (#19): 9 main cards in learner order, visible W/B buttons, regular traps without filters, legacy progress preserved (' + itProg + ')');
+      console.log('  unified catalog (#19): 10 main cards in learner order, visible W/B buttons, regular traps without filters, legacy progress preserved (' + itProg + ')');
     }
 
     // ---------- 3) mobile geometry ----------

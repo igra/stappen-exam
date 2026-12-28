@@ -232,7 +232,7 @@ try {
       console.log('  ' + dtag + ': fresh line at ply ' + first + ', no navigation/strip/arrows, no Hint button, no Drill completion');
     }
 
-    // ---------- 3) geometry: all 21 color repertoires x 4 langs, Study + Drill ----------
+    // ---------- 3) geometry: all 23 color repertoires x 4 langs, Study + Drill ----------
     const vps = [[320, 568], [375, 667], [390, 844], [402, 874], [430, 932], [1280, 720], [1366, 768]];
     let checks = 0; const worst = {};
     for (const lang of LANGS) {
@@ -264,7 +264,7 @@ try {
         }
       }
     }
-    console.log('  geometry: ' + checks + ' checks (21 color repertoires x 4 langs x Study/Drill x 7 viewports): board bottom within viewport, 0 overflow, Study nav present, no Drill Hint');
+    console.log('  geometry: ' + checks + ' checks (23 color repertoires x 4 langs x Study/Drill x 7 viewports): board bottom within viewport, 0 overflow, Study nav present, no Drill Hint');
     console.log('  worst board bottom: ' + Object.entries(worst).map(([k, v]) => k + '=' + v).join(', '));
     if (errors.length) fail('console/page errors: ' + errors.join(' | ')); else console.log('  0 console/page errors');
   }
