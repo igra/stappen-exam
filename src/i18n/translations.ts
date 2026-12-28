@@ -3,13 +3,13 @@ export const LANGS: Lang[] = ['nl', 'en', 'de', 'ru'];
 
 const en = {
   appTitle: 'Stappenmethode Exam Trainer',
-  appSubtitle: 'Steps 1–5 · choose a level for an exam or practice',
+  appSubtitle: 'Steps 1–6 · choose a level for an exam or practice',
   language: 'Language',
   nav_home: 'Home',
   nav_allTests: 'Tests',
   nav_history: 'History',
 
-  home_intro: 'Steps 1–5 · 15 puzzles per exam, 80% to pass. Choose a level.',
+  home_intro: 'Steps 1–6 · 15 puzzles per exam, 80% to pass. Choose a level.',
   disclaimer_notOfficial: 'Unofficial Steps Method trainer; puzzles are not from the Steps Method books.',
   home_stepTransition: 'Step {from} → Step {to}',
   home_bestScore: 'Best score',
@@ -181,13 +181,13 @@ export type TKey = keyof typeof en;
 
 const nl: Record<TKey, string> = {
   appTitle: 'Stappenmethode Examentrainer',
-  appSubtitle: 'Stap 1 t/m 5 · kies een niveau voor examen of training',
+  appSubtitle: 'Stap 1 t/m 6 · kies een niveau voor examen of training',
   language: 'Taal',
   nav_home: 'Start',
   nav_allTests: 'Toetsen',
   nav_history: 'Geschiedenis',
 
-  home_intro: 'Stap 1 t/m 5 · 15 opgaven per examen, 80% om te slagen. Kies een niveau.',
+  home_intro: 'Stap 1 t/m 6 · 15 opgaven per examen, 80% om te slagen. Kies een niveau.',
   disclaimer_notOfficial: 'Onofficiële Stappenmethode-trainer; opgaven komen niet uit de Stappenmethode-boeken.',
   home_stepTransition: 'Stap {from} → Stap {to}',
   home_bestScore: 'Beste score',
@@ -357,13 +357,13 @@ const nl: Record<TKey, string> = {
 
 const ru: Record<TKey, string> = {
   appTitle: 'Тренажёр экзаменов Stappenmethode',
-  appSubtitle: 'Ступени 1–5 · выберите уровень для экзамена или тренировки',
+  appSubtitle: 'Ступени 1–6 · выберите уровень для экзамена или тренировки',
   language: 'Язык',
   nav_home: 'Главная',
   nav_allTests: 'Тесты',
   nav_history: 'История',
 
-  home_intro: 'Ступени 1–5 · 15 задач на экзамен, проходной балл — 80%. Выберите уровень.',
+  home_intro: 'Ступени 1–6 · 15 задач на экзамен, проходной балл — 80%. Выберите уровень.',
   disclaimer_notOfficial: 'Неофициальный тренажёр по программе Steps; задачи не взяты из книг Stappenmethode.',
   home_stepTransition: 'Ступень {from} → Ступень {to}',
   home_bestScore: 'Лучший результат',
@@ -533,13 +533,13 @@ const ru: Record<TKey, string> = {
 
 const de: Record<TKey, string> = {
   appTitle: 'Stufenmethode Prüfungstrainer',
-  appSubtitle: 'Stufe 1–5 · wähle ein Niveau für Prüfung oder Training',
+  appSubtitle: 'Stufe 1–6 · wähle ein Niveau für Prüfung oder Training',
   language: 'Sprache',
   nav_home: 'Start',
   nav_allTests: 'Tests',
   nav_history: 'Verlauf',
 
-  home_intro: 'Stufe 1–5 · 15 Aufgaben pro Prüfung, 80 % zum Bestehen. Wähle ein Niveau.',
+  home_intro: 'Stufe 1–6 · 15 Aufgaben pro Prüfung, 80 % zum Bestehen. Wähle ein Niveau.',
   disclaimer_notOfficial: 'Inoffizieller Stufenmethode-Trainer; die Aufgaben stammen nicht aus den Stappenmethode-Büchern.',
   home_stepTransition: 'Stufe {from} → Stufe {to}',
   home_bestScore: 'Bestes Ergebnis',
