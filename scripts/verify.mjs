@@ -970,6 +970,13 @@ console.log('8) Openings dataset (unified sides, beginner learning order, legacy
   if (code !== 0) fail('study navigation regression tests failed');
 }
 
+// ---------- 12) Steps Practice Hint & controls layout (browser, Issue #26) ----------
+{
+  const r = spawn(process.execPath, [new URL('scripts/verify-practice-layout.mjs', root).pathname], { stdio: 'inherit' });
+  const code = await new Promise((res) => r.on('exit', res));
+  if (code !== 0) fail('practice layout regression tests failed');
+}
+
 console.log(`elapsed: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

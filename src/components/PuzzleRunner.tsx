@@ -203,6 +203,49 @@ export default function PuzzleRunner({ puzzle, mode, onFinished, onNext, nextLab
   else if (wrongFlash) status = { text: t('play_tryAgain'), cls: 'status-bad' };
   else status = { text: sideToMove === 'w' ? t('play_whiteToMove') : t('play_blackToMove'), cls: sideToMove === 'w' ? 'status-turn turn-white' : 'status-turn turn-black' };
 
+  if (mode === 'practice') {
+    const tools = phase === 'solved' || phase === 'revealed' ? (
+      <div className="practice-tools">
+        <div className="practice-done-row">
+          {(phase === 'revealed' || mistakes > 0 || usedHelp) && (
+            <button type="button" className="btn btn-secondary" onClick={reset}>{t('play_retry')}</button>
+          )}
+          {onNext && <button type="button" className="btn btn-primary" onClick={onNext}>{nextLabel} →</button>}
+        </div>
+      </div>
+    ) : (
+      <div className="practice-tools">
+        {hint >= 1 && phase === 'player' && <div className="hint-topic">{t('play_hintTopic', { topic: t(topicKey(puzzle.step, puzzle.topic)) })}</div>}
+        <div className="tool-row practice-solve-row">
+          <button type="button" className="btn btn-secondary practice-hint-btn" onClick={nextHint} disabled={phase !== 'player' || hint >= 2}>
+            💡 {t('play_hint')}{hint > 0 ? ` (${hint}/2)` : ''}
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={showSolution} disabled={phase !== 'player'}>
+            {t('play_showSolution')}
+          </button>
+          {onNext && <button type="button" className="btn btn-secondary" onClick={onNext} title={nextLabel}>{t('play_skipShort')} →</button>}
+        </div>
+      </div>
+    );
+
+    return (
+      <div className={`runner runner-practice${promptKey ? ' has-prompt' : ''}`} data-puzzle-id={puzzle.id}>
+        <div className="practice-board-col">
+          <Board fen={fen} orientation="w" interactive={phase === 'player'} lastMove={lastMove}
+            highlights={highlights} arrows={arrows} onMove={onMove} />
+        </div>
+        <div className="practice-side">
+          {promptKey && <div className="puzzle-prompt">{t(promptKey as TKey)}</div>}
+          <div className={`turn-banner ${status.cls}`} aria-live="polite">
+            {phase === 'solved' && <span className="status-icon status-icon-good" aria-hidden="true">✓</span>}
+            {status.text}
+          </div>
+          {tools}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="runner" data-puzzle-id={puzzle.id}>
       {promptKey && <div className="puzzle-prompt">{t(promptKey as TKey)}</div>}
@@ -212,29 +255,6 @@ export default function PuzzleRunner({ puzzle, mode, onFinished, onNext, nextLab
       </div>
       <Board fen={fen} orientation="w" interactive={phase === 'player'} lastMove={lastMove}
         highlights={highlights} arrows={arrows} onMove={onMove} />
-      {mode === 'practice' && (phase === 'solved' || phase === 'revealed' ? (
-        <div className="practice-tools">
-          <div className="practice-done-row">
-            {(phase === 'revealed' || mistakes > 0 || usedHelp) && (
-              <button type="button" className="btn btn-secondary" onClick={reset}>{t('play_retry')}</button>
-            )}
-            {onNext && <button type="button" className="btn btn-primary" onClick={onNext}>{nextLabel} →</button>}
-          </div>
-        </div>
-      ) : (
-        <div className="practice-tools">
-          {hint >= 1 && phase === 'player' && <div className="hint-topic">{t('play_hintTopic', { topic: t(topicKey(puzzle.step, puzzle.topic)) })}</div>}
-          <div className="tool-row practice-solve-row">
-            <button type="button" className="btn btn-secondary" onClick={nextHint} disabled={phase !== 'player' || hint >= 2}>
-              💡 {t('play_hint')}{hint > 0 ? ` (${hint}/2)` : ''}
-            </button>
-            <button type="button" className="btn btn-secondary" onClick={showSolution} disabled={phase !== 'player'}>
-              {t('play_showSolution')}
-            </button>
-            {onNext && <button type="button" className="btn btn-secondary" onClick={onNext} title={nextLabel}>{t('play_skipShort')} →</button>}
-          </div>
-        </div>
-      ))}
     </div>
   );
 }
