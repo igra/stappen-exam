@@ -935,6 +935,9 @@ console.log('8) Openings dataset (unified sides, beginner learning order, legacy
     if (!seenLineIds.has(id)) fail(`legacy line ID lost (breaks progress): ${id}`);
   }
 
+  // Classical expansion: preserve all published repertoire IDs.
+  for (const id of ["italian-w-evans", "italian-b-evans", "italian-b-classical-center", "spanish-w-exchange", "spanish-b-exchange", "spanish-w-open", "spanish-b-open", "scotch-w-gambit", "scotch-b-gambit", "london-w-indian", "london-b-indian", "queens-gambit-b-accepted", "queens-gambit-w-exchange", "queens-gambit-b-exchange", "petrov-w-steinitz"]) if (!seenLineIds.has(id)) fail(`classical line ID lost: ${id}`);
+
   // Verify Fried Liver / Polerio lines live inside Italian Game
   const italian = openings.find((o) => o.id === 'italian');
   const itWhiteIds = new Set((italian?.sides?.w ?? []).map((l) => l.id));
