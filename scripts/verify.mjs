@@ -832,6 +832,69 @@ console.log('7) Retired puzzle history-review regression test (cur_s4_qvp1..6, d
   }
 }
 
+
+// ---------- 8) Openings dataset validation ----------
+console.log('8) Openings dataset (legality, previewFen, 4-language parity)');
+{
+  const openings = JSON.parse(fs.readFileSync(new URL('src/data/openings.json', root), 'utf8'));
+  const requiredLangs = ['nl', 'en', 'de', 'ru'];
+  const seenOpeningIds = new Set();
+  const seenLineIds = new Set();
+  let lineCount = 0;
+  let plyCount = 0;
+
+  if (!Array.isArray(openings) || openings.length === 0) fail('openings.json is empty');
+
+  for (const op of openings) {
+    if (!op.id || seenOpeningIds.has(op.id)) fail(`duplicate/missing opening id: ${op.id}`);
+    seenOpeningIds.add(op.id);
+    if (op.side !== 'w' && op.side !== 'b') fail(`opening ${op.id}: invalid side ${op.side}`);
+    if (op.category !== 'opening' && op.category !== 'trap') fail(`opening ${op.id}: invalid category ${op.category}`);
+    for (const l of requiredLangs) {
+      if (!op.title || typeof op.title[l] !== 'string' || !op.title[l].trim()) {
+        fail(`opening ${op.id}: missing title[${l}]`);
+      }
+    }
+    try {
+      new Chess(op.previewFen);
+    } catch {
+      fail(`opening ${op.id}: invalid previewFen`);
+    }
+    if (!Array.isArray(op.lines) || op.lines.length === 0) fail(`opening ${op.id}: no lines`);
+
+    for (const line of op.lines) {
+      if (!line.id || seenLineIds.has(line.id)) fail(`duplicate/missing line id: ${line.id}`);
+      seenLineIds.add(line.id);
+      for (const l of requiredLangs) {
+        if (!line.title || typeof line.title[l] !== 'string' || !line.title[l].trim()) {
+          fail(`line ${line.id}: missing title[${l}]`);
+        }
+      }
+      const c = new Chess();
+      if (!Array.isArray(line.moves) || line.moves.length < 8) fail(`line ${line.id}: too few moves`);
+      for (let i = 0; i < line.moves.length; i++) {
+        const turn = c.turn();
+        const mv = line.moves[i];
+        const applied = c.move(mv.san);
+        if (!applied) {
+          fail(`line ${line.id}: illegal move #${i + 1} (${mv.san})`);
+          break;
+        }
+        if (turn === op.side) {
+          for (const l of requiredLangs) {
+            if (!mv.why || typeof mv.why[l] !== 'string' || !mv.why[l].trim()) {
+              fail(`line ${line.id}: move #${i + 1} (${mv.san}) missing why[${l}]`);
+            }
+          }
+        }
+        plyCount++;
+      }
+      lineCount++;
+    }
+  }
+  console.log(`  ${openings.length} openings/traps, ${lineCount} lines, ${plyCount} plies validated across nl/en/de/ru`);
+}
+
 console.log(`elapsed: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

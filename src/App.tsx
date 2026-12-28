@@ -9,6 +9,11 @@ import { LANGS, topicKey } from './i18n/translations';
 import PuzzleRunner from './components/PuzzleRunner';
 import type { PuzzleOutcome } from './components/PuzzleRunner';
 import ReviewBoard from './components/ReviewBoard';
+import OpeningsCatalog from './components/OpeningsCatalog';
+import OpeningTrainer from './components/OpeningTrainer';
+import type { Opening, OpeningMode } from './lib/openingsTypes';
+import { loadOpeningsProgress, markLineCompleted, markLineStudied, saveOpeningsProgress } from './lib/openingsStorage';
+import type { OpeningsProgress } from './lib/openingsStorage';
 import { buildExam } from './lib/selection';
 import {
   PASS_RATIO, bestExam, examsForStep, loadProgress, markSeen, recordExam, recordTopicResult, saveProgress, weakTopics,
@@ -38,7 +43,9 @@ type View =
   | { name: 'result'; result: ExamResult; fromHistory?: boolean }
   | { name: 'review'; result: ExamResult; fromHistory?: boolean }
   | { name: 'practiceSetup'; step: Step; topics?: string[]; weak?: boolean }
-  | { name: 'practice'; step: Step; topics: string[] };
+  | { name: 'practice'; step: Step; topics: string[] }
+  | { name: 'openings' }
+  | { name: 'openingTrainer'; opening: Opening; mode: OpeningMode; lineIndex: number };
 
 function resultFromRecord(record: ExamRecord): ExamResult {
   return { record, missed: resolveMissedFromRecord(record, PUZZLES, RETIRED_PUZZLES) };
@@ -55,8 +62,12 @@ function HomeIcon() {
   );
 }
 
-function Header({ go, isHome }: { go: (v: View) => void; isHome: boolean }) {
+function Header({ go, viewName }: { go: (v: View) => void; viewName: View['name'] }) {
   const { lang, setLang, t } = useI18n();
+  const isHome = viewName === 'home';
+  const isOpenings = viewName === 'openings' || viewName === 'openingTrainer';
+  const isHistory = viewName === 'history';
+  const isTests = !isOpenings && !isHistory;
   return (
     <header className="header">
       {(() => { const Tag = isHome ? 'h1' : 'div'; return (
@@ -67,12 +78,17 @@ function Header({ go, isHome }: { go: (v: View) => void; isHome: boolean }) {
         </button>
       </Tag>); })()}
       <div className="header-right">
-        {!isHome && (
-          <button type="button" className="btn btn-secondary nav-btn nav-home" onClick={() => go({ name: 'home' })} aria-label={t('nav_allTests')}>
-            <HomeIcon /><span>{t('nav_allTests')}</span>
+        <nav className="header-nav" aria-label={t('nav_allTests')}>
+          <button type="button" className={`btn nav-btn ${isTests ? 'nav-tab-active' : 'btn-ghost'}`} onClick={() => go({ name: 'home' })} aria-current={isTests ? 'page' : undefined}>
+            {!isHome && <HomeIcon />}<span>{t('nav_allTests')}</span>
           </button>
-        )}
-        <button type="button" className="btn btn-ghost nav-btn" onClick={() => go({ name: 'history' })}>{t('nav_history')}</button>
+          <button type="button" className={`btn nav-btn ${isOpenings ? 'nav-tab-active' : 'btn-ghost'}`} onClick={() => go({ name: 'openings' })} aria-current={isOpenings ? 'page' : undefined}>
+            {t('nav_openings')}
+          </button>
+          <button type="button" className={`btn nav-btn ${isHistory ? 'nav-tab-active' : 'btn-ghost'}`} onClick={() => go({ name: 'history' })} aria-current={isHistory ? 'page' : undefined}>
+            {t('nav_history')}
+          </button>
+        </nav>
         <div className="lang-switch" role="group" aria-label={t('language')}>
           {LANGS.map((l, i) => (
             <span key={l} className="lang-item">
@@ -507,8 +523,11 @@ function Footer() {
 function Shell() {
   const [view, setView] = useState<View>({ name: 'home' });
   const [progress, setProgress] = useState<Progress>(loadProgress);
+  const [openingsProgress, setOpeningsProgress] = useState<OpeningsProgress>(loadOpeningsProgress);
 
   const update = (fn: (p: Progress) => Progress) => setProgress((p) => { const n = fn(p); saveProgress(n); return n; });
+  const updateOpenings = (fn: (p: OpeningsProgress) => OpeningsProgress) =>
+    setOpeningsProgress((p) => { const n = fn(p); saveOpeningsProgress(n); return n; });
 
   const go = (v: View) => {
     setView(v);
@@ -528,11 +547,13 @@ function Shell() {
     case 'review': content = <Review result={view.result} go={go} fromHistory={view.fromHistory} />; break;
     case 'practiceSetup': content = <PracticeSetup step={view.step} topics={view.topics} weak={view.weak} progress={progress} go={go} />; break;
     case 'practice': content = <Practice step={view.step} topics={view.topics} go={go} onResult={(topic, correct) => update((p) => recordTopicResult(p, view.step, topic, correct))} />; break;
+    case 'openings': content = <OpeningsCatalog progress={openingsProgress} onStart={(opening, mode, lineIndex = 0) => go({ name: 'openingTrainer', opening, mode, lineIndex })} />; break;
+    case 'openingTrainer': content = <OpeningTrainer key={`${view.opening.id}-${view.mode}-${view.lineIndex}`} opening={view.opening} initialMode={view.mode} initialLineIndex={view.lineIndex} progress={openingsProgress} onBack={() => go({ name: 'openings' })} onLineCompleted={(id) => updateOpenings((p) => markLineCompleted(p, id))} onLineStudied={(id) => updateOpenings((p) => markLineStudied(p, id))} />; break;
   }
 
   return (
     <div className="app">
-      <Header go={go} isHome={view.name === 'home'} />
+      <Header go={go} viewName={view.name} />
       {content}
       <Footer />
     </div>
