@@ -715,3 +715,8 @@ h1{font-weight:600;letter-spacing:-.01em}
     max-width: min(100%, max(220px, calc(100dvh - 300px))) !important;
   }
 }
+
+/* Center the complete board and its Study controls on portrait screens. */
+@media (max-width: 840px) and (orientation: portrait) {
+  .opening-trainer .opening-board-col { align-self: center; }
+}

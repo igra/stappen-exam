@@ -94,9 +94,16 @@ try {
     const base = 'http://127.0.0.1:' + PORT + '/';
     const openCatalog = async (lang) => {
       await viewport(1280, 900);
-      await send('Page.navigate', { url: base }); await sleep(500);
+      const waitHeader = async () => {
+        for (let i = 0; i < 80; i++) {
+          try { if (await ev("document.querySelectorAll('.header-nav button').length >= 3")) return; } catch {}
+          await sleep(100);
+        }
+        throw new Error('header did not load');
+      };
+      await send('Page.navigate', { url: base }); await sleep(100); await waitHeader();
       await ev("localStorage.clear(); localStorage.setItem('stappen-exam:lang', '" + lang + "')");
-      await send('Page.reload'); await sleep(500);
+      await send('Page.reload'); await sleep(100); await waitHeader();
       await ev("document.querySelectorAll('.header-nav button')[1].click()"); await sleep(200);
     };
     const openCard = async (opening, lang, mode) => {
@@ -226,7 +233,7 @@ try {
       console.log('  ' + dtag + ': fresh line at ply ' + first + ', no navigation/strip/arrows, single Hint button, no Drill completion');
     }
 
-    // ---------- 3) geometry: all 14 cards x 4 langs, Study + Drill ----------
+    // ---------- 3) geometry: all 21 color repertoires x 4 langs, Study + Drill ----------
     const vps = [[320, 568], [375, 667], [390, 844], [402, 874], [430, 932], [1280, 720], [1366, 768]];
     let checks = 0; const worst = {};
     for (const lang of LANGS) {
@@ -242,6 +249,7 @@ try {
             if (!s.board) { fail(tag + ': board missing'); continue; }
             if (s.board.bottom > h + 0.5) fail(tag + ': board bottom ' + Math.round(s.board.bottom) + ' > ' + h);
             if (s.ov) fail(tag + ': horizontal overflow');
+            if (w < h && Math.abs((s.board.left + s.board.right) / 2 - w / 2) > 1.5) fail(tag + ': board is not centered');
             if (mode === 'study') {
               if (!s.nav) fail(tag + ': study nav missing');
               if (w === 320 && s.navBox && s.navBox.bottom > h + 0.5) fail(tag + ': study nav bottom ' + Math.round(s.navBox.bottom) + ' > ' + h);
