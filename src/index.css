@@ -906,3 +906,30 @@ h1{font-weight:600;letter-spacing:-.01em}
   .opening-trainer .opening-sub-meta > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .opening-trainer .opening-sub-meta > span:last-child { flex: 0 0 12ch; text-align: right; white-space: nowrap; }
 }
+
+/* Laptop/desktop: Openings board as large as the Steps exam board.
+   The trainer header (back, mode, title, line tabs) moves into the right column,
+   so the board starts directly under the site header and is no longer squeezed
+   vertically by the chrome above it. Mobile portrait/landscape rules untouched. */
+@media (min-width: 841px) and (min-height: 521px) {
+  .opening-trainer {
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-areas: "board top" "board panel";
+    column-gap: 24px;
+    row-gap: 12px;
+    align-items: start;
+    align-content: start;
+    padding-top: 12px;
+  }
+  .opening-trainer .opening-trainer-top { grid-area: top; margin-bottom: 0; gap: 6px; }
+  .opening-trainer .opening-trainer-grid { display: contents; }
+  .opening-trainer .opening-board-col { grid-area: board; align-self: start; }
+  .opening-trainer .opening-side-panel { grid-area: panel; }
+  .opening-trainer .opening-board-col .board-wrap {
+    width: min(640px, calc(100dvh - 240px), calc(100vw - 420px));
+    max-width: min(640px, calc(100dvh - 240px), calc(100vw - 420px)) !important;
+  }
+  .opening-trainer .study-nav { max-width: none; }
+}
